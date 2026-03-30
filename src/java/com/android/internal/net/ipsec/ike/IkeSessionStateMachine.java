@@ -3869,9 +3869,6 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
             }
         }
 
-        // TODO: b/139482382 If receiving a remote request while waiting for the last IKE AUTH
-        // response, defer it to next state.
-
         @Override
         protected void handleRequestIkeMessage(
                 IkeMessage ikeMessage, int ikeExchangeSubType, Message message) {
