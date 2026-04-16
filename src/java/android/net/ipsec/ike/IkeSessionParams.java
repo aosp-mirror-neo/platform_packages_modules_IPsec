@@ -112,7 +112,8 @@ public final class IkeSessionParams {
         IKE_OPTION_AUTOMATIC_ADDRESS_FAMILY_SELECTION,
         IKE_OPTION_AUTOMATIC_NATT_KEEPALIVES,
         IKE_OPTION_AUTOMATIC_KEEPALIVE_ON_OFF,
-        IKE_OPTION_FORCE_DNS_RESOLUTION
+        IKE_OPTION_FORCE_DNS_RESOLUTION,
+        IKE_OPTION_MOBIKE_RETRANSMIT_SUSPENSION
     })
     public @interface IkeOption {}
 
@@ -275,8 +276,19 @@ public final class IkeSessionParams {
     // TODO: b/340950997 Expose this option
     public static final int IKE_OPTION_FORCE_DNS_RESOLUTION = 9;
 
+    /**
+     * If set, the IKE library will suspend retransmissions when the underlying network is lost
+     * during a MOBIKE-enabled session.
+     *
+     * <p>Retransmissions will remain suspended until a new network is set or the session is
+     * terminated.
+     *
+     * @hide
+     */
+    public static final int IKE_OPTION_MOBIKE_RETRANSMIT_SUSPENSION = 10;
+
     private static final int MIN_IKE_OPTION = IKE_OPTION_ACCEPT_ANY_REMOTE_ID;
-    private static final int MAX_IKE_OPTION = IKE_OPTION_FORCE_DNS_RESOLUTION;
+    private static final int MAX_IKE_OPTION = IKE_OPTION_MOBIKE_RETRANSMIT_SUSPENSION;
 
     /**
      * Automatically choose the IP version for ESP packets.

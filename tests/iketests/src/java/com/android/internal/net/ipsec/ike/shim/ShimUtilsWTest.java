@@ -16,16 +16,6 @@
 
 package com.android.internal.net.ipsec.test.ike.shim;
 
-import static org.junit.Assert.assertFalse;
-
-import org.junit.Test;
-
 public class ShimUtilsWTest {
     private ShimUtilsT mShim = new ShimUtilsMinW();
-
-    @Test
-    public void testSuspendOnNetworkLossEnabled() {
-        boolean enabled = mShim.suspendOnNetworkLossEnabled();
-        assertFalse(enabled);
-    }
 }

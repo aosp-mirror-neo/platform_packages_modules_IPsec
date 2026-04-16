@@ -22,6 +22,7 @@ import static android.net.ipsec.test.ike.IkeSessionParams.IKE_OPTION_EAP_ONLY_AU
 import static android.net.ipsec.test.ike.IkeSessionParams.IKE_OPTION_FORCE_DNS_RESOLUTION;
 import static android.net.ipsec.test.ike.IkeSessionParams.IKE_OPTION_FORCE_PORT_4500;
 import static android.net.ipsec.test.ike.IkeSessionParams.IKE_OPTION_MOBIKE;
+import static android.net.ipsec.test.ike.IkeSessionParams.IKE_OPTION_MOBIKE_RETRANSMIT_SUSPENSION;
 import static android.net.ipsec.test.ike.IkeSessionParams.IKE_OPTION_REKEY_MOBILITY;
 import static android.net.ipsec.test.ike.exceptions.IkeProtocolException.ERROR_TYPE_AUTHENTICATION_FAILED;
 import static android.net.ipsec.test.ike.exceptions.IkeProtocolException.ERROR_TYPE_CHILD_SA_NOT_FOUND;
@@ -151,7 +152,6 @@ import android.net.ipsec.test.ike.ike3gpp.Ike3gppExtension;
 import android.net.ipsec.test.ike.ike3gpp.Ike3gppExtension.Ike3gppDataListener;
 import android.net.ipsec.test.ike.ike3gpp.Ike3gppN1ModeInformation;
 import android.net.ipsec.test.ike.ike3gpp.Ike3gppParams;
-import android.os.Build;
 import android.os.Handler;
 import android.os.test.TestLooper;
 import android.telephony.TelephonyManager;
@@ -5840,13 +5840,7 @@ public final class IkeSessionStateMachineTest extends IkeSessionTestBase {
         assertNull(mIkeSessionStateMachine.getCurrentState());
     }
 
-    private void mockSendRekeyChildReq(boolean withMobike) throws Exception {
-        if (withMobike) {
-            setupIdleStateMachineWithMobike();
-        } else {
-            setupIdleStateMachine();
-        }
-
+    private void mockSendRekeyChildReq() throws Exception {
         ChildLocalRequest childLocalRequest =
                 mLocalRequestFactory.getChildLocalRequest(
                         IkeSessionStateMachine.CMD_LOCAL_REQUEST_REKEY_CHILD,
@@ -5886,7 +5880,8 @@ public final class IkeSessionStateMachineTest extends IkeSessionTestBase {
         long currentTime = 0;
         int retryCnt = 0;
 
-        mockSendRekeyChildReq(false);
+        setupIdleStateMachine();
+        mockSendRekeyChildReq();
 
         while (currentTime + RETRY_INTERVAL_MS < TEMP_FAILURE_RETRY_TIMEOUT_MS) {
             mockRcvTempFail();
@@ -6428,7 +6423,8 @@ public final class IkeSessionStateMachineTest extends IkeSessionTestBase {
                 false /* isEnforcePort4500*/,
                 configuredNetwork,
                 true /* mobikeEnabled */,
-                false /* rekeyMobilityEnabled */);
+                false /* rekeyMobilityEnabled */,
+                false /* retransmitSuspensionEnabled */);
     }
 
     @Nullable
@@ -6443,7 +6439,8 @@ public final class IkeSessionStateMachineTest extends IkeSessionTestBase {
                         false /* isEnforcePort4500*/,
                         null /* configuredNetwork */,
                         true /* mobikeEnabled */,
-                        false /* rekeyMobilityEnabled */);
+                        false /* rekeyMobilityEnabled */,
+                        false /* retransmitSuspensionEnabled */);
     }
 
     /** Returns the expected IkeSocket type when MOBIKE is supported by both sides */
@@ -6474,13 +6471,35 @@ public final class IkeSessionStateMachineTest extends IkeSessionTestBase {
             boolean mobikeEnabled,
             boolean rekeyMobilityEnabled)
             throws Exception {
+        return verifyMobikeEnabled(
+                doesPeerSupportMobike,
+                doesPeerSupportNatt,
+                isIpv4,
+                isEnforcePort4500,
+                configuredNetwork,
+                mobikeEnabled,
+                rekeyMobilityEnabled,
+                false /* retransmitSuspensionEnabled */);
+    }
+
+    private IkeNetworkCallbackBase verifyMobikeEnabled(
+            boolean doesPeerSupportMobike,
+            boolean doesPeerSupportNatt,
+            boolean isIpv4,
+            boolean isEnforcePort4500,
+            Network configuredNetwork,
+            boolean mobikeEnabled,
+            boolean rekeyMobilityEnabled,
+            boolean retransmitSuspensionEnabled)
+            throws Exception {
         mIkeSessionStateMachine =
                 restartStateMachineWithMobikeConfigured(
                         configuredNetwork,
                         isEnforcePort4500,
                         isIpv4,
                         mobikeEnabled,
-                        rekeyMobilityEnabled);
+                        rekeyMobilityEnabled,
+                        retransmitSuspensionEnabled);
         new IkeFirstAuthTestPretest().mockIkeInitAndTransitionToIkeAuth();
 
         // Enable force_udp_encap under IPv4 network because the kernel cannot process both
@@ -6601,6 +6620,23 @@ public final class IkeSessionStateMachineTest extends IkeSessionTestBase {
             boolean mobikeEnabled,
             boolean rekeyMobilityEnabled)
             throws Exception {
+        return restartStateMachineWithMobikeConfigured(
+                configuredNetwork,
+                isEnforcePort4500,
+                isIpv4,
+                mobikeEnabled,
+                rekeyMobilityEnabled,
+                false /* retransmitSuspensionEnabled */);
+    }
+
+    private IkeSessionStateMachine restartStateMachineWithMobikeConfigured(
+            @Nullable Network configuredNetwork,
+            boolean isEnforcePort4500,
+            boolean isIpv4,
+            boolean mobikeEnabled,
+            boolean rekeyMobilityEnabled,
+            boolean retransmitSuspensionEnabled)
+            throws Exception {
         mIkeSessionStateMachine.quitNow();
         mLooper.dispatchAll();
 
@@ -6629,6 +6665,10 @@ public final class IkeSessionStateMachineTest extends IkeSessionTestBase {
             // IKE_OPTION_REKEY_MOBILITY will be automatically added with IKE_OPTION_MOBIKE. So
             // explicitly remove it here
             ikeSessionParamsBuilder.removeIkeOption(IKE_OPTION_REKEY_MOBILITY);
+        }
+
+        if (retransmitSuspensionEnabled) {
+            ikeSessionParamsBuilder.addIkeOption(IKE_OPTION_MOBIKE_RETRANSMIT_SUSPENSION);
         }
 
         if (isEnforcePort4500) {
@@ -6876,11 +6916,21 @@ public final class IkeSessionStateMachineTest extends IkeSessionTestBase {
     }
 
     private IkeNetworkCallbackBase setupIdleStateMachineWithMobike() throws Exception {
-        return setupIdleStateMachineWithMobike(true /* doesPeerSupportNatt */, true /* isIpv4 */);
+        return setupIdleStateMachineWithMobike(
+                true /* doesPeerSupportNatt */,
+                true /* isIpv4 */,
+                false /* retransmitSuspensionEnabled */);
     }
 
     private IkeNetworkCallbackBase setupIdleStateMachineWithMobike(
             boolean doesPeerSupportNatt, boolean isIpv4) throws Exception {
+        return setupIdleStateMachineWithMobike(
+                doesPeerSupportNatt, isIpv4, false /* retransmitSuspensionEnabled */);
+    }
+
+    private IkeNetworkCallbackBase setupIdleStateMachineWithMobike(
+            boolean doesPeerSupportNatt, boolean isIpv4, boolean retransmitSuspensionEnabled)
+            throws Exception {
         IkeNetworkCallbackBase callback =
                 verifyMobikeEnabled(
                         true /* doesPeerSupportMobike */,
@@ -6889,7 +6939,8 @@ public final class IkeSessionStateMachineTest extends IkeSessionTestBase {
                         false /* isEnforcePort4500*/,
                         mMockDefaultNetwork,
                         true /* mobikeEnabled */,
-                        false /* rekeyMobilityEnabled */);
+                        false /* rekeyMobilityEnabled */,
+                        retransmitSuspensionEnabled);
 
         // reset IkeMessageHelper to make verifying outbound req easier
         resetMockIkeMessageHelper();
@@ -7494,7 +7545,10 @@ public final class IkeSessionStateMachineTest extends IkeSessionTestBase {
     @Test
     @SdkSuppress(minSdkVersion = 31, codeName = "S")
     public void testSuspendRetransmission_inDpd() throws Exception {
-        setupIdleStateMachineWithMobike();
+        setupIdleStateMachineWithMobike(
+                true /* doesPeerSupportNatt */,
+                true /* isIpv4 */,
+                true /* retransmitSuspensionEnabled */);
 
         // Start DPD task.
         mIkeSessionStateMachine.sendMessage(
@@ -7509,21 +7563,18 @@ public final class IkeSessionStateMachineTest extends IkeSessionTestBase {
         mIkeSessionStateMachine.onUnderlyingNetworkDied(mMockDefaultNetwork);
         mLooper.dispatchAll();
 
-        // TODO: b/433656233  Suspend Retransmission while MOBIKE design improvement
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.CINNAMON_BUN) {
-            verifyRetransmitContinuesAndSessionTerminatedByTimeout(
-                    IkeSessionStateMachine.DpdIkeLocalInfo.class);
-        } else {
-            verifyRetransmitSuspendedAndResumedOnNewNetwork(
-                    IkeSessionStateMachine.DpdIkeLocalInfo.class,
-                    IkeSessionStateMachine.DpdIkeLocalInfo.class);
-        }
+        verifyRetransmitSuspendedAndResumedOnNewNetwork(
+                IkeSessionStateMachine.DpdIkeLocalInfo.class,
+                IkeSessionStateMachine.DpdIkeLocalInfo.class);
     }
 
     @Test
     @SdkSuppress(minSdkVersion = 31, codeName = "S")
     public void testSuspendRetransmission_beforeEnteringDpd() throws Exception {
-        setupIdleStateMachineWithMobike();
+        setupIdleStateMachineWithMobike(
+                true /* doesPeerSupportNatt */,
+                true /* isIpv4 */,
+                true /* retransmitSuspensionEnabled */);
 
         // Disconnect from the underlying network.
         mIkeSessionStateMachine.onUnderlyingNetworkDied(mMockDefaultNetwork);
@@ -7533,44 +7584,39 @@ public final class IkeSessionStateMachineTest extends IkeSessionTestBase {
                 CMD_FORCE_TRANSITION, mIkeSessionStateMachine.mDpdIkeLocalInfo);
         mLooper.dispatchAll();
 
-        // TODO: b/433656233  Suspend Retransmission while MOBIKE design improvement
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.CINNAMON_BUN) {
-            verifyRetransmitContinuesAndSessionTerminatedByTimeout(
-                    IkeSessionStateMachine.DpdIkeLocalInfo.class);
-        } else {
-            verifyRetransmitSuspendedAndResumedOnNewNetwork(
-                    IkeSessionStateMachine.DpdIkeLocalInfo.class,
-                    IkeSessionStateMachine.DpdIkeLocalInfo.class);
-            verifyEmptyInformationalSent(1, false /* expectedResp*/);
-        }
+        verifyRetransmitSuspendedAndResumedOnNewNetwork(
+                IkeSessionStateMachine.DpdIkeLocalInfo.class,
+                IkeSessionStateMachine.DpdIkeLocalInfo.class);
+        verifyEmptyInformationalSent(1, false /* expectedResp*/);
     }
 
     @Test
     @SdkSuppress(minSdkVersion = 31, codeName = "S")
     public void testSuspendRetransmission_inIdle() throws Exception {
-        setupIdleStateMachineWithMobike();
+        setupIdleStateMachineWithMobike(
+                true /* doesPeerSupportNatt */,
+                true /* isIpv4 */,
+                true /* retransmitSuspensionEnabled */);
 
         // Disconnect from the underlying network.
         mIkeSessionStateMachine.onUnderlyingNetworkDied(mMockDefaultNetwork);
         mLooper.dispatchAll();
 
-        // TODO: b/433656233  Suspend Retransmission while MOBIKE design improvement
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.CINNAMON_BUN) {
-            // Make sure the retransmit flag is not set to suspended.
-            assertFalse(mIkeSessionStateMachine.mIsRetransmitSuspended);
-        } else {
-            verifyRetransmitSuspendedAndResumedOnNewNetwork(
-                    IkeSessionStateMachine.Idle.class,
-                    IkeSessionStateMachine.MobikeLocalInfo.class);
-        }
+        verifyRetransmitSuspendedAndResumedOnNewNetwork(
+                IkeSessionStateMachine.Idle.class, IkeSessionStateMachine.MobikeLocalInfo.class);
     }
 
     @Test
     @SdkSuppress(minSdkVersion = 31, codeName = "S")
     public void testSuspendRetransmission_inRekeyChild() throws Exception {
+        setupIdleStateMachineWithMobike(
+                true /* doesPeerSupportNatt */,
+                true /* isIpv4 */,
+                true /* retransmitSuspensionEnabled */);
+
         // Step 1. Init with the mobike and verify sending RekeyChildCreate request
         // Send the RekeyChildCreate
-        mockSendRekeyChildReq(true);
+        mockSendRekeyChildReq();
         // Verify that message is EXCHANGE_TYPE_CREATE_CHILD_SA.
         verify(mMockIkeMessageHelper, times(1))
                 .encryptAndEncode(
@@ -7592,20 +7638,10 @@ public final class IkeSessionStateMachineTest extends IkeSessionTestBase {
         mIkeSessionStateMachine.onUnderlyingNetworkDied(mMockDefaultNetwork);
         mLooper.dispatchAll();
 
-        // TODO: b/433656233  Suspend Retransmission while MOBIKE design improvement
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.CINNAMON_BUN) {
-            // Make sure the retransmit flag is not set to suspended.
-            assertFalse(mIkeSessionStateMachine.mIsRetransmitSuspended);
-            // Verify that retransmission has started.
-            verifyRetransmissionStarted();
-            // Stop testing
-            return;
-        } else {
-            // Make sure the retransmit flag is set to suspended.
-            assertTrue(mIkeSessionStateMachine.mIsRetransmitSuspended);
-            // Make sure if there is no future retransmission.
-            verifyRetransmissionStopped();
-        }
+        // Make sure the retransmit flag is set to suspended.
+        assertTrue(mIkeSessionStateMachine.mIsRetransmitSuspended);
+        // Make sure if there is no future retransmission.
+        verifyRetransmissionStopped();
 
         // Step 3. Receive a response with the last packet before the network dies, verify child
         // notifies to send the RekeyChildDelete request but should not be sent.
