@@ -84,8 +84,6 @@ public final class IkeEncryptedPayloadBodyTest {
     private static final String HMAC_SHA1_3DES_MSG_INTE_KEY =
             "867a0bd019108db856cf6984fc9fb62d70c0de74";
 
-    // TODO: b/142753861 Test IKE fragment protected by AES_CBC instead of 3DES
-
     // Test vectors for IKE fragment protected by HmacSha1 and 3DES
     private static final String HMAC_SHA1_3DES_FRAG_HEX_STRING =
             "939ae1251d18eb9077a99551b15c6e933520232000000001"
