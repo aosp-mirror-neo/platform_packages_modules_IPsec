@@ -206,7 +206,6 @@ public final class ChildSessionConfiguration {
      *
      * @return the assigned internal addresses, or an empty list when no addresses are assigned by
      *     the remote IKE server (e.g. for a non-tunnel mode Child Session).
-     * @hide
      */
     @SystemApi
     @NonNull
@@ -219,7 +218,6 @@ public final class ChildSessionConfiguration {
      *
      * @return the internal subnets, or an empty list when no information of protected subnets is
      *     provided by the IKE server (e.g. for a non-tunnel mode Child Session).
-     * @hide
      */
     @SystemApi
     @NonNull
@@ -232,7 +230,6 @@ public final class ChildSessionConfiguration {
      *
      * @return the internal DNS server addresses, or an empty list when no DNS server is provided by
      *     the IKE server (e.g. for a non-tunnel mode Child Session).
-     * @hide
      */
     @SystemApi
     @NonNull
@@ -245,7 +242,6 @@ public final class ChildSessionConfiguration {
      *
      * @return the internal DHCP server addresses, or an empty list when no DHCP server is provided
      *     by the IKE server (e.g. for a non-tunnel mode Child Session).
-     * @hide
      */
     @SystemApi
     @NonNull
@@ -290,7 +286,6 @@ public final class ChildSessionConfiguration {
          *
          * @param address an assigned internal addresses
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -305,7 +300,6 @@ public final class ChildSessionConfiguration {
          * built.
          *
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -319,7 +313,6 @@ public final class ChildSessionConfiguration {
          *
          * @param subnet an assigned internal subnet
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -334,7 +327,6 @@ public final class ChildSessionConfiguration {
          * built.
          *
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -349,7 +341,6 @@ public final class ChildSessionConfiguration {
          *
          * @param dnsServer an assigned internal DNS server
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -364,7 +355,6 @@ public final class ChildSessionConfiguration {
          * built.
          *
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -379,7 +369,6 @@ public final class ChildSessionConfiguration {
          *
          * @param dhcpServer an assigned internal DHCP server
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -394,7 +383,6 @@ public final class ChildSessionConfiguration {
          * built.
          *
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull

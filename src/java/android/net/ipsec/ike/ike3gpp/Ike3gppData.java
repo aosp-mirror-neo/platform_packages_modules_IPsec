@@ -27,7 +27,6 @@ import java.lang.annotation.RetentionPolicy;
  *
  * @see "3GPP ETSI TS 24.302: Access to the 3GPP Evolved Packet Core (EPC) via non-3GPP access
  *     networks"
- * @hide
  */
 @SystemApi
 public abstract class Ike3gppData {

@@ -176,7 +176,6 @@ public final class EapSessionConfig {
      * Retrieves configuration for EAP MSCHAPV2
      *
      * @return the configuration for EAP MSCHAPV2, or null if it was not set
-     * @hide
      * @deprecated Callers should use {@link #getEapMsChapV2Config}
      */
     @Deprecated
@@ -530,8 +529,6 @@ public final class EapSessionConfig {
     /**
      * EapUiccConfig represents the configs needed for EAP methods that rely on UICC cards for
      * authentication.
-     *
-     * @hide
      * @deprecated This class is not useful. Callers should only use its two subclasses {@link
      *     EapSimConfig} and {@link EapAkaConfig}
      */

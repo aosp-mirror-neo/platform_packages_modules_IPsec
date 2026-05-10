@@ -213,7 +213,6 @@ public abstract class ChildSessionParams {
      *
      * @deprecated Callers should use {@link #getChildSaProposals()}. This method is deprecated
      *     because its name does not match the return type,
-     * @hide
      */
     @Deprecated
     @SystemApi

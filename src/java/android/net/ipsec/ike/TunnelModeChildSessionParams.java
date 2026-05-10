@@ -244,7 +244,6 @@ public final class TunnelModeChildSessionParams extends ChildSessionParams {
          * @return Builder this, to facilitate chaining.
          * @deprecated Callers should use {@link #addChildSaProposal(ChildSaProposal)}. This method
          *     is deprecated because its name does not match the input type.
-         * @hide
          */
         // The matching getter is defined in the super class. Please see
         // {@link ChildSessionParams#getSaProposals}

@@ -76,7 +76,6 @@ public interface ChildSessionCallback {
      * @param exception the detailed error information.
      * @deprecated Implementers should override {@link #onClosedWithException(IkeException)} to
      *     handle fatal {@link IkeException}s instead of using this method.
-     * @hide
      */
     @SystemApi
     @Deprecated
@@ -131,7 +130,6 @@ public interface ChildSessionCallback {
      *     IpSecManager#DIRECTION_IN}
      * @param outIpSecTransform IpSecTransform to be used for traffic with {@link
      *     IpSecManager#DIRECTION_OUT}
-     * @hide
      */
     @SystemApi
     default void onIpSecTransformsMigrated(

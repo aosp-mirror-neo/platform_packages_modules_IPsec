@@ -29,7 +29,6 @@ import com.android.internal.net.ipsec.ike.message.IkeNotifyPayload;
  * Notify payload.
  *
  * @see "3GPP TS 24.302 Section 8.2.9.1 BACKOFF_TIMER Notify Payload"
- * @hide
  */
 @SystemApi
 public final class Ike3gppBackoffTimer extends Ike3gppData {
@@ -71,7 +70,6 @@ public final class Ike3gppBackoffTimer extends Ike3gppData {
      *
      * @param backoffTimer the backoff timer indicated by the peer
      * @param backoffCause the cause for this backoff timer, indicated by the peer
-     * @hide
      */
     // NoByteOrShort: using byte to be consistent with the Backoff Timer specification
     @SystemApi

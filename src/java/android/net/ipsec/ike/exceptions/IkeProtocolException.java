@@ -203,7 +203,6 @@ public abstract class IkeProtocolException extends IkeException {
      * they call this method.
      *
      * @return the included error data in byte array, or {@code null} if no error data is available.
-     * @hide
      */
     @SystemApi
     @Nullable

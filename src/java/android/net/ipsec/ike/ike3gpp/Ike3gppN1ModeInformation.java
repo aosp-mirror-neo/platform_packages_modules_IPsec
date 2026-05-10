@@ -26,7 +26,6 @@ import java.util.Objects;
  * N1_MODE_INFORMATION Notify payload.
  *
  * @see "3GPP TS 24.302 Section 8.2.9.16 N1_MODE_INFORMATION Notify payload"
- * @hide
  */
 @SystemApi
 public final class Ike3gppN1ModeInformation extends Ike3gppData {
@@ -36,7 +35,6 @@ public final class Ike3gppN1ModeInformation extends Ike3gppData {
      * Constructs an Ike3gppN1ModeInformation with the specified parameters.
      *
      * @param snssai the SNSSAI value indicated by the peer
-     * @hide
      */
     @SystemApi
     public Ike3gppN1ModeInformation(@NonNull byte[] snssai) {

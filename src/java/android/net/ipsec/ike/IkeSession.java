@@ -302,7 +302,6 @@ public final class IkeSession implements AutoCloseable {
      * Update the IkeSession's underlying Network to use the specified Network.
      *
      * @see #setNetwork(Network, int, int)
-     * @hide
      */
     @SystemApi
     public void setNetwork(@NonNull Network network) {
@@ -355,7 +354,6 @@ public final class IkeSession implements AutoCloseable {
      *     in IkeSessionParams, or if the Network was not specified in IkeSessionParams.
      * @throws UnsupportedOperationException if the provided option is not supported.
      * @see IkeSessionParams#getNattKeepAliveDelaySeconds()
-     * @hide
      */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public void setNetwork(
@@ -386,7 +384,6 @@ public final class IkeSession implements AutoCloseable {
      * {@link IkeSessionParams#IKE_OPTION_AUTOMATIC_KEEPALIVE_ON_OFF} option is turned on.
      *
      * @param underpinnedNetwork the network underpinned by this session.
-     * @hide
      */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public void setUnderpinnedNetwork(@NonNull Network underpinnedNetwork) {
@@ -453,8 +450,6 @@ public final class IkeSession implements AutoCloseable {
      * timeout, The IkeSession will be closed. Session closing is also notified to {@link
      * IkeSessionCallback#onClosedWithException} with {@link
      * android.net.ipsec.ike.exceptions.IkeTimeoutException} cause.
-     *
-     * @hide
      */
     @SystemApi
     public void requestLivenessCheck() {

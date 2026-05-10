@@ -196,7 +196,6 @@ public final class IkeSessionConfiguration {
      *
      * @return the assigned P_CSCF servers, or an empty list when no servers are assigned by the
      *     remote IKE server.
-     * @hide
      */
     @SystemApi
     @NonNull
@@ -256,7 +255,6 @@ public final class IkeSessionConfiguration {
          *
          * @param pcscfServer an assigned P_CSCF server
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -270,7 +268,6 @@ public final class IkeSessionConfiguration {
          * Clear all P_CSCF servers from the {@link IkeSessionConfiguration} being built.
          *
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull
