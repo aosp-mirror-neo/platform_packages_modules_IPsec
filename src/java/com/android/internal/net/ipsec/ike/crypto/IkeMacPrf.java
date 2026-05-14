@@ -41,6 +41,17 @@ import javax.crypto.Mac;
  * {@link Mac}. For pseudorandom functions based on encryption algorithms, all operations will be
  * done by a {@link Cipher}.
  *
+ * <p>PRFs accept keys of any length, but have a preferred key size. The preferred key size MUST be
+ * used as the length of SK_d, SK_pi, and SK_pr.
+ * <ul>
+ *   <li>For PRFs based on the HMAC construction, the preferred key size is equal to the length of
+ *       the output of the underlying hash function (RFC 7296). HMAC by its nature will accept keys
+ *       of any length. Thus, HMAC-based PRF does not need to do additional modification to the
+ *       keys.
+ *   <li>PRF-AES-XCBC's preferred key size is 128 bits (RFC 4434). PRF-AES-XCBC needs to modify the
+ *       user-provided keys following the rules in RFC 4434.
+ * </ul>
+ *
  * @see <a href="https://tools.ietf.org/html/rfc7296#section-3.3.2">RFC 7296, Internet Key Exchange
  *     Protocol Version 2 (IKEv2)</a>
  */
