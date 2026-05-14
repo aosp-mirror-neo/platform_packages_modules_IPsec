@@ -890,6 +890,8 @@ public class ChildSessionStateMachine extends AbstractSessionStateMachine {
                         ChildSessionConfiguration sessionConfig =
                                 buildChildSessionConfigFromResp(createChildResult, respPayloads);
 
+                        logi("Child Session established");
+
                         OnIpSecSaPairCreatedRunnable createRunnable =
                                 new OnIpSecSaPairCreatedRunnable(mCurrentChildSaRecord);
                         executeUserCallback(
