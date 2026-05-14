@@ -3997,6 +3997,7 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
         }
 
         protected void notifyIkeSessionSetup(IkeMessage msg) {
+            logi("IKE Session established for " + mIkeSessionParams.getServerHostname());
             IkeSessionConfiguration ikeSessionConfig = buildIkeSessionConfiguration(msg);
             executeUserCallback(
                     () -> {
