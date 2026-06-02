@@ -46,6 +46,10 @@ public class EapTtlsTypeDataTest {
             hexStringToByteArray("20" + EAP_TTLS_REQUEST_DATA);
     private static final byte[] EAP_TTLS_REQUEST_NO_FRAG_LENGTH_SET =
             hexStringToByteArray("80" + "00000000" + EAP_TTLS_REQUEST_DATA);
+    private static final byte[] EAP_TTLS_REQUEST_TOO_LARGE_LENGTH =
+            hexStringToByteArray("80" + "00012001" + EAP_TTLS_REQUEST_DATA);
+    private static final byte[] EAP_TTLS_REQUEST_NEGATIVE_LENGTH =
+            hexStringToByteArray("80" + "FFFFFFFF" + EAP_TTLS_REQUEST_DATA);
     private static final byte[] EAP_TTLS_REQUEST_START = hexStringToByteArray("20");
     // to test an expected start request without a start bit set
     private static final byte[] EAP_TTLS_REQUEST_START_NOT_SET = hexStringToByteArray("00");
@@ -96,6 +100,28 @@ public class EapTtlsTypeDataTest {
         assertFalse(decodeResult.isSuccessfulDecode());
         EapError eapError = decodeResult.eapError;
         assertTrue(eapError.cause instanceof EapTtlsParsingException);
+    }
+
+    @Test
+    public void testDecodeEapTtlsRequest_tooLargeMessageLength() {
+        DecodeResult decodeResult =
+                mTypeDataDecoder.decodeEapTtlsRequestPacket(EAP_TTLS_REQUEST_TOO_LARGE_LENGTH);
+
+        assertFalse(decodeResult.isSuccessfulDecode());
+        EapError eapError = decodeResult.eapError;
+        assertTrue(eapError.cause instanceof EapTtlsParsingException);
+        assertTrue(eapError.cause.getMessage().contains("Invalid message length"));
+    }
+
+    @Test
+    public void testDecodeEapTtlsRequest_negativeMessageLength() {
+        DecodeResult decodeResult =
+                mTypeDataDecoder.decodeEapTtlsRequestPacket(EAP_TTLS_REQUEST_NEGATIVE_LENGTH);
+
+        assertFalse(decodeResult.isSuccessfulDecode());
+        EapError eapError = decodeResult.eapError;
+        assertTrue(eapError.cause instanceof EapTtlsParsingException);
+        assertTrue(eapError.cause.getMessage().contains("Invalid message length"));
     }
 
     @Test
@@ -169,5 +195,38 @@ public class EapTtlsTypeDataTest {
                         new byte[0]);
 
         assertFalse(eapTtlsTypeData.isAcknowledgmentPacket());
+    }
+
+    @Test
+    public void testGetEapTtlsTypeData_invalidLengths() {
+        // 72KB is allowed
+        EapTtlsTypeData typeData =
+                EapTtlsTypeData.getEapTtlsTypeData(
+                        true /* packetFragmented */,
+                        false /* start */,
+                        0 /* version */,
+                        72 * 1024 /* messageLength */,
+                        EAP_TTLS_REQUEST_DATA_BYTES);
+        assertTrue(typeData != null);
+
+        // 72KB + 1 is not allowed
+        typeData =
+                EapTtlsTypeData.getEapTtlsTypeData(
+                        true /* packetFragmented */,
+                        false /* start */,
+                        0 /* version */,
+                        72 * 1024 + 1 /* messageLength */,
+                        EAP_TTLS_REQUEST_DATA_BYTES);
+        assertTrue(typeData == null);
+
+        // Negative length is not allowed
+        typeData =
+                EapTtlsTypeData.getEapTtlsTypeData(
+                        true /* packetFragmented */,
+                        false /* start */,
+                        0 /* version */,
+                        -1 /* messageLength */,
+                        EAP_TTLS_REQUEST_DATA_BYTES);
+        assertTrue(typeData == null);
     }
 }

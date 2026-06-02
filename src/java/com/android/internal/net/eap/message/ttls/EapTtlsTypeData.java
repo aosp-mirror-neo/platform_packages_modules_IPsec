@@ -66,6 +66,16 @@ public class EapTtlsTypeData {
     private static final int SUPPORTED_EAP_TTLS_VERSION = 0;
     private static final int LEN_NOT_INCLUDED = 0;
 
+    /**
+     * Size limit for a TLS message allowing for worst-case protection overhead according to section
+     * 6.2.3. "Payload Protection" of RFC 5246 TLS 1.2.
+     *
+     * <p>Formula: 4 * (TLS_MAX_FRAGMENT_LEN + 2048) where TLS_MAX_FRAGMENT_LEN = 16384 (16KB
+     * plaintext limit). Worst-case record size = 16384 + 2048 = 18432 bytes. Maximum of 4 records
+     * in a single flight = 18432 * 4 = 73728 bytes (72KB).
+     */
+    static final int MAX_LEN_BYTES = 72 * 1024;
+
     public final boolean isLengthIncluded;
     public final boolean isStart;
     public final boolean isDataFragmented;
@@ -82,6 +92,7 @@ public class EapTtlsTypeData {
         version = (flags & FLAG_VERSION_MASK);
 
         messageLength = isLengthIncluded ? buffer.getInt() : 0;
+        validateMessageLength(messageLength);
         data = new byte[buffer.remaining()];
         buffer.get(data);
 
@@ -100,6 +111,7 @@ public class EapTtlsTypeData {
         if (version != SUPPORTED_EAP_TTLS_VERSION) {
             throw new EapTtlsParsingException("Unsupported version number: " + version);
         }
+        validateMessageLength(messageLength);
         this.version = version;
         this.messageLength = messageLength;
         this.data = data;
@@ -109,6 +121,13 @@ public class EapTtlsTypeData {
                     "Received an unfragmented packet with message length not equal to payload");
         }
     }
+
+    private static void validateMessageLength(int messageLength) throws EapTtlsParsingException {
+        if (messageLength < 0 || messageLength > MAX_LEN_BYTES) {
+            throw new EapTtlsParsingException("Invalid message length: " + messageLength);
+        }
+    }
+
     /**
      * Assembles each bit from the flag byte into a byte
      *
