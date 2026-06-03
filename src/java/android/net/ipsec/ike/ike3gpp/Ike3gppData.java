@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike.ike3gpp;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.SystemApi;
 
@@ -42,12 +43,12 @@ public abstract class Ike3gppData {
     /** Data Type representing an {@link Ike3gppBackoffTimer}. */
     public static final int DATA_TYPE_NOTIFY_BACKOFF_TIMER = DATA_TYPE_PAYLOAD_NOTIFY_BASE + 2;
 
-    /** @hide */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({DATA_TYPE_NOTIFY_N1_MODE_INFORMATION, DATA_TYPE_NOTIFY_BACKOFF_TIMER})
     public @interface DataType {}
 
-    /** @hide */
+    @Hide
     protected Ike3gppData() {}
 
     /** Returns the DataType that this Ike3gppData represents. */

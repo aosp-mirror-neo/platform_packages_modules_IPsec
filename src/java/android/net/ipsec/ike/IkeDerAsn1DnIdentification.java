@@ -15,6 +15,7 @@
  */
 package android.net.ipsec.ike;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.net.ipsec.ike.exceptions.AuthenticationFailedException;
 import android.net.vcn.util.PersistableBundleUtils;
@@ -39,8 +40,8 @@ public final class IkeDerAsn1DnIdentification extends IkeIdentification {
      * Construct an instance of IkeDerAsn1DnIdentification from a decoded inbound packet.
      *
      * @param derAsn1Dn the ASN.1 X.500 Distinguished Name that has been DER encoded.
-     * @hide
      */
+    @Hide
     public IkeDerAsn1DnIdentification(byte[] derAsn1DnBytes) throws AuthenticationFailedException {
         super(ID_TYPE_DER_ASN1_DN);
 
@@ -68,9 +69,8 @@ public final class IkeDerAsn1DnIdentification extends IkeIdentification {
 
     /**
      * Constructs this object by deserializing a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public static IkeDerAsn1DnIdentification fromPersistableBundle(@NonNull PersistableBundle in) {
         Objects.requireNonNull(in, "PersistableBundle is null");
@@ -81,11 +81,11 @@ public final class IkeDerAsn1DnIdentification extends IkeIdentification {
         return new IkeDerAsn1DnIdentification(
                 new X500Principal(PersistableBundleUtils.toByteArray(dnBundle)));
     }
+
     /**
      * Serializes this object to a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @Override
     @NonNull
     public PersistableBundle toPersistableBundle() {
@@ -95,14 +95,14 @@ public final class IkeDerAsn1DnIdentification extends IkeIdentification {
         return result;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public int hashCode() {
         // idType is also hashed to prevent collisions with other IkeAuthentication subtypes
         return Objects.hash(idType, derAsn1Dn);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IkeDerAsn1DnIdentification)) return false;
@@ -111,13 +111,13 @@ public final class IkeDerAsn1DnIdentification extends IkeIdentification {
         return derAsn1Dn.equals(((IkeDerAsn1DnIdentification) o).derAsn1Dn);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public String getIdTypeString() {
         return "DER ASN.1 DN";
     }
 
-    /** @hide */
+    @Hide
     @Override
     public void validateEndCertIdOrThrow(X509Certificate endCert)
             throws AuthenticationFailedException {
@@ -131,8 +131,8 @@ public final class IkeDerAsn1DnIdentification extends IkeIdentification {
      * Retrieve the byte-representation of the ASN.1 X.500 DN.
      *
      * @return the byte-representation of the ASN.1 X.500 DN.
-     * @hide
      */
+    @Hide
     @Override
     public byte[] getEncodedIdData() {
         return derAsn1Dn.getEncoded();

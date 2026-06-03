@@ -16,6 +16,7 @@
 
 package com.android.internal.net.eap;
 
+import android.annotation.Hide;
 import android.content.Context;
 import android.net.eap.EapSessionConfig;
 import android.os.Handler;
@@ -60,8 +61,8 @@ public class EapAuthenticator extends Handler {
      * @param eapContext the context of this EapAuthenticator
      * @param cb IEapCallback for callbacks to the client
      * @param eapSessionConfig Configuration for an EapAuthenticator
-     * @hide
      */
+    @Hide
     public EapAuthenticator(
             EapContext eapContext, IEapCallback cb, EapSessionConfig eapSessionConfig) {
         this(

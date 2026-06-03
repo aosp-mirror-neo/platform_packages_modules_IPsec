@@ -20,6 +20,7 @@ import static com.android.internal.net.ipsec.ike.message.IkeConfigPayload.CONFIG
 import static com.android.internal.net.ipsec.ike.message.IkeConfigPayload.CONFIG_ATTR_IP4_PCSCF;
 import static com.android.internal.net.ipsec.ike.message.IkeConfigPayload.CONFIG_ATTR_IP6_PCSCF;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -49,7 +50,8 @@ import java.util.Set;
  * <p>Configurations include remote application version and enabled IKE extensions.
  */
 public final class IkeSessionConfiguration {
-    /** @hide */
+
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({EXTENSION_TYPE_FRAGMENTATION, EXTENSION_TYPE_MOBIKE})
     public @interface ExtensionType {}
@@ -75,9 +77,8 @@ public final class IkeSessionConfiguration {
      * <p>IkeSessionConfigurations may contain negotiated configuration information that is included
      * in a Configure(Reply) Payload. Thus the input configPayload should always be a
      * Configure(Reply), and never be a Configure(Request).
-     *
-     * @hide
      */
+    @Hide
     public IkeSessionConfiguration(
             IkeSessionConnectionInfo ikeConnInfo,
             IkeConfigPayload configPayload,
@@ -123,9 +124,8 @@ public final class IkeSessionConfiguration {
 
     /**
      * Construct an instance of {@link IkeSessionConfiguration}.
-     *
-     * @hide
      */
+    @Hide
     private IkeSessionConfiguration(
             IkeSessionConnectionInfo ikeConnInfo,
             List<InetAddress> pcscfServers,

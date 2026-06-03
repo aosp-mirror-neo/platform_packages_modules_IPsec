@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike;
 
+import android.annotation.Hide;
 import android.annotation.IntRange;
 import android.annotation.NonNull;
 import android.annotation.SuppressLint;
@@ -49,9 +50,8 @@ public final class TransportModeChildSessionParams extends ChildSessionParams {
      *
      * <p>Constructed TransportModeChildSessionParams is guaranteed to be valid, as checked by the
      * TransportModeChildSessionParams.Builder
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public static TransportModeChildSessionParams fromPersistableBundle(
             @NonNull PersistableBundle in) {

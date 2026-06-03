@@ -15,6 +15,7 @@
  */
 package android.net.ipsec.ike.exceptions;
 
+import android.annotation.Hide;
 import android.net.ipsec.ike.ChildSessionCallback;
 import android.net.ipsec.ike.IkeSessionCallback;
 
@@ -25,8 +26,8 @@ import com.android.internal.net.ipsec.ike.utils.IkeMetrics;
  *
  * @see <a href="https://tools.ietf.org/html/rfc7296#section-2.3">RFC 7296, Internet Key Exchange
  *     Protocol Version 2 (IKEv2)</a>
- * @hide
  */
+@Hide
 // Notifications based on this exception contains the four-octet invalid message ID. It MUST only
 // ever be sent in an INFORMATIONAL request. Sending this notification is OPTIONAL, and
 // notifications of this type MUST be rate limited.
@@ -51,8 +52,8 @@ public final class InvalidMessageIdException extends IkeProtocolException {
      * Construct a instance of InvalidMessageIdException from a notify payload.
      *
      * @param notifyData the notify data included in the payload.
-     * @hide
      */
+    @Hide
     public InvalidMessageIdException(byte[] notifyData) {
         super(ERROR_TYPE_INVALID_MESSAGE_ID, notifyData);
     }
@@ -66,7 +67,7 @@ public final class InvalidMessageIdException extends IkeProtocolException {
         return byteArrayToInteger(getErrorData());
     }
 
-    /** @hide */
+    @Hide
     @Override
     protected boolean isValidDataLength(int dataLen) {
         return EXPECTED_ERROR_DATA_LEN == dataLen;
@@ -74,9 +75,8 @@ public final class InvalidMessageIdException extends IkeProtocolException {
 
     /**
      * Returns the error code for metrics
-     *
-     * @hide
      */
+    @Hide
     @Override
     public int getMetricsErrorCode() {
         return IkeMetrics.IKE_ERROR_PROTOCOL_INVALID_MESSAGE_ID;

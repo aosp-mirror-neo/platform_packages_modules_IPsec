@@ -15,6 +15,7 @@
  */
 package android.net.ipsec.ike.exceptions;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.net.ipsec.ike.ChildSessionCallback;
 import android.net.ipsec.ike.IkeSessionCallback;
@@ -26,8 +27,8 @@ import com.android.internal.net.ipsec.ike.utils.IkeMetrics;
  *
  * @see <a href="https://tools.ietf.org/html/rfc7296#section-2.21.2">RFC 7296, Internet Key Exchange
  *     Protocol Version 2 (IKEv2)</a>
- * @hide
  */
+@Hide
 public final class AuthenticationFailedException extends IkeProtocolException {
     private static final int EXPECTED_ERROR_DATA_LEN = 0;
 
@@ -61,13 +62,13 @@ public final class AuthenticationFailedException extends IkeProtocolException {
      * Construct a instance of AuthenticationFailedException from a notify payload.
      *
      * @param notifyData the notify data included in the payload.
-     * @hide
      */
+    @Hide
     public AuthenticationFailedException(byte[] notifyData) {
         super(ERROR_TYPE_AUTHENTICATION_FAILED, notifyData);
     }
 
-    /** @hide */
+    @Hide
     @Override
     protected boolean isValidDataLength(int dataLen) {
         return EXPECTED_ERROR_DATA_LEN == dataLen;
@@ -75,9 +76,8 @@ public final class AuthenticationFailedException extends IkeProtocolException {
 
     /**
      * Returns the error code for metrics
-     *
-     * @hide
      */
+    @Hide
     @Override
     public int getMetricsErrorCode() {
         return IkeMetrics.IKE_ERROR_PROTOCOL_AUTHENTICATION_FAILED;

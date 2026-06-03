@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.SuppressLint;
@@ -92,7 +93,7 @@ public interface IkeSessionCallback {
     @SystemApi
     int LIVENESS_STATUS_FAILURE = 5;
 
-    /** @hide */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({
         LIVENESS_STATUS_ON_DEMAND_STARTED,

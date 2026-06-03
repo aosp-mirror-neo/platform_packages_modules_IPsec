@@ -15,6 +15,7 @@
  */
 package android.net.ipsec.ike.exceptions;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 
 import com.android.internal.net.ipsec.ike.utils.IkeMetrics;
@@ -29,8 +30,8 @@ import java.util.Objects;
  *
  * @see <a href="https://tools.ietf.org/html/rfc7296#section-2.5">RFC 7296, Internet Key Exchange
  *     Protocol Version 2 (IKEv2)</a>
- * @hide
  */
+@Hide
 // Include UNSUPPORTED_CRITICAL_PAYLOAD Notify payloads in a response message. Each payload
 // contains only one payload type.
 public final class UnsupportedCriticalPayloadException extends IkeProtocolException {
@@ -58,8 +59,8 @@ public final class UnsupportedCriticalPayloadException extends IkeProtocolExcept
      * Construct a instance of UnsupportedCriticalPayloadException from a notify payload.
      *
      * @param notifyData the notify data included in the payload.
-     * @hide
      */
+    @Hide
     public UnsupportedCriticalPayloadException(byte[] notifyData) {
         super(ERROR_TYPE_UNSUPPORTED_CRITICAL_PAYLOAD, notifyData);
         mPayloadTypeList = Collections.singletonList(byteArrayToInteger(notifyData));
@@ -75,7 +76,7 @@ public final class UnsupportedCriticalPayloadException extends IkeProtocolExcept
         return Collections.unmodifiableList(mPayloadTypeList);
     }
 
-    /** @hide */
+    @Hide
     @Override
     protected boolean isValidDataLength(int dataLen) {
         return EXPECTED_ERROR_DATA_LEN == dataLen;
@@ -83,9 +84,8 @@ public final class UnsupportedCriticalPayloadException extends IkeProtocolExcept
 
     /**
      * Returns the error code for metrics
-     *
-     * @hide
      */
+    @Hide
     @Override
     public int getMetricsErrorCode() {
         return IkeMetrics.IKE_ERROR_PROTOCOL_UNSUPPORTED_CRITICAL_PAYLOAD;

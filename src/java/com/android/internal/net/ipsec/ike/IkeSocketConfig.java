@@ -16,6 +16,8 @@
 
 package com.android.internal.net.ipsec.ike;
 
+import android.annotation.Hide;
+
 import com.android.internal.net.ipsec.ike.net.IkeConnectionController;
 
 import java.util.Objects;
@@ -47,13 +49,13 @@ public final class IkeSocketConfig {
         return mDscp;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public int hashCode() {
         return Objects.hash(mConnectionController, mDscp);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IkeSocketConfig)) {

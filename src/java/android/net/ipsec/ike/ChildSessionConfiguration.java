@@ -25,6 +25,7 @@ import static com.android.internal.net.ipsec.ike.message.IkeConfigPayload.CONFIG
 import static com.android.internal.net.ipsec.ike.message.IkeConfigPayload.CONFIG_ATTR_INTERNAL_IP6_DNS;
 import static com.android.internal.net.ipsec.ike.message.IkeConfigPayload.CONFIG_ATTR_INTERNAL_IP6_SUBNET;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.SystemApi;
 import android.net.IpPrefix;
@@ -68,9 +69,8 @@ public final class ChildSessionConfiguration {
      * <p>ChildSessionConfiguration may contain negotiated configuration information that is
      * included in a Configure(Reply) Payload. Thus the input configPayload should always be a
      * Configure(Reply), and never be a Configure(Request).
-     *
-     * @hide
      */
+    @Hide
     public ChildSessionConfiguration(
             List<IkeTrafficSelector> inTs,
             List<IkeTrafficSelector> outTs,
@@ -142,9 +142,8 @@ public final class ChildSessionConfiguration {
 
     /**
      * Construct an instance of {@link ChildSessionConfiguration}.
-     *
-     * @hide
      */
+    @Hide
     public ChildSessionConfiguration(
             List<IkeTrafficSelector> inTs, List<IkeTrafficSelector> outTs) {
         mInboundTs.addAll(inTs);
@@ -153,9 +152,8 @@ public final class ChildSessionConfiguration {
 
     /**
      * Construct an instance of {@link ChildSessionConfiguration}.
-     *
-     * @hide
      */
+    @Hide
     private ChildSessionConfiguration(
             List<IkeTrafficSelector> inTs,
             List<IkeTrafficSelector> outTs,

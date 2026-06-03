@@ -19,6 +19,7 @@ package android.net.ipsec.ike;
 import static android.system.OsConstants.AF_INET;
 import static android.system.OsConstants.AF_INET6;
 
+import android.annotation.Hide;
 import android.annotation.IntRange;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -51,7 +52,8 @@ import java.util.Objects;
  * Child Session.
  */
 public final class TunnelModeChildSessionParams extends ChildSessionParams {
-    /** @hide */
+
+    @Hide
     private static final String CONFIG_ATTRIBUTES_KEY = "mConfigRequests";
 
     @NonNull private final TunnelModeChildConfigAttribute[] mConfigRequests;
@@ -78,9 +80,8 @@ public final class TunnelModeChildSessionParams extends ChildSessionParams {
      *
      * <p>Constructed TunnelModeChildSessionParams is guaranteed to be valid, as checked by the
      * TunnelModeChildSessionParams.Builder
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public static TunnelModeChildSessionParams fromPersistableBundle(
             @NonNull PersistableBundle in) {
@@ -117,9 +118,8 @@ public final class TunnelModeChildSessionParams extends ChildSessionParams {
 
     /**
      * Serializes this object to a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @Override
     @NonNull
     public PersistableBundle toPersistableBundle() {
@@ -134,7 +134,7 @@ public final class TunnelModeChildSessionParams extends ChildSessionParams {
         return result;
     }
 
-    /** @hide */
+    @Hide
     public TunnelModeChildConfigAttribute[] getConfigurationAttributesInternal() {
         return mConfigRequests;
     }
@@ -453,8 +453,8 @@ public final class TunnelModeChildSessionParams extends ChildSessionParams {
          *
          * @param address the requested DNS server address.
          * @return Builder this, to facilitate chaining.
-         * @hide
          */
+        @Hide
         @NonNull
         public Builder addInternalDnsServerRequest(@NonNull InetAddress address) {
             if (address == null) {
@@ -502,8 +502,8 @@ public final class TunnelModeChildSessionParams extends ChildSessionParams {
          *
          * @param address the requested DHCP server address.
          * @return Builder this, to facilitate chaining.
-         * @hide
          */
+        @Hide
         @NonNull
         public Builder addInternalDhcpServerRequest(@NonNull InetAddress address) {
             if (address == null) {
@@ -520,9 +520,8 @@ public final class TunnelModeChildSessionParams extends ChildSessionParams {
 
         /**
          * Adds Configuration requests. Internal use only.
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         public Builder addConfigRequest(@NonNull TunnelModeChildConfigAttribute attribute) {
             if (attribute instanceof ConfigAttributeIpv4Address) {

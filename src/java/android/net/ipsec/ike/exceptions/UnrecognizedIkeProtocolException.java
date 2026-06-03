@@ -15,6 +15,7 @@
  */
 package android.net.ipsec.ike.exceptions;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.net.ipsec.ike.ChildSessionCallback;
 import android.net.ipsec.ike.IkeSessionCallback;
@@ -26,8 +27,8 @@ import java.util.Objects;
  *
  * @see <a href="https://tools.ietf.org/html/rfc7296#section-3.10.1">RFC 7296, Internet Key Exchange
  *     Protocol Version 2 (IKEv2)</a>
- * @hide
  */
+@Hide
 // When receiving an unrecognized error notification in a response, IKE Session MUST assume that
 // the corresponding request has failed entirely. If it is in a request, IKE Session MUST ignore it.
 public final class UnrecognizedIkeProtocolException extends IkeProtocolException {
@@ -53,7 +54,7 @@ public final class UnrecognizedIkeProtocolException extends IkeProtocolException
         return mUnrecognizedErrorData;
     }
 
-    /** @hide */
+    @Hide
     @Override
     protected boolean isValidDataLength(int dataLen) {
         // Unrecognized error does not have an expected error data length. Any non-negative length
@@ -63,9 +64,8 @@ public final class UnrecognizedIkeProtocolException extends IkeProtocolException
 
     /**
      * Returns the error code for metrics
-     *
-     * @hide
      */
+    @Hide
     @Override
     public int getMetricsErrorCode() {
         return getErrorType();

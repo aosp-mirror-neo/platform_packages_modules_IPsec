@@ -15,6 +15,7 @@
  */
 package android.net.ipsec.ike.exceptions;
 
+import android.annotation.Hide;
 import android.net.ipsec.ike.ChildSessionCallback;
 import android.net.ipsec.ike.IkeSessionCallback;
 
@@ -52,8 +53,8 @@ public final class InvalidKeException extends IkeProtocolException {
      * Construct a instance of InvalidKeException from a notify payload.
      *
      * @param notifyData the notify data included in the payload.
-     * @hide
      */
+    @Hide
     public InvalidKeException(byte[] notifyData) {
         super(ERROR_TYPE_INVALID_KE_PAYLOAD, notifyData);
     }
@@ -67,7 +68,7 @@ public final class InvalidKeException extends IkeProtocolException {
         return byteArrayToInteger(getErrorData());
     }
 
-    /** @hide */
+    @Hide
     @Override
     protected boolean isValidDataLength(int dataLen) {
         return EXPECTED_ERROR_DATA_LEN == dataLen;
@@ -75,9 +76,8 @@ public final class InvalidKeException extends IkeProtocolException {
 
     /**
      * Returns the error code for metrics
-     *
-     * @hide
      */
+    @Hide
     @Override
     public int getMetricsErrorCode() {
         return IkeMetrics.IKE_ERROR_PROTOCOL_INVALID_KE_PAYLOAD;

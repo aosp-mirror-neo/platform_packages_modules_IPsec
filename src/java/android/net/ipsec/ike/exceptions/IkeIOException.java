@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike.exceptions;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.SuppressLint;
 import android.net.ipsec.ike.ChildSessionCallback;
@@ -59,7 +60,7 @@ public final class IkeIOException extends IkeNonProtocolException {
         return (IOException) super.getCause();
     }
 
-    /** @hide */
+    @Hide
     @Override
     public synchronized Throwable initCause(Throwable cause) {
         throw new UnsupportedOperationException("It is not allowed to set cause with this method");
@@ -67,9 +68,8 @@ public final class IkeIOException extends IkeNonProtocolException {
 
     /**
      * Returns the error code for metrics
-     *
-     * @hide
      */
+    @Hide
     @Override
     public int getMetricsErrorCode() {
         if (getCause() instanceof UnknownHostException) {

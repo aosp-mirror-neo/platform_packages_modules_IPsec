@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.net.ipsec.ike.exceptions.AuthenticationFailedException;
 import android.os.PersistableBundle;
@@ -39,8 +40,8 @@ public final class IkeRfc822AddrIdentification extends IkeIdentification {
      * Construct an instance of IkeRfc822AddrIdentification from a decoded inbound packet.
      *
      * @param rfc822NameBytes fully-qualified RFC 822 email address in byte array.
-     * @hide
      */
+    @Hide
     public IkeRfc822AddrIdentification(byte[] rfc822NameBytes) {
         super(ID_TYPE_RFC822_ADDR);
         rfc822Name = new String(rfc822NameBytes, UTF8);
@@ -59,20 +60,19 @@ public final class IkeRfc822AddrIdentification extends IkeIdentification {
 
     /**
      * Constructs this object by deserializing a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public static IkeRfc822AddrIdentification fromPersistableBundle(@NonNull PersistableBundle in) {
         Objects.requireNonNull(in, "PersistableBundle is null");
 
         return new IkeRfc822AddrIdentification(in.getString(RFC822_NAME_KEY));
     }
+
     /**
      * Serializes this object to a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @Override
     @NonNull
     public PersistableBundle toPersistableBundle() {
@@ -81,14 +81,14 @@ public final class IkeRfc822AddrIdentification extends IkeIdentification {
         return result;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public int hashCode() {
         // idType is also hashed to prevent collisions with other IkeAuthentication subtypes
         return Objects.hash(idType, rfc822Name);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IkeRfc822AddrIdentification)) return false;
@@ -97,13 +97,13 @@ public final class IkeRfc822AddrIdentification extends IkeIdentification {
         return rfc822Name.equals(((IkeRfc822AddrIdentification) o).rfc822Name);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public String getIdTypeString() {
         return "RFC822 Address";
     }
 
-    /** @hide */
+    @Hide
     @Override
     public void validateEndCertIdOrThrow(X509Certificate endCert)
             throws AuthenticationFailedException {
@@ -115,8 +115,8 @@ public final class IkeRfc822AddrIdentification extends IkeIdentification {
      * Retrieve the byte-representation of the the RFC 822 email address.
      *
      * @return the byte-representation of the RFC 822 email address.
-     * @hide
      */
+    @Hide
     @Override
     public byte[] getEncodedIdData() {
         return rfc822Name.getBytes(UTF8);

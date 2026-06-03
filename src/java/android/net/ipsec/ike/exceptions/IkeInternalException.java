@@ -15,6 +15,7 @@
  */
 package android.net.ipsec.ike.exceptions;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.net.ipsec.ike.ChildSessionCallback;
 import android.net.ipsec.ike.IkeSessionCallback;
@@ -49,8 +50,8 @@ public final class IkeInternalException extends IkeNonProtocolException {
      *
      * @param message the descriptive message (which is saved for later retrieval by the {@link
      *     #getMessage()} method).
-     * @hide
      */
+    @Hide
     public IkeInternalException(@NonNull String message) {
         super(message);
     }
@@ -72,9 +73,8 @@ public final class IkeInternalException extends IkeNonProtocolException {
 
     /**
      * Returns the error code for metrics
-     *
-     * @hide
      */
+    @Hide
     @Override
     public int getMetricsErrorCode() {
         return IkeMetrics.IKE_ERROR_INTERNAL;

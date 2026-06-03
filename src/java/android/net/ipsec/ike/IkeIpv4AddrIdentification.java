@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.net.InetAddresses;
 import android.net.ipsec.ike.exceptions.AuthenticationFailedException;
@@ -37,8 +38,8 @@ public final class IkeIpv4AddrIdentification extends IkeIdentification {
      *
      * @param ipv4AddrBytes IPv4 address in byte array.
      * @throws AuthenticationFailedException for decoding bytes error.
-     * @hide
      */
+    @Hide
     public IkeIpv4AddrIdentification(byte[] ipv4AddrBytes) throws AuthenticationFailedException {
         super(ID_TYPE_IPV4_ADDR);
         try {
@@ -60,9 +61,8 @@ public final class IkeIpv4AddrIdentification extends IkeIdentification {
 
     /**
      * Constructs this object by deserializing a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public static IkeIpv4AddrIdentification fromPersistableBundle(@NonNull PersistableBundle in) {
         Objects.requireNonNull(in, "PersistableBundle is null");
@@ -70,11 +70,11 @@ public final class IkeIpv4AddrIdentification extends IkeIdentification {
         return new IkeIpv4AddrIdentification(
                 (Inet4Address) InetAddresses.parseNumericAddress(in.getString(IP_ADDRESS_KEY)));
     }
+
     /**
      * Serializes this object to a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @Override
     @NonNull
     public PersistableBundle toPersistableBundle() {
@@ -83,14 +83,14 @@ public final class IkeIpv4AddrIdentification extends IkeIdentification {
         return result;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public int hashCode() {
         // idType is also hashed to prevent collisions with other IkeAuthentication subtypes
         return Objects.hash(idType, ipv4Address);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IkeIpv4AddrIdentification)) return false;
@@ -99,13 +99,13 @@ public final class IkeIpv4AddrIdentification extends IkeIdentification {
         return ipv4Address.equals(((IkeIpv4AddrIdentification) o).ipv4Address);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public String getIdTypeString() {
         return "IPv4 Address";
     }
 
-    /** @hide */
+    @Hide
     @Override
     public void validateEndCertIdOrThrow(X509Certificate endCert)
             throws AuthenticationFailedException {
@@ -117,8 +117,8 @@ public final class IkeIpv4AddrIdentification extends IkeIdentification {
      * Retrieve the byte-representation of the IPv4 address.
      *
      * @return the byte-representation of the IPv4 address.
-     * @hide
      */
+    @Hide
     @Override
     public byte[] getEncodedIdData() {
         return ipv4Address.getAddress();

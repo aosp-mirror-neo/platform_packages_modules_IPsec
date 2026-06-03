@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 
 import java.util.Objects;
@@ -58,13 +59,13 @@ public final class IkeTunnelConnectionParams {
         return mChildParams;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public int hashCode() {
         return Objects.hash(mIkeParams, mChildParams);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IkeTunnelConnectionParams)) {

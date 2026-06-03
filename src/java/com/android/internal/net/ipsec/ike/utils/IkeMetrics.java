@@ -15,6 +15,7 @@
  */
 package com.android.internal.net.ipsec.ike.utils;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 
 import java.lang.annotation.Retention;
@@ -25,9 +26,8 @@ public class IkeMetrics {
 
     /**
      * Values for Caller from IkeCaller enum proto
-     *
-     * @hide
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = {"IKE_CALLER_"},
@@ -39,24 +39,26 @@ public class IkeMetrics {
             })
     public @interface IkeCaller {}
 
-    /** @hide */
+    @Hide
     public static final int IKE_CALLER_UNKNOWN =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_CALLER__CALLER_UNKNOWN;
-    /** @hide */
+
+    @Hide
     public static final int IKE_CALLER_IWLAN =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_CALLER__CALLER_IWLAN;
-    /** @hide */
+
+    @Hide
     public static final int IKE_CALLER_VCN =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_CALLER__CALLER_VCN;
-    /** @hide */
+
+    @Hide
     public static final int IKE_CALLER_VPN =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_CALLER__CALLER_VPN;
 
     /**
      * Values for SessionType from SessionType enum proto
-     *
-     * @hide
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = {"IKE_SESSION_TYPE_"},
@@ -67,21 +69,22 @@ public class IkeMetrics {
             })
     public @interface IkeSessionType {}
 
-    /** @hide */
+    @Hide
     public static final int IKE_SESSION_TYPE_UNKNOWN =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__SESSION_TYPE__SESSION_UNKNOWN;
-    /** @hide */
+
+    @Hide
     public static final int IKE_SESSION_TYPE_IKE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__SESSION_TYPE__SESSION_IKE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_SESSION_TYPE_CHILD =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__SESSION_TYPE__SESSION_CHILD;
 
     /**
      * Values for DhGroups from DhGroups enum proto
-     *
-     * @hide
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = {"DH_GROUP_"},
@@ -97,43 +100,42 @@ public class IkeMetrics {
             })
     public @interface DhGroups {}
 
-    /** @hide */
+    @Hide
     public static final int DH_GROUP_UNSPECIFIED =
             IkeMetricsInterface.NEGOTIATED_SECURITY_ASSOCIATION__DH_GROUP__DH_GROUP_UNSPECIFIED;
 
-    /** @hide */
+    @Hide
     public static final int DH_GROUP_NONE =
             IkeMetricsInterface.NEGOTIATED_SECURITY_ASSOCIATION__DH_GROUP__DH_GROUP_NONE;
 
-    /** @hide */
+    @Hide
     public static final int DH_GROUP_1024_BIT_MODP =
             IkeMetricsInterface.NEGOTIATED_SECURITY_ASSOCIATION__DH_GROUP__DH_GROUP_1024_BIT_MODP;
 
-    /** @hide */
+    @Hide
     public static final int DH_GROUP_1536_BIT_MODP =
             IkeMetricsInterface.NEGOTIATED_SECURITY_ASSOCIATION__DH_GROUP__DH_GROUP_1536_BIT_MODP;
 
-    /** @hide */
+    @Hide
     public static final int DH_GROUP_2048_BIT_MODP =
             IkeMetricsInterface.NEGOTIATED_SECURITY_ASSOCIATION__DH_GROUP__DH_GROUP_2048_BIT_MODP;
 
-    /** @hide */
+    @Hide
     public static final int DH_GROUP_3072_BIT_MODP =
             IkeMetricsInterface.NEGOTIATED_SECURITY_ASSOCIATION__DH_GROUP__DH_GROUP_3072_BIT_MODP;
 
-    /** @hide */
+    @Hide
     public static final int DH_GROUP_4096_BIT_MODP =
             IkeMetricsInterface.NEGOTIATED_SECURITY_ASSOCIATION__DH_GROUP__DH_GROUP_4096_BIT_MODP;
 
-    /** @hide */
+    @Hide
     public static final int DH_GROUP_CURVE_25519 =
             IkeMetricsInterface.NEGOTIATED_SECURITY_ASSOCIATION__DH_GROUP__DH_GROUP_CURVE_25519;
 
     /**
      * Values for IntegrityAlgorithms from IntegrityAlgorithms enum proto
-     *
-     * @hide
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = {"INTEGRITY_ALGORITHM_"},
@@ -149,51 +151,50 @@ public class IkeMetrics {
             })
     public @interface IntegrityAlgorithms {}
 
-    /** @hide */
+    @Hide
     public static final int INTEGRITY_ALGORITHM_UNSPECIFIED =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__INTEGRITY_ALGORITHM__INTEGRITY_ALGORITHM_UNSPECIFIED;
 
-    /** @hide */
+    @Hide
     public static final int INTEGRITY_ALGORITHM_NONE =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__INTEGRITY_ALGORITHM__INTEGRITY_ALGORITHM_NONE;
 
-    /** @hide */
+    @Hide
     public static final int INTEGRITY_ALGORITHM_HMAC_SHA1_96 =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__INTEGRITY_ALGORITHM__INTEGRITY_ALGORITHM_HMAC_SHA1_96;
 
-    /** @hide */
+    @Hide
     public static final int INTEGRITY_ALGORITHM_AES_XCBC_96 =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__INTEGRITY_ALGORITHM__INTEGRITY_ALGORITHM_AES_XCBC_96;
 
-    /** @hide */
+    @Hide
     public static final int INTEGRITY_ALGORITHM_AES_CMAC_96 =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__INTEGRITY_ALGORITHM__INTEGRITY_ALGORITHM_AES_CMAC_96;
 
-    /** @hide */
+    @Hide
     public static final int INTEGRITY_ALGORITHM_HMAC_SHA2_256_128 =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__INTEGRITY_ALGORITHM__INTEGRITY_ALGORITHM_HMAC_SHA2_256_128;
 
-    /** @hide */
+    @Hide
     public static final int INTEGRITY_ALGORITHM_HMAC_SHA2_384_192 =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__INTEGRITY_ALGORITHM__INTEGRITY_ALGORITHM_HMAC_SHA2_384_192;
 
-    /** @hide */
+    @Hide
     public static final int INTEGRITY_ALGORITHM_HMAC_SHA2_512_256 =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__INTEGRITY_ALGORITHM__INTEGRITY_ALGORITHM_HMAC_SHA2_512_256;
 
     /**
      * Values for PrfAlgorithms from PrfAlgorithms enum proto
-     *
-     * @hide
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = {"PSEUDORANDOM_FUNCTION_"},
@@ -208,46 +209,45 @@ public class IkeMetrics {
             })
     public @interface PrfAlgorithms {}
 
-    /** @hide */
+    @Hide
     public static final int PSEUDORANDOM_FUNCTION_UNSPECIFIED =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__PRF_ALGORITHMS__PSEUDORANDOM_FUNCTION_UNSPECIFIED;
 
-    /** @hide */
+    @Hide
     public static final int PSEUDORANDOM_FUNCTION_HMAC_SHA1 =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__PRF_ALGORITHMS__PSEUDORANDOM_FUNCTION_HMAC_SHA1;
 
-    /** @hide */
+    @Hide
     public static final int PSEUDORANDOM_FUNCTION_AES128_XCBC =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__PRF_ALGORITHMS__PSEUDORANDOM_FUNCTION_AES128_XCBC;
 
-    /** @hide */
+    @Hide
     public static final int PSEUDORANDOM_FUNCTION_SHA2_256 =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__PRF_ALGORITHMS__PSEUDORANDOM_FUNCTION_SHA2_256;
 
-    /** @hide */
+    @Hide
     public static final int PSEUDORANDOM_FUNCTION_SHA2_384 =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__PRF_ALGORITHMS__PSEUDORANDOM_FUNCTION_SHA2_384;
 
-    /** @hide */
+    @Hide
     public static final int PSEUDORANDOM_FUNCTION_SHA2_512 =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__PRF_ALGORITHMS__PSEUDORANDOM_FUNCTION_SHA2_512;
 
-    /** @hide */
+    @Hide
     public static final int PSEUDORANDOM_FUNCTION_AES128_CMAC =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__PRF_ALGORITHMS__PSEUDORANDOM_FUNCTION_AES128_CMAC;
 
     /**
      * Values for EncryptionAlgorithms from EncryptionAlgorithms enum proto
-     *
-     * @hide
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = {"ENCRYPTION_ALGORITHM_"},
@@ -263,51 +263,50 @@ public class IkeMetrics {
             })
     public @interface EncryptionAlgorithms {}
 
-    /** @hide */
+    @Hide
     public static final int ENCRYPTION_ALGORITHM_UNSPECIFIED =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__ENCRYPTION_ALGORITHM__ENCRYPTION_ALGORITHM_UNSPECIFIED;
 
-    /** @hide */
+    @Hide
     public static final int ENCRYPTION_ALGORITHM_3DES =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__ENCRYPTION_ALGORITHM__ENCRYPTION_ALGORITHM_3DES;
 
-    /** @hide */
+    @Hide
     public static final int ENCRYPTION_ALGORITHM_AES_CBC =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__ENCRYPTION_ALGORITHM__ENCRYPTION_ALGORITHM_AES_CBC;
 
-    /** @hide */
+    @Hide
     public static final int ENCRYPTION_ALGORITHM_AES_CTR =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__ENCRYPTION_ALGORITHM__ENCRYPTION_ALGORITHM_AES_CTR;
 
-    /** @hide */
+    @Hide
     public static final int ENCRYPTION_ALGORITHM_AES_GCM_8 =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__ENCRYPTION_ALGORITHM__ENCRYPTION_ALGORITHM_AES_GCM_8;
 
-    /** @hide */
+    @Hide
     public static final int ENCRYPTION_ALGORITHM_AES_GCM_12 =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__ENCRYPTION_ALGORITHM__ENCRYPTION_ALGORITHM_AES_GCM_12;
 
-    /** @hide */
+    @Hide
     public static final int ENCRYPTION_ALGORITHM_AES_GCM_16 =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__ENCRYPTION_ALGORITHM__ENCRYPTION_ALGORITHM_AES_GCM_16;
 
-    /** @hide */
+    @Hide
     public static final int ENCRYPTION_ALGORITHM_CHACHA20_POLY1305 =
             IkeMetricsInterface
                     .NEGOTIATED_SECURITY_ASSOCIATION__ENCRYPTION_ALGORITHM__ENCRYPTION_ALGORITHM_CHACHA20_POLY1305;
 
     /**
      * Values for KeyLengths from KeyLengths enum proto
-     *
-     * @hide
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = {"KEY_LEN_"},
@@ -320,31 +319,30 @@ public class IkeMetrics {
             })
     public @interface KeyLengths {}
 
-    /** @hide */
+    @Hide
     public static final int KEY_LEN_UNSPECIFIED =
             IkeMetricsInterface.NEGOTIATED_SECURITY_ASSOCIATION__KEY_LENGTH__KEY_LEN_UNSPECIFIED;
 
-    /** @hide */
+    @Hide
     public static final int KEY_LEN_UNUSED =
             IkeMetricsInterface.NEGOTIATED_SECURITY_ASSOCIATION__KEY_LENGTH__KEY_LEN_UNUSED;
 
-    /** @hide */
+    @Hide
     public static final int KEY_LEN_AES_128 =
             IkeMetricsInterface.NEGOTIATED_SECURITY_ASSOCIATION__KEY_LENGTH__KEY_LEN_AES_128;
 
-    /** @hide */
+    @Hide
     public static final int KEY_LEN_AES_192 =
             IkeMetricsInterface.NEGOTIATED_SECURITY_ASSOCIATION__KEY_LENGTH__KEY_LEN_AES_192;
 
-    /** @hide */
+    @Hide
     public static final int KEY_LEN_AES_256 =
             IkeMetricsInterface.NEGOTIATED_SECURITY_ASSOCIATION__KEY_LENGTH__KEY_LEN_AES_256;
 
     /**
      * Values for State from IkeState enum proto
-     *
-     * @hide
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = {"IKE_STATE_"},
@@ -386,125 +384,157 @@ public class IkeMetrics {
             })
     public @interface IkeState {}
 
-    /** @hide */
+    @Hide
     public static final int IKE_STATE_UNKNOWN =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_UNKNOWN;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_KILL =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_KILL;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_INITIAL =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_INITIAL;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_CREATE_LOCAL_IKE_INIT =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_CREATE_LOCAL_IKE_INIT;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_CREATE_LOCAL_IKE_AUTH =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_CREATE_LOCAL_IKE_AUTH;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_CREATE_LOCAL_IKE_AUTH_IN_EAP =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_CREATE_LOCAL_IKE_AUTH_IN_EAP;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_CREATE_LOCAL_IKE_AUTH_POST_EAP =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_CREATE_LOCAL_IKE_AUTH_POST_EAP;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_IDLE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_IDLE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_CHILD_PROCEDURE_ONGOING =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_CHILD_PROCEDURE_ONGOING;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_RECEIVING =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_RECEIVING;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_REKEY_LOCAL_CREATE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_REKEY_LOCAL_CREATE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_SIMULTANEOUS_REKEY_LOCAL_CREATE =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_SIMULTANEOUS_REKEY_LOCAL_CREATE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_SIMULTANEOUS_REKEY_LOCAL_DELETE_REMOTE_DELETE =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_SIMULTANEOUS_REKEY_LOCAL_DELETE_REMOTE_DELETE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_SIMULTANEOUS_REKEY_LOCAL_DELETE =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_SIMULTANEOUS_REKEY_LOCAL_DELETE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_SIMULTANEOUS_REKEY_REMOTE_DELETE =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_SIMULTANEOUS_REKEY_REMOTE_DELETE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_REKEY_LOCAL_DELETE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_REKEY_LOCAL_DELETE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_REKEY_REMOTE_DELETE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_REKEY_REMOTE_DELETE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_DELETE_LOCAL_DELETE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_DELETE_LOCAL_DELETE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_DPD_LOCAL_INFO =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_DPD_LOCAL_INFO;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_MOBIKE_LOCAL_INFO =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_MOBIKE_LOCAL_INFO;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_IKE_DPD_ON_DEMAND_LOCAL_INFO =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_STATE__STATE_IKE_DPD_ON_DEMAND_LOCAL_INFO;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_CHILD_KILL =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_CHILD_KILL;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_CHILD_INITIAL =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_CHILD_INITIAL;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_CHILD_CREATE_LOCAL_CREATE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_CHILD_CREATE_LOCAL_CREATE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_CHILD_IDLE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_CHILD_IDLE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_CHILD_IDLE_WITH_DEFERRED_REQUEST =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_STATE__STATE_CHILD_IDLE_WITH_DEFERRED_REQUEST;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_CHILD_CLOSE_AND_AWAIT_RESPONSE =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_STATE__STATE_CHILD_CLOSE_AND_AWAIT_RESPONSE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_CHILD_DELETE_LOCAL_DELETE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_CHILD_DELETE_LOCAL_DELETE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_CHILD_DELETE_REMOTE_DELETE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_CHILD_DELETE_REMOTE_DELETE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_CHILD_REKEY_LOCAL_CREATE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_CHILD_REKEY_LOCAL_CREATE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_CHILD_MOBIKE_REKEY_LOCAL_CREATE =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_STATE__STATE_CHILD_MOBIKE_REKEY_LOCAL_CREATE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_CHILD_REKEY_REMOTE_CREATE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_CHILD_REKEY_REMOTE_CREATE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_CHILD_REKEY_LOCAL_DELETE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_CHILD_REKEY_LOCAL_DELETE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_STATE_CHILD_REKEY_REMOTE_DELETE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_STATE__STATE_CHILD_REKEY_REMOTE_DELETE;
 
     /**
      * Values for Error from IkeError enum proto
-     *
-     * @hide
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = {"IKE_ERROR_"},
@@ -536,97 +566,121 @@ public class IkeMetrics {
             })
     public @interface IkeError {}
 
-    /** @hide */
+    @Hide
     public static final int IKE_ERROR_UNKNOWN =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_UNKNOWN;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_NONE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_NONE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_INTERNAL =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_INTERNAL;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_NETWORK_LOST =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_NETWORK_LOST;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_IO_GENERAL =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_IO_GENERAL;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_IO_TIMEOUT =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_IO_TIMEOUT;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_IO_DNS_FAILURE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_IO_DNS_FAILURE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_UNKNOWN =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_UNKNOWN;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_UNSUPPORTED_CRITICAL_PAYLOAD =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_UNSUPPORTED_CRITICAL_PAYLOAD;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_INVALID_IKE_SPI =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_INVALID_IKE_SPI;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_INVALID_MAJOR_VERSION =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_INVALID_MAJOR_VERSION;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_INVALID_SYNTAX =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_INVALID_SYNTAX;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_INVALID_MESSAGE_ID =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_INVALID_MESSAGE_ID;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_NO_PROPOSAL_CHOSEN =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_NO_PROPOSAL_CHOSEN;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_INVALID_KE_PAYLOAD =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_INVALID_KE_PAYLOAD;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_AUTHENTICATION_FAILED =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_AUTHENTICATION_FAILED;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_SINGLE_PAIR_REQUIRED =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_SINGLE_PAIR_REQUIRED;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_NO_ADDITIONAL_SAS =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_NO_ADDITIONAL_SAS;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_INTERNAL_ADDRESS_FAILURE =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_INTERNAL_ADDRESS_FAILURE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_FAILED_CP_REQUIRED =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_FAILED_CP_REQUIRED;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_TS_UNACCEPTABLE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_TS_UNACCEPTABLE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_INVALID_SELECTORS =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_INVALID_SELECTORS;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_TEMPORARY_FAILURE =
             IkeMetricsInterface.IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_TEMPORARY_FAILURE;
-    /** @hide */
+
+    @Hide
     public static final int IKE_ERROR_PROTOCOL_CHILD_SA_NOT_FOUND =
             IkeMetricsInterface
                     .IKE_SESSION_TERMINATED__IKE_ERROR__ERROR_PROTOCOL_CHILD_SA_NOT_FOUND;
-    /** @hide */
+
+    @Hide
     public static final int IKE_TASK_UNSPECIFIED =
             IkeMetricsInterface
                     .IKE_LIVENESS_CHECK_SESSION_VALIDATED__IKE_TASK__IKE_TASK_UNSPECIFIED;
+
     /**
      * Values for UnderlyingNetworkType from IkeUnderlyingNetworkType enum proto
-     *
-     * @hide
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = {"IKE_UNDERLYING_NETWORK_TYPE_"},
@@ -637,15 +691,17 @@ public class IkeMetrics {
             })
     public @interface IkeUnderlyingNetworkType {}
 
-    /** @hide */
+    @Hide
     public static final int IKE_UNDERLYING_NETWORK_TYPE_UNSPECIFIED =
             IkeMetricsInterface
                     .IKE_LIVENESS_CHECK_SESSION_VALIDATED__IKE_UNDERLYING_NETWORK_TYPE__NETWORK_UNSPECIFIED;
-    /** @hide */
+
+    @Hide
     public static final int IKE_UNDERLYING_NETWORK_TYPE_WIFI =
             IkeMetricsInterface
                     .IKE_LIVENESS_CHECK_SESSION_VALIDATED__IKE_UNDERLYING_NETWORK_TYPE__NETWORK_WIFI;
-    /** @hide */
+
+    @Hide
     public static final int IKE_UNDERLYING_NETWORK_TYPE_CELLULAR =
             IkeMetricsInterface
                     .IKE_LIVENESS_CHECK_SESSION_VALIDATED__IKE_UNDERLYING_NETWORK_TYPE__NETWORK_CELLULAR;

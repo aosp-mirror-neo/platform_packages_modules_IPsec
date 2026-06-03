@@ -16,6 +16,7 @@
 
 package com.android.internal.net.ipsec.ike.message;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.net.ipsec.ike.exceptions.AuthenticationFailedException;
 import android.net.ipsec.ike.exceptions.IkeProtocolException;
@@ -42,7 +43,7 @@ public abstract class IkeAuthPayload extends IkePayload {
     // Length of reserved field in octets
     private static final int AUTH_RESERVED_FIELD_LEN = 3;
 
-    /** @hide */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({
         AUTH_METHOD_RSA_DIGITAL_SIGN,

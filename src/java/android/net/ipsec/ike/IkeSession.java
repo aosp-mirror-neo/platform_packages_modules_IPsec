@@ -22,6 +22,7 @@ import static android.net.ipsec.ike.IkeSessionParams.ESP_IP_VERSION_IPV6;
 import static android.net.ipsec.ike.IkeSessionParams.IKE_NATT_KEEPALIVE_DELAY_SEC_MAX;
 import static android.net.ipsec.ike.IkeSessionParams.IKE_NATT_KEEPALIVE_DELAY_SEC_MIN;
 
+import android.annotation.Hide;
 import android.annotation.IntRange;
 import android.annotation.NonNull;
 import android.annotation.SuppressLint;
@@ -66,23 +67,20 @@ public final class IkeSession implements AutoCloseable {
 
     /**
      * Attribution tag for IWLAN callers
-     *
-     * @hide
      */
+    @Hide
     public static final String CONTEXT_ATTRIBUTION_TAG_IWLAN = "IWLAN";
 
     /**
      * Attribution tag for VCN callers
-     *
-     * @hide
      */
+    @Hide
     public static final String CONTEXT_ATTRIBUTION_TAG_VCN = "VCN";
 
     /**
      * Attribution tag for VPN callers
-     *
-     * @hide
      */
+    @Hide
     public static final String CONTEXT_ATTRIBUTION_TAG_VPN = "VPN_MANAGER";
 
     @VisibleForTesting final IkeSessionStateMachine mIkeSessionStateMachine;
@@ -181,7 +179,7 @@ public final class IkeSession implements AutoCloseable {
         mCloseGuard.open("open");
     }
 
-    /** @hide */
+    @Hide
     @Override
     public void finalize() {
         if (mCloseGuard != null) {

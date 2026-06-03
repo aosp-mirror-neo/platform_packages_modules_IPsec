@@ -16,6 +16,7 @@
 
 package android.net.eap;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -54,7 +55,7 @@ public final class EapSessionConfig {
     private final Map<Integer, EapMethodConfig> mEapConfigs;
     private final byte[] mEapIdentity;
 
-    /** @hide */
+    @Hide
     @VisibleForTesting
     public EapSessionConfig(Map<Integer, EapMethodConfig> eapConfigs, byte[] eapIdentity) {
         Objects.requireNonNull(eapConfigs, "eapConfigs must not be null");
@@ -66,9 +67,8 @@ public final class EapSessionConfig {
 
     /**
      * Gets the EAP configs set in this EapSessionConfig.
-     *
-     * @hide
      */
+    @Hide
     public Map<Integer, EapMethodConfig> getEapConfigs() {
         // Return the underlying Collection directly because it's unmodifiable
         return mEapConfigs;
@@ -79,9 +79,8 @@ public final class EapSessionConfig {
      *
      * <p>Constructed EapSessionConfigs are guaranteed to be valid, as checked by the
      * EapSessionConfig.Builder
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public static EapSessionConfig fromPersistableBundle(@NonNull PersistableBundle in) {
         Objects.requireNonNull(in, "PersistableBundle is null");
@@ -109,9 +108,8 @@ public final class EapSessionConfig {
 
     /**
      * Serializes this object to a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public PersistableBundle toPersistableBundle() {
         final PersistableBundle result = new PersistableBundle();
@@ -195,13 +193,13 @@ public final class EapSessionConfig {
         return (EapTtlsConfig) mEapConfigs.get(EapMethodConfig.EAP_TYPE_TTLS);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public int hashCode() {
         return Objects.hash(Arrays.hashCode(mEapIdentity), mEapConfigs);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof EapSessionConfig)) {
@@ -346,9 +344,8 @@ public final class EapSessionConfig {
          * Adds an EAP method configuration. Internal use only.
          *
          * <p>This method will override the previously set configuration with the same method type.
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         public Builder addEapMethodConfig(@NonNull EapMethodConfig config) {
             Objects.requireNonNull(config, "EapMethodConfig is null");
@@ -376,7 +373,7 @@ public final class EapSessionConfig {
     public abstract static class EapMethodConfig {
         private static final String METHOD_TYPE = "methodType";
 
-        /** @hide */
+        @Hide
         @Retention(RetentionPolicy.SOURCE)
         @IntDef({EAP_TYPE_SIM, EAP_TYPE_TTLS, EAP_TYPE_AKA, EAP_TYPE_MSCHAP_V2, EAP_TYPE_AKA_PRIME})
         public @interface EapMethod {}
@@ -443,16 +440,15 @@ public final class EapSessionConfig {
 
         @EapMethod private final int mMethodType;
 
-        /** @hide */
+        @Hide
         EapMethodConfig(@EapMethod int methodType) {
             mMethodType = methodType;
         }
 
         /**
          * Constructs this object by deserializing a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         public static EapMethodConfig fromPersistableBundle(PersistableBundle in) {
             Objects.requireNonNull(in, "PersistableBundle is null");
@@ -476,9 +472,8 @@ public final class EapSessionConfig {
 
         /**
          * Serializes this object to a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         protected PersistableBundle toPersistableBundle() {
             final PersistableBundle result = new PersistableBundle();
@@ -502,20 +497,19 @@ public final class EapSessionConfig {
          *
          * @see <a href="https://tools.ietf.org/html/rfc5998">RFC 5998#section 4, for safe eap
          * methods</a>
-         *
-         * @hide
          */
+        @Hide
         public boolean isEapOnlySafeMethod() {
             return false;
         }
 
-        /** @hide */
+        @Hide
         @Override
         public int hashCode() {
             return Objects.hash(mMethodType);
         }
 
-        /** @hide */
+        @Hide
         @Override
         public boolean equals(Object o) {
             if (!(o instanceof EapMethodConfig)) {
@@ -535,9 +529,11 @@ public final class EapSessionConfig {
     @Deprecated
     @SystemApi
     public abstract static class EapUiccConfig extends EapMethodConfig {
-        /** @hide */
+
+        @Hide
         protected static final String SUB_ID_KEY = "subId";
-        /** @hide */
+
+        @Hide
         protected static final String APP_TYPE_KEY = "apptype";
 
         private final int mSubId;
@@ -551,9 +547,8 @@ public final class EapSessionConfig {
 
         /**
          * Serializes this object to a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @Override
         @NonNull
         protected PersistableBundle toPersistableBundle() {
@@ -582,19 +577,19 @@ public final class EapSessionConfig {
             return mApptype;
         }
 
-        /** @hide */
+        @Hide
         @Override
         public boolean isEapOnlySafeMethod() {
             return true;
         }
 
-        /** @hide */
+        @Hide
         @Override
         public int hashCode() {
             return Objects.hash(super.hashCode(), mSubId, mApptype);
         }
 
-        /** @hide */
+        @Hide
         @Override
         public boolean equals(Object o) {
             if (!super.equals(o) || !(o instanceof EapUiccConfig)) {
@@ -611,7 +606,8 @@ public final class EapSessionConfig {
      * EapSimConfig represents the configs needed for an EAP SIM session.
      */
     public static class EapSimConfig extends EapUiccConfig {
-        /** @hide */
+
+        @Hide
         @VisibleForTesting
         public EapSimConfig(int subId, @UiccAppType int apptype) {
             super(EAP_TYPE_SIM, subId, apptype);
@@ -619,9 +615,8 @@ public final class EapSessionConfig {
 
         /**
          * Constructs this object by deserializing a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         public static EapSimConfig fromPersistableBundle(@NonNull PersistableBundle in) {
             Objects.requireNonNull(in, "PersistableBundle is null");
@@ -637,19 +632,19 @@ public final class EapSessionConfig {
 
         private final EapAkaOption mEapAkaOption;
 
-        /** @hide */
+        @Hide
         @VisibleForTesting
         public EapAkaConfig(int subId, @UiccAppType int apptype) {
             this(EAP_TYPE_AKA, subId, apptype, null);
         }
 
-        /** @hide */
+        @Hide
         @VisibleForTesting
         public EapAkaConfig(int subId, @UiccAppType int apptype, EapAkaOption options) {
             this(EAP_TYPE_AKA, subId, apptype, options);
         }
 
-        /** @hide */
+        @Hide
         EapAkaConfig(int methodType, int subId, @UiccAppType int apptype, EapAkaOption options) {
             super(methodType, subId, apptype);
             mEapAkaOption = options;
@@ -657,9 +652,8 @@ public final class EapSessionConfig {
 
         /**
          * Constructs this object by deserializing a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         public static EapAkaConfig fromPersistableBundle(@NonNull PersistableBundle in) {
             Objects.requireNonNull(in, "PersistableBundle is null");
@@ -675,9 +669,8 @@ public final class EapSessionConfig {
 
         /**
          * Serializes this object to a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @Override
         @NonNull
         protected PersistableBundle toPersistableBundle() {
@@ -710,7 +703,7 @@ public final class EapSessionConfig {
         @NonNull private final String mNetworkName;
         private final boolean mAllowMismatchedNetworkNames;
 
-        /** @hide */
+        @Hide
         @VisibleForTesting
         public EapAkaPrimeConfig(
                 int subId,
@@ -727,9 +720,8 @@ public final class EapSessionConfig {
 
         /**
          * Constructs this object by deserializing a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         public static EapAkaPrimeConfig fromPersistableBundle(@NonNull PersistableBundle in) {
             Objects.requireNonNull(in, "PersistableBundle is null");
@@ -742,9 +734,8 @@ public final class EapSessionConfig {
 
         /**
          * Serializes this object to a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @Override
         @NonNull
         protected PersistableBundle toPersistableBundle() {
@@ -774,13 +765,13 @@ public final class EapSessionConfig {
             return mAllowMismatchedNetworkNames;
         }
 
-        /** @hide */
+        @Hide
         @Override
         public int hashCode() {
             return Objects.hash(super.hashCode(), mNetworkName, mAllowMismatchedNetworkNames);
         }
 
-        /** @hide */
+        @Hide
         @Override
         public boolean equals(Object o) {
             if (!super.equals(o) || !(o instanceof EapAkaPrimeConfig)) {
@@ -804,7 +795,7 @@ public final class EapSessionConfig {
         @NonNull private final String mUsername;
         @NonNull private final String mPassword;
 
-        /** @hide */
+        @Hide
         @VisibleForTesting
         public EapMsChapV2Config(String username, String password) {
             super(EAP_TYPE_MSCHAP_V2);
@@ -818,9 +809,8 @@ public final class EapSessionConfig {
 
         /**
          * Constructs this object by deserializing a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         public static EapMsChapV2Config fromPersistableBundle(@NonNull PersistableBundle in) {
             Objects.requireNonNull(in, "PersistableBundle is null");
@@ -829,9 +819,8 @@ public final class EapSessionConfig {
 
         /**
          * Serializes this object to a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @Override
         @NonNull
         protected PersistableBundle toPersistableBundle() {
@@ -862,13 +851,13 @@ public final class EapSessionConfig {
             return mPassword;
         }
 
-        /** @hide */
+        @Hide
         @Override
         public int hashCode() {
             return Objects.hash(super.hashCode(), mUsername, mPassword);
         }
 
-        /** @hide */
+        @Hide
         @Override
         public boolean equals(Object o) {
             if (!super.equals(o) || !(o instanceof EapMsChapV2Config)) {
@@ -891,7 +880,7 @@ public final class EapSessionConfig {
         @Nullable private final TrustAnchor mOverrideTrustAnchor;
         @NonNull private final EapSessionConfig mInnerEapSessionConfig;
 
-        /** @hide */
+        @Hide
         @VisibleForTesting
         public EapTtlsConfig(
                 @Nullable X509Certificate serverCaCert,
@@ -912,9 +901,8 @@ public final class EapSessionConfig {
 
         /**
          * Constructs this object by deserializing a PersistableBundle.
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         public static EapTtlsConfig fromPersistableBundle(@NonNull PersistableBundle in) {
             Objects.requireNonNull(in, "PersistableBundle is null");
@@ -937,9 +925,8 @@ public final class EapSessionConfig {
 
         /**
          * Serializes this object to a PersistableBundle.
-         *
-         * @hide
          */
+        @Hide
         @Override
         @NonNull
         protected PersistableBundle toPersistableBundle() {
@@ -962,7 +949,7 @@ public final class EapSessionConfig {
             return result;
         }
 
-        /** @hide */
+        @Hide
         @Override
         public boolean isEapOnlySafeMethod() {
             return true;
@@ -989,7 +976,7 @@ public final class EapSessionConfig {
             return mInnerEapSessionConfig;
         }
 
-        /** @hide */
+        @Hide
         @Override
         public int hashCode() {
             // Use #getTrustedCert() because TrustAnchor does not override #hashCode()
@@ -1000,7 +987,7 @@ public final class EapSessionConfig {
                     (mOverrideTrustAnchor == null) ? null : mOverrideTrustAnchor.getTrustedCert());
         }
 
-        /** @hide */
+        @Hide
         @Override
         public boolean equals(Object o) {
             if (!super.equals(o) || !(o instanceof EapTtlsConfig)) {
@@ -1029,13 +1016,14 @@ public final class EapSessionConfig {
      * EapAkaOption represents optional configurations for EAP AKA authentication.
      */
     public static final class EapAkaOption {
-        /** @hide */
+
+        @Hide
         private static final String REAUTH_ID_KEY = "reauthId";
 
-        /** @hide */
+        @Hide
         private final byte[] mReauthId;
 
-        /** @hide */
+        @Hide
         @VisibleForTesting
         public EapAkaOption(@Nullable byte[] reauthId) {
             if (reauthId != null) {
@@ -1048,9 +1036,8 @@ public final class EapSessionConfig {
 
         /**
          * Constructs this object by deserializing a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         public static EapAkaOption fromPersistableBundle(@NonNull PersistableBundle in) {
             Objects.requireNonNull(in, "PersistableBundle is null");
@@ -1067,9 +1054,8 @@ public final class EapSessionConfig {
 
         /**
          * Serializes this object to a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         protected PersistableBundle toPersistableBundle() {
             final PersistableBundle result = new PersistableBundle();
@@ -1091,13 +1077,13 @@ public final class EapSessionConfig {
             return mReauthId;
         }
 
-        /** @hide */
+        @Hide
         @Override
         public int hashCode() {
             return Objects.hash(super.hashCode(), Arrays.hashCode(mReauthId));
         }
 
-        /** @hide */
+        @Hide
         @Override
         public boolean equals(Object o) {
             if (!(o instanceof EapAkaOption)) {
@@ -1164,9 +1150,8 @@ public final class EapSessionConfig {
      *
      * @see <a href="https://tools.ietf.org/html/rfc5998">RFC 5998#section 4, for safe eap
      * methods</a>
-     *
-     * @hide
      */
+    @Hide
     public boolean areAllMethodsEapOnlySafe() {
         for (Map.Entry<Integer, EapMethodConfig> eapConfigsEntry : mEapConfigs.entrySet()) {
             if (!eapConfigsEntry.getValue().isEapOnlySafeMethod()) {

@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike.ike3gpp;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.annotation.SuppressLint;
@@ -61,9 +62,8 @@ public final class Ike3gppParams {
 
     /**
      * Returns true if the PDU Session ID is set for this instance.
-     *
-     * @hide
      */
+    @Hide
     public boolean hasPduSessionId() {
         return mPduSessionId != PDU_SESSION_ID_UNSET;
     }

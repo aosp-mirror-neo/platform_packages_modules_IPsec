@@ -15,15 +15,16 @@
  */
 package android.net.ipsec.ike;
 
+import android.annotation.Hide;
+
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.internal.net.ipsec.ike.utils.IkeMetrics;
 import com.android.internal.net.utils.Log;
 
 /**
  * This class provides global logging methods.
- *
- * @hide
  */
+@Hide
 public final class IkeManager {
     private static final String IKE_TAG = "IKE";
     private static final boolean LOG_SENSITIVE = false;
@@ -33,18 +34,16 @@ public final class IkeManager {
 
     /**
      * Returns IKE logger.
-     *
-     * @hide
      */
+    @Hide
     public static Log getIkeLog() {
         return sIkeLog;
     }
 
     /**
      * Injects IKE logger for testing.
-     *
-     * @hide
      */
+    @Hide
     @VisibleForTesting
     public static void setIkeLog(Log log) {
         sIkeLog = log;
@@ -52,9 +51,8 @@ public final class IkeManager {
 
     /**
      * Resets IKE logger.
-     *
-     * @hide
      */
+    @Hide
     @VisibleForTesting
     public static void resetIkeLog() {
         sIkeLog = new Log(IKE_TAG, LOG_SENSITIVE);
@@ -62,18 +60,16 @@ public final class IkeManager {
 
     /**
      * Returns IKE metrics tool.
-     *
-     * @hide
      */
+    @Hide
     public static IkeMetrics getIkeMetrics() {
         return sIkeMetrics;
     }
 
     /**
      * Injects IKE metrics tool for testing.
-     *
-     * @hide
      */
+    @Hide
     @VisibleForTesting
     public static void setIkeMetrics(IkeMetrics ikeMetrics) {
         sIkeMetrics = ikeMetrics;

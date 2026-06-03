@@ -24,6 +24,7 @@ import static com.android.internal.net.eap.message.simaka.EapSimAkaAttribute.EAP
 import static com.android.internal.net.eap.message.simaka.EapSimAkaAttribute.EAP_AT_KDF;
 import static com.android.internal.net.eap.message.simaka.EapSimAkaAttribute.EAP_AT_KDF_INPUT;
 
+import android.annotation.Hide;
 import android.annotation.Nullable;
 import android.content.Context;
 import android.net.eap.EapSessionConfig.EapAkaPrimeConfig;
@@ -76,8 +77,8 @@ import javax.crypto.spec.SecretKeySpec;
  *     for Authentication and Key Agreement (EAP-AKA)</a>
  * @see <a href="https://tools.ietf.org/html/rfc5448">RFC 5448, Improved Extensible Authentication
  *     Protocol Method for 3rd Generation Authentication and Key Agreement (EAP-AKA')</a>
- * @hide
  */
+@Hide
 public class EapAkaPrimeMethodStateMachine extends EapAkaMethodStateMachine {
     public static final int K_AUT_LEN = 32;
     public static final int K_RE_LEN = 32;

@@ -15,6 +15,7 @@
  */
 package android.net.ipsec.ike.exceptions;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.net.ipsec.ike.ChildSessionCallback;
 import android.net.ipsec.ike.IkeSessionCallback;
@@ -29,8 +30,8 @@ import com.android.internal.net.ipsec.ike.utils.IkeMetrics;
  *
  * @see <a href="https://tools.ietf.org/html/rfc7296#section-2.7">RFC 7296, Internet Key Exchange
  *     Protocol Version 2 (IKEv2)</a>
- * @hide
  */
+@Hide
 // Include the NO_PROPOSAL_CHOSEN Notify payload in an encrypted response message if received
 // message is an encrypted request from SA initiator.
 public final class NoValidProposalChosenException extends IkeProtocolException {
@@ -68,13 +69,13 @@ public final class NoValidProposalChosenException extends IkeProtocolException {
      * Construct a instance of NoValidProposalChosenException from a notify payload.
      *
      * @param notifyData the notify data included in the payload.
-     * @hide
      */
+    @Hide
     public NoValidProposalChosenException(byte[] notifyData) {
         super(ERROR_TYPE_NO_PROPOSAL_CHOSEN, notifyData);
     }
 
-    /** @hide */
+    @Hide
     @Override
     protected boolean isValidDataLength(int dataLen) {
         return EXPECTED_ERROR_DATA_LEN == dataLen;
@@ -82,9 +83,8 @@ public final class NoValidProposalChosenException extends IkeProtocolException {
 
     /**
      * Returns the error code for metrics
-     *
-     * @hide
      */
+    @Hide
     @Override
     public int getMetricsErrorCode() {
         return IkeMetrics.IKE_ERROR_PROTOCOL_NO_PROPOSAL_CHOSEN;

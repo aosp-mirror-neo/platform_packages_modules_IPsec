@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.net.ipsec.ike.exceptions.AuthenticationFailedException;
 import android.net.vcn.util.PersistableBundleUtils;
@@ -48,9 +49,8 @@ public final class IkeKeyIdIdentification extends IkeIdentification {
 
     /**
      * Constructs this object by deserializing a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public static IkeKeyIdIdentification fromPersistableBundle(@NonNull PersistableBundle in) {
         Objects.requireNonNull(in, "PersistableBundle is null");
@@ -60,11 +60,11 @@ public final class IkeKeyIdIdentification extends IkeIdentification {
 
         return new IkeKeyIdIdentification(PersistableBundleUtils.toByteArray(keyIdBundle));
     }
+
     /**
      * Serializes this object to a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @Override
     @NonNull
     public PersistableBundle toPersistableBundle() {
@@ -73,14 +73,14 @@ public final class IkeKeyIdIdentification extends IkeIdentification {
         return result;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public int hashCode() {
         // idType is also hashed to prevent collisions with other IkeAuthentication subtypes
         return Objects.hash(idType, Arrays.hashCode(keyId));
     }
 
-    /** @hide */
+    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IkeKeyIdIdentification)) return false;
@@ -89,13 +89,13 @@ public final class IkeKeyIdIdentification extends IkeIdentification {
         return Arrays.equals(keyId, ((IkeKeyIdIdentification) o).keyId);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public String getIdTypeString() {
         return "Key ID";
     }
 
-    /** @hide */
+    @Hide
     @Override
     public void validateEndCertIdOrThrow(X509Certificate endCert)
             throws AuthenticationFailedException {
@@ -107,8 +107,8 @@ public final class IkeKeyIdIdentification extends IkeIdentification {
      * Retrieve the byte-representation of the ID data.
      *
      * @return the byte-representation of the ID data.
-     * @hide
      */
+    @Hide
     @Override
     public byte[] getEncodedIdData() {
         return keyId;

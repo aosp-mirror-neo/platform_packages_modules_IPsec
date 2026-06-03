@@ -18,6 +18,7 @@ package android.net.ipsec.ike.ike3gpp;
 
 import static com.android.internal.net.ipsec.ike.message.IkeNotifyPayload.ERROR_NOTIFY_TYPE_MAX;
 
+import android.annotation.Hide;
 import android.annotation.IntRange;
 import android.annotation.SuppressLint;
 import android.annotation.SystemApi;
@@ -102,7 +103,7 @@ public final class Ike3gppBackoffTimer extends Ike3gppData {
         return mBackoffCause;
     }
 
-    /** @hide */
+    @Hide
     public static boolean isValidErrorNotifyCause(IkeNotifyPayload notifyPayload) {
         return notifyPayload.isErrorNotify();
     }

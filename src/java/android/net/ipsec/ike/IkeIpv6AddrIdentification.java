@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.net.InetAddresses;
 import android.net.ipsec.ike.exceptions.AuthenticationFailedException;
@@ -38,8 +39,8 @@ public class IkeIpv6AddrIdentification extends IkeIdentification {
      *
      * @param ipv6AddrBytes IPv6 address in byte array.
      * @throws AuthenticationFailedException for decoding bytes error.
-     * @hide
      */
+    @Hide
     public IkeIpv6AddrIdentification(byte[] ipv6AddrBytes) throws AuthenticationFailedException {
         super(ID_TYPE_IPV6_ADDR);
         try {
@@ -61,9 +62,8 @@ public class IkeIpv6AddrIdentification extends IkeIdentification {
 
     /**
      * Constructs this object by deserializing a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public static IkeIpv6AddrIdentification fromPersistableBundle(@NonNull PersistableBundle in) {
         Objects.requireNonNull(in, "PersistableBundle is null");
@@ -71,11 +71,11 @@ public class IkeIpv6AddrIdentification extends IkeIdentification {
         return new IkeIpv6AddrIdentification(
                 (Inet6Address) InetAddresses.parseNumericAddress(in.getString(IP_ADDRESS_KEY)));
     }
+
     /**
      * Serializes this object to a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @Override
     @NonNull
     public PersistableBundle toPersistableBundle() {
@@ -84,14 +84,14 @@ public class IkeIpv6AddrIdentification extends IkeIdentification {
         return result;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public int hashCode() {
         // idType is also hashed to prevent collisions with other IkeAuthentication subtypes
         return Objects.hash(idType, ipv6Address);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IkeIpv6AddrIdentification)) return false;
@@ -100,13 +100,13 @@ public class IkeIpv6AddrIdentification extends IkeIdentification {
         return ipv6Address.equals(((IkeIpv6AddrIdentification) o).ipv6Address);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public String getIdTypeString() {
         return "IPv6 Address";
     }
 
-    /** @hide */
+    @Hide
     @Override
     public void validateEndCertIdOrThrow(X509Certificate endCert)
             throws AuthenticationFailedException {
@@ -118,8 +118,8 @@ public class IkeIpv6AddrIdentification extends IkeIdentification {
      * Retrieve the byte-representation of the IPv6 address.
      *
      * @return the byte-representation of the IPv6 address.
-     * @hide
      */
+    @Hide
     @Override
     public byte[] getEncodedIdData() {
         return ipv6Address.getAddress();
