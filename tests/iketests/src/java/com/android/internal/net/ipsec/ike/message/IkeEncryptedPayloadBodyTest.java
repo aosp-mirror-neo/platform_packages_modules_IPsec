@@ -35,6 +35,8 @@ import org.junit.Test;
 import java.security.GeneralSecurityException;
 import java.util.Arrays;
 
+import javax.crypto.BadPaddingException;
+
 public final class IkeEncryptedPayloadBodyTest {
     private static final String IKE_AUTH_INIT_REQUEST_HEADER =
             "5f54bf6d8b48e6e1909232b3d1edcb5c2e20230800000001000000ec";
@@ -479,5 +481,34 @@ public final class IkeEncryptedPayloadBodyTest {
                         mAesGcmFragMsg, ENCRYPTED_BODY_SKF_OFFSET, mAesGcmFragMsg.length);
 
         assertArrayEquals(expectedEncodedData, payloadBody.encode());
+    }
+
+    @Test
+    public void testDecrypt_InvalidPaddingLength_throwsBadPaddingException() throws Exception {
+        // Create plaintext where the last byte (padding length) is 255, which is larger than
+        // the plaintext length (16).
+        byte[] plaintext = new byte[16];
+        plaintext[15] = (byte) 255;
+
+        // Encrypt the corrupted plaintext
+        byte[] encrypted = mAesCbcCipher.encrypt(plaintext, mAesCbcKey, mIv);
+
+        try {
+            IkeEncryptedPayloadBody.normalModeDecrypt(encrypted, mAesCbcCipher, mAesCbcKey, mIv);
+            fail("Expected BadPaddingException due to invalid padding length.");
+        } catch (BadPaddingException expected) {
+            // Expected exception
+        }
+    }
+
+    @Test
+    public void testDecrypt_EmptyPlaintext_throwsBadPaddingException() throws Exception {
+        try {
+            IkeEncryptedPayloadBody.normalModeDecrypt(
+                    new byte[0], mAesCbcCipher, mAesCbcKey, mIv);
+            fail("Expected BadPaddingException due to empty plaintext.");
+        } catch (BadPaddingException expected) {
+            // Expected exception
+        }
     }
 }
