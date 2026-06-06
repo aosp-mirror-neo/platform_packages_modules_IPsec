@@ -15,45 +15,46 @@
  */
 package android.net.ipsec.ike.exceptions;
 
+import android.annotation.Hide;
+
 import com.android.internal.net.ipsec.ike.shim.ShimUtils;
 
 /**
  * IkeException represents a generic exception that includes internal and protocol exceptions.
  */
 public abstract class IkeException extends Exception {
-    /** @hide */
+
+    @Hide
     protected IkeException() {
         super();
     }
 
-    /** @hide */
+    @Hide
     protected IkeException(String message) {
         super(message);
     }
 
-    /** @hide */
+    @Hide
     protected IkeException(Throwable cause) {
         super(cause);
     }
 
-    /** @hide */
+    @Hide
     protected IkeException(String message, Throwable cause) {
         super(message, cause);
     }
 
     /**
      * Wrap Exception as an IkeException or do nothing if the input is already an IkeException.
-     *
-     * @hide
      */
+    @Hide
     public static IkeException wrapAsIkeException(Exception exception) {
         return ShimUtils.getInstance().getWrappedIkeException(exception);
     }
 
     /**
      * Returns the error code for metrics
-     *
-     * @hide
      */
+    @Hide
     public abstract int getMetricsErrorCode();
 }

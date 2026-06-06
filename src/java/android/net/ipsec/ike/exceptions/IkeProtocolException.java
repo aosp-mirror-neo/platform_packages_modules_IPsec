@@ -15,6 +15,7 @@
  */
 package android.net.ipsec.ike.exceptions;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.Nullable;
 import android.annotation.SystemApi;
@@ -35,7 +36,8 @@ import java.nio.ByteBuffer;
  *     Protocol Version 2 (IKEv2)</a>
  */
 public abstract class IkeProtocolException extends IkeException {
-    /** @hide */
+
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({
         ERROR_TYPE_UNSUPPORTED_CRITICAL_PAYLOAD,
@@ -93,7 +95,7 @@ public abstract class IkeProtocolException extends IkeException {
     /** Child SA in the received packet does not exist */
     public static final int ERROR_TYPE_CHILD_SA_NOT_FOUND = 44;
 
-    /** @hide */
+    @Hide
     public static final byte[] ERROR_DATA_NOT_INCLUDED = new byte[0];
 
     private static final int INTEGER_BYTE_SIZE = 4;
@@ -101,28 +103,28 @@ public abstract class IkeProtocolException extends IkeException {
     @ErrorType private final int mErrorType;
     private final byte[] mErrorData;
 
-    /** @hide */
+    @Hide
     protected IkeProtocolException(@ErrorType int code) {
         super();
         mErrorType = code;
         mErrorData = ERROR_DATA_NOT_INCLUDED;
     }
 
-    /** @hide */
+    @Hide
     protected IkeProtocolException(@ErrorType int code, String message) {
         super(message);
         mErrorType = code;
         mErrorData = ERROR_DATA_NOT_INCLUDED;
     }
 
-    /** @hide */
+    @Hide
     protected IkeProtocolException(@ErrorType int code, Throwable cause) {
         super(cause);
         mErrorType = code;
         mErrorData = ERROR_DATA_NOT_INCLUDED;
     }
 
-    /** @hide */
+    @Hide
     protected IkeProtocolException(@ErrorType int code, String message, Throwable cause) {
         super(message, cause);
         mErrorType = code;
@@ -131,9 +133,8 @@ public abstract class IkeProtocolException extends IkeException {
 
     /**
      * Construct an instance from a notify Payload.
-     *
-     * @hide
      */
+    @Hide
     protected IkeProtocolException(@ErrorType int code, byte[] notifyData) {
         super();
 
@@ -149,10 +150,10 @@ public abstract class IkeProtocolException extends IkeException {
         mErrorData = notifyData.clone();
     }
 
-    /** @hide */
+    @Hide
     protected abstract boolean isValidDataLength(int dataLen);
 
-    /** @hide */
+    @Hide
     protected static byte[] integerToByteArray(int integer, int arraySize) {
         if (arraySize > INTEGER_BYTE_SIZE) {
             throw new IllegalArgumentException(
@@ -170,7 +171,7 @@ public abstract class IkeProtocolException extends IkeException {
         return byteData;
     }
 
-    /** @hide */
+    @Hide
     protected static int byteArrayToInteger(byte[] byteArray) {
         if (byteArray == null || byteArray.length > INTEGER_BYTE_SIZE) {
             throw new IllegalArgumentException("Cannot convert the byte array to integer");
@@ -203,7 +204,6 @@ public abstract class IkeProtocolException extends IkeException {
      * they call this method.
      *
      * @return the included error data in byte array, or {@code null} if no error data is available.
-     * @hide
      */
     @SystemApi
     @Nullable
@@ -215,8 +215,8 @@ public abstract class IkeProtocolException extends IkeException {
      * Build an IKE Notification Payload for this {@link IkeProtocolException} instance.
      *
      * @return the notification payload.
-     * @hide
      */
+    @Hide
     public IkeNotifyPayload buildNotifyPayload() {
         return new IkeNotifyPayload(mErrorType, mErrorData);
     }

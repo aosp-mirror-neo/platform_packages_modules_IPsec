@@ -19,6 +19,7 @@ package com.android.internal.net.ipsec.ike.utils;
 import static android.os.MessageQueue.OnFileDescriptorEventListener.EVENT_ERROR;
 import static android.os.MessageQueue.OnFileDescriptorEventListener.EVENT_INPUT;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.net.util.SocketUtils;
@@ -69,8 +70,8 @@ import java.io.IOException;
  * FIXME: b/130058477 Find a way to share the code between network stack and code outside.
  *
  * @param <BufferType> the type of the buffer used to read data.
- * @hide
  */
+@Hide
 public abstract class FdEventsReader<BufferType> {
     private static final int FD_EVENTS = EVENT_INPUT | EVENT_ERROR;
     private static final int UNREGISTER_THIS_FD = 0;

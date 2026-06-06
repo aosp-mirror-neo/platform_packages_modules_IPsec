@@ -18,6 +18,7 @@ package android.net.eap;
 
 import static android.net.eap.EapSessionConfig.EapMethodConfig.EAP_TYPE_AKA;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.net.ipsec.ike.IkeSessionConfiguration;
@@ -30,16 +31,16 @@ import java.util.Objects;
  * EapAkaInfo represents data provided by the server during EAP AKA authentication
  */
 public final class EapAkaInfo extends EapInfo {
+
     /**
      * Re-authentication ID for next use
      *
      * <p>This identity encoding MUST follow the UTF-8 transformation format[RFC3629].
-     *
-     * @hide
      */
+    @Hide
     private final byte[] mReauthId;
 
-    /** @hide */
+    @Hide
     @VisibleForTesting
     public EapAkaInfo(@Nullable byte[] reauthId) {
         super(EAP_TYPE_AKA);

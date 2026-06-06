@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike.ike3gpp;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.annotation.SuppressLint;
@@ -29,9 +30,8 @@ import java.util.Objects;
 /**
  * Ike3gppParams is used to configure 3GPP-specific parameters to be used during an IKE Session.
  *
- * @see 3GPP ETSI TS 24.302: Access to the 3GPP Evolved Packet Core (EPC) via non-3GPP access
- *     networks
- * @hide
+ * @see "3GPP ETSI TS 24.302: Access to the 3GPP Evolved Packet Core (EPC) via non-3GPP access
+ *     networks"
  */
 @SystemApi
 public final class Ike3gppParams {
@@ -62,9 +62,8 @@ public final class Ike3gppParams {
 
     /**
      * Returns true if the PDU Session ID is set for this instance.
-     *
-     * @hide
      */
+    @Hide
     public boolean hasPduSessionId() {
         return mPduSessionId != PDU_SESSION_ID_UNSET;
     }
@@ -135,7 +134,7 @@ public final class Ike3gppParams {
          * Setting the device identity (IMEI or IMEISV) will enable Mobile Device Identity
          * Signalling support.
          *
-         * @see 3GPP 24.302 Section 7.2.6 for details of signaling exchange
+         * @see "3GPP 24.302 Section 7.2.6 for details of signaling exchange"
          * @param deviceIdentity String representing decimal digits of IMEI(SV). IMEI is 15 digits
          *     and IMEISV is 16 digits long as per spec 3GPP TS 23.300. The implementation infers
          *     the Identity Type (IMEI or IMEISV) based on the length of the deviceIdentity passed

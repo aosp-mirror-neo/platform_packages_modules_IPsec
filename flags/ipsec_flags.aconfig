@@ -2,14 +2,6 @@ package: "com.android.ipsec.flags"
 container: "com.android.ipsec"
 
 flag {
-  name: "liveness_check_api"
-  is_exported: true
-  namespace: "ipsec"
-  description: "This is a new feature includes APIs to check liveness and notify liveness status."
-  bug: "286171724"
-}
-
-flag {
   name: "dpd_disable_api"
   is_exported: true
   namespace: "ipsec"
@@ -31,11 +23,4 @@ flag {
   namespace: "ipsec"
   description: "Expose API to return enabled IKE options"
   bug: "308513922"
-}
-
-flag {
-    name: "use_cached_addresses"
-    namespace: "ipsec"
-    description: "Feature flag for enabling DNS caching during mobility update"
-    bug: "254140820"
 }

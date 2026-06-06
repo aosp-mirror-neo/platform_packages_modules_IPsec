@@ -15,6 +15,7 @@
  */
 package android.net.ipsec.ike.exceptions;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.net.ipsec.ike.ChildSessionCallback;
 import android.net.ipsec.ike.IkeSessionCallback;
@@ -29,8 +30,8 @@ import com.android.internal.net.ipsec.ike.utils.IkeMetrics;
  *
  * @see <a href="https://tools.ietf.org/html/rfc7296#section-3.10.1">RFC 7296, Internet Key Exchange
  *     Protocol Version 2 (IKEv2)</a>
- * @hide
  */
+@Hide
 // Include INVALID_SYNTAX Notify payload in an encrypted response message if current message is
 // an encrypted request and cryptographic checksum is valid. Fatal error.
 public final class InvalidSyntaxException extends IkeProtocolException {
@@ -81,13 +82,13 @@ public final class InvalidSyntaxException extends IkeProtocolException {
      * Construct a instance of InvalidSyntaxException from a notify payload.
      *
      * @param notifyData the notify data included in the payload.
-     * @hide
      */
+    @Hide
     public InvalidSyntaxException(byte[] notifyData) {
         super(ERROR_TYPE_INVALID_SYNTAX, notifyData);
     }
 
-    /** @hide */
+    @Hide
     @Override
     protected boolean isValidDataLength(int dataLen) {
         return EXPECTED_ERROR_DATA_LEN == dataLen;
@@ -95,9 +96,8 @@ public final class InvalidSyntaxException extends IkeProtocolException {
 
     /**
      * Returns the error code for metrics
-     *
-     * @hide
      */
+    @Hide
     @Override
     public int getMetricsErrorCode() {
         return IkeMetrics.IKE_ERROR_PROTOCOL_INVALID_SYNTAX;

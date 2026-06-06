@@ -17,6 +17,7 @@ package com.android.internal.net.ipsec.ike.utils;
 
 import static java.lang.Math.max;
 
+import android.annotation.Hide;
 import android.os.Handler;
 import android.system.Os;
 
@@ -33,9 +34,8 @@ import java.io.FileDescriptor;
  * name is changed to avoid confusion.
  *
  * FIXME: b/130058477 Find a way to share the code between network stack and code outside.
- *
- * @hide
  */
+@Hide
 public abstract class PacketReader extends FdEventsReader<byte[]> {
 
     public static final int DEFAULT_RECV_BUF_SIZE = 2 * 1024;

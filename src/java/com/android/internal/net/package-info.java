@@ -16,7 +16,8 @@
 
 /**
  * Exclude from API surfaces
- *
- * @hide
  */
+@Hide
 package com.android.internal.net;
+
+import android.annotation.Hide;

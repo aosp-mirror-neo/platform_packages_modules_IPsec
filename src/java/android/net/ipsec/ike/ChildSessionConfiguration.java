@@ -25,6 +25,7 @@ import static com.android.internal.net.ipsec.ike.message.IkeConfigPayload.CONFIG
 import static com.android.internal.net.ipsec.ike.message.IkeConfigPayload.CONFIG_ATTR_INTERNAL_IP6_DNS;
 import static com.android.internal.net.ipsec.ike.message.IkeConfigPayload.CONFIG_ATTR_INTERNAL_IP6_SUBNET;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.SystemApi;
 import android.net.IpPrefix;
@@ -68,9 +69,8 @@ public final class ChildSessionConfiguration {
      * <p>ChildSessionConfiguration may contain negotiated configuration information that is
      * included in a Configure(Reply) Payload. Thus the input configPayload should always be a
      * Configure(Reply), and never be a Configure(Request).
-     *
-     * @hide
      */
+    @Hide
     public ChildSessionConfiguration(
             List<IkeTrafficSelector> inTs,
             List<IkeTrafficSelector> outTs,
@@ -142,9 +142,8 @@ public final class ChildSessionConfiguration {
 
     /**
      * Construct an instance of {@link ChildSessionConfiguration}.
-     *
-     * @hide
      */
+    @Hide
     public ChildSessionConfiguration(
             List<IkeTrafficSelector> inTs, List<IkeTrafficSelector> outTs) {
         mInboundTs.addAll(inTs);
@@ -153,9 +152,8 @@ public final class ChildSessionConfiguration {
 
     /**
      * Construct an instance of {@link ChildSessionConfiguration}.
-     *
-     * @hide
      */
+    @Hide
     private ChildSessionConfiguration(
             List<IkeTrafficSelector> inTs,
             List<IkeTrafficSelector> outTs,
@@ -206,7 +204,6 @@ public final class ChildSessionConfiguration {
      *
      * @return the assigned internal addresses, or an empty list when no addresses are assigned by
      *     the remote IKE server (e.g. for a non-tunnel mode Child Session).
-     * @hide
      */
     @SystemApi
     @NonNull
@@ -219,7 +216,6 @@ public final class ChildSessionConfiguration {
      *
      * @return the internal subnets, or an empty list when no information of protected subnets is
      *     provided by the IKE server (e.g. for a non-tunnel mode Child Session).
-     * @hide
      */
     @SystemApi
     @NonNull
@@ -232,7 +228,6 @@ public final class ChildSessionConfiguration {
      *
      * @return the internal DNS server addresses, or an empty list when no DNS server is provided by
      *     the IKE server (e.g. for a non-tunnel mode Child Session).
-     * @hide
      */
     @SystemApi
     @NonNull
@@ -245,7 +240,6 @@ public final class ChildSessionConfiguration {
      *
      * @return the internal DHCP server addresses, or an empty list when no DHCP server is provided
      *     by the IKE server (e.g. for a non-tunnel mode Child Session).
-     * @hide
      */
     @SystemApi
     @NonNull
@@ -290,7 +284,6 @@ public final class ChildSessionConfiguration {
          *
          * @param address an assigned internal addresses
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -305,7 +298,6 @@ public final class ChildSessionConfiguration {
          * built.
          *
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -319,7 +311,6 @@ public final class ChildSessionConfiguration {
          *
          * @param subnet an assigned internal subnet
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -334,7 +325,6 @@ public final class ChildSessionConfiguration {
          * built.
          *
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -349,7 +339,6 @@ public final class ChildSessionConfiguration {
          *
          * @param dnsServer an assigned internal DNS server
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -364,7 +353,6 @@ public final class ChildSessionConfiguration {
          * built.
          *
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -379,7 +367,6 @@ public final class ChildSessionConfiguration {
          *
          * @param dhcpServer an assigned internal DHCP server
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -394,7 +381,6 @@ public final class ChildSessionConfiguration {
          * built.
          *
          * @return Builder this, to facilitate chaining
-         * @hide
          */
         @SystemApi
         @NonNull

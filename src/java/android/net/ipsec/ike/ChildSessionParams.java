@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike;
 
+import android.annotation.Hide;
 import android.annotation.IntRange;
 import android.annotation.NonNull;
 import android.annotation.SuppressLint;
@@ -52,19 +53,23 @@ import java.util.concurrent.TimeUnit;
  * <p>@see {@link TunnelModeChildSessionParams} and {@link TransportModeChildSessionParams}
  */
 public abstract class ChildSessionParams {
-    /** @hide */
+
+    @Hide
     protected static final int CHILD_HARD_LIFETIME_SEC_MINIMUM = 300; // 5 minutes
-    /** @hide */
+
+    @Hide
     protected static final int CHILD_HARD_LIFETIME_SEC_MAXIMUM = 14400; // 4 hours
-    /** @hide */
+
+    @Hide
     protected static final int CHILD_HARD_LIFETIME_SEC_DEFAULT = 7200; // 2 hours
 
-    /** @hide */
+    @Hide
     protected static final int CHILD_SOFT_LIFETIME_SEC_MINIMUM = 120; // 2 minutes
-    /** @hide */
+
+    @Hide
     protected static final int CHILD_SOFT_LIFETIME_SEC_DEFAULT = 3600; // 1 hour
 
-    /** @hide */
+    @Hide
     protected static final int CHILD_LIFETIME_MARGIN_SEC_MINIMUM =
             (int) TimeUnit.MINUTES.toSeconds(1L);
 
@@ -81,15 +86,20 @@ public abstract class ChildSessionParams {
     }
 
     private static final String IS_TRANPORT_KEY = "mIsTransport";
-    /** @hide */
+
+    @Hide
     protected static final String INBOUND_TS_KEY = "mInboundTrafficSelectors";
-    /** @hide */
+
+    @Hide
     protected static final String OUTBOUND_TS_KEY = "mOutboundTrafficSelectors";
-    /** @hide */
+
+    @Hide
     protected static final String SA_PROPOSALS_KEY = "mSaProposals";
-    /** @hide */
+
+    @Hide
     protected static final String HARD_LIFETIME_SEC_KEY = "mHardLifetimeSec";
-    /** @hide */
+
+    @Hide
     protected static final String SOFT_LIFETIME_SEC_KEY = "mSoftLifetimeSec";
 
     @NonNull private final IkeTrafficSelector[] mInboundTrafficSelectors;
@@ -101,7 +111,7 @@ public abstract class ChildSessionParams {
 
     private final boolean mIsTransport;
 
-    /** @hide */
+    @Hide
     protected ChildSessionParams(
             IkeTrafficSelector[] inboundTs,
             IkeTrafficSelector[] outboundTs,
@@ -119,9 +129,8 @@ public abstract class ChildSessionParams {
 
     /**
      * Constructs this object by deserializing a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public static ChildSessionParams fromPersistableBundle(@NonNull PersistableBundle in) {
         Objects.requireNonNull(in, "PersistableBundle is null");
@@ -135,9 +144,8 @@ public abstract class ChildSessionParams {
 
     /**
      * Serializes this object to a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public PersistableBundle toPersistableBundle() {
         final PersistableBundle result = new PersistableBundle();
@@ -166,7 +174,7 @@ public abstract class ChildSessionParams {
         return result;
     }
 
-    /** @hide */
+    @Hide
     protected static List<ChildSaProposal> getProposalsFromPersistableBundle(PersistableBundle in) {
         PersistableBundle proposalBundle = in.getPersistableBundle(SA_PROPOSALS_KEY);
         Objects.requireNonNull(proposalBundle, "Value for key " + SA_PROPOSALS_KEY + " was null");
@@ -174,7 +182,7 @@ public abstract class ChildSessionParams {
                 proposalBundle, ChildSaProposal::fromPersistableBundle);
     }
 
-    /** @hide */
+    @Hide
     protected static List<IkeTrafficSelector> getTsFromPersistableBundle(
             PersistableBundle in, String key) {
         PersistableBundle tsBundle = in.getPersistableBundle(key);
@@ -213,7 +221,6 @@ public abstract class ChildSessionParams {
      *
      * @deprecated Callers should use {@link #getChildSaProposals()}. This method is deprecated
      *     because its name does not match the return type,
-     * @hide
      */
     @Deprecated
     @SystemApi
@@ -244,32 +251,32 @@ public abstract class ChildSessionParams {
         return mSoftLifetimeSec;
     }
 
-    /** @hide */
+    @Hide
     public IkeTrafficSelector[] getInboundTrafficSelectorsInternal() {
         return Arrays.copyOf(mInboundTrafficSelectors, mInboundTrafficSelectors.length);
     }
 
-    /** @hide */
+    @Hide
     public IkeTrafficSelector[] getOutboundTrafficSelectorsInternal() {
         return Arrays.copyOf(mOutboundTrafficSelectors, mOutboundTrafficSelectors.length);
     }
 
-    /** @hide */
+    @Hide
     public ChildSaProposal[] getSaProposalsInternal() {
         return Arrays.copyOf(mSaProposals, mSaProposals.length);
     }
 
-    /** @hide */
+    @Hide
     public long getHardLifetimeMsInternal() {
         return TimeUnit.SECONDS.toMillis((long) mHardLifetimeSec);
     }
 
-    /** @hide */
+    @Hide
     public long getSoftLifetimeMsInternal() {
         return TimeUnit.SECONDS.toMillis((long) mSoftLifetimeSec);
     }
 
-    /** @hide */
+    @Hide
     public boolean isTransportMode() {
         return mIsTransport;
     }
@@ -303,9 +310,8 @@ public abstract class ChildSessionParams {
 
     /**
      * This class represents common information for Child Session Parameters Builders.
-     *
-     * @hide
      */
+    @Hide
     protected abstract static class Builder {
         @NonNull protected final List<IkeTrafficSelector> mInboundTsList = new LinkedList<>();
         @NonNull protected final List<IkeTrafficSelector> mOutboundTsList = new LinkedList<>();

@@ -31,6 +31,7 @@ import static com.android.internal.net.eap.message.mschapv2.EapMsChapV2TypeData.
 import static com.android.internal.net.eap.message.mschapv2.EapMsChapV2TypeData.EapMsChapV2FailureResponse.getEapMsChapV2FailureResponse;
 import static com.android.internal.net.eap.message.mschapv2.EapMsChapV2TypeData.EapMsChapV2SuccessResponse.getEapMsChapV2SuccessResponse;
 
+import android.annotation.Hide;
 import android.net.eap.EapSessionConfig.EapMethodConfig.EapMethod;
 import android.net.eap.EapSessionConfig.EapMsChapV2Config;
 
@@ -97,8 +98,8 @@ import javax.crypto.spec.DESKeySpec;
  *     Version 2 (MSCHAPv2)</a>
  * @see <a href="https://tools.ietf.org/html/rfc3079">RFC 3079, Deriving Keys for use with Microsoft
  *     Point-to-Point Encryption (MPPE)</a>
- * @hide
  */
+@Hide
 public class EapMsChapV2MethodStateMachine extends EapMethodStateMachine {
     private static final String SHA_ALG = "SHA-1";
     private static final String DES_ALG = "DES/ECB/NoPadding";

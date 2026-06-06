@@ -22,7 +22,7 @@ import static android.net.ipsec.ike.IkeSessionParams.ESP_IP_VERSION_IPV6;
 import static android.net.ipsec.ike.IkeSessionParams.IKE_NATT_KEEPALIVE_DELAY_SEC_MAX;
 import static android.net.ipsec.ike.IkeSessionParams.IKE_NATT_KEEPALIVE_DELAY_SEC_MIN;
 
-import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntRange;
 import android.annotation.NonNull;
 import android.annotation.SuppressLint;
@@ -67,23 +67,20 @@ public final class IkeSession implements AutoCloseable {
 
     /**
      * Attribution tag for IWLAN callers
-     *
-     * @hide
      */
+    @Hide
     public static final String CONTEXT_ATTRIBUTION_TAG_IWLAN = "IWLAN";
 
     /**
      * Attribution tag for VCN callers
-     *
-     * @hide
      */
+    @Hide
     public static final String CONTEXT_ATTRIBUTION_TAG_VCN = "VCN";
 
     /**
      * Attribution tag for VPN callers
-     *
-     * @hide
      */
+    @Hide
     public static final String CONTEXT_ATTRIBUTION_TAG_VPN = "VPN_MANAGER";
 
     @VisibleForTesting final IkeSessionStateMachine mIkeSessionStateMachine;
@@ -182,7 +179,7 @@ public final class IkeSession implements AutoCloseable {
         mCloseGuard.open("open");
     }
 
-    /** @hide */
+    @Hide
     @Override
     public void finalize() {
         if (mCloseGuard != null) {
@@ -303,7 +300,6 @@ public final class IkeSession implements AutoCloseable {
      * Update the IkeSession's underlying Network to use the specified Network.
      *
      * @see #setNetwork(Network, int, int)
-     * @hide
      */
     @SystemApi
     public void setNetwork(@NonNull Network network) {
@@ -356,7 +352,6 @@ public final class IkeSession implements AutoCloseable {
      *     in IkeSessionParams, or if the Network was not specified in IkeSessionParams.
      * @throws UnsupportedOperationException if the provided option is not supported.
      * @see IkeSessionParams#getNattKeepAliveDelaySeconds()
-     * @hide
      */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public void setNetwork(
@@ -387,7 +382,6 @@ public final class IkeSession implements AutoCloseable {
      * {@link IkeSessionParams#IKE_OPTION_AUTOMATIC_KEEPALIVE_ON_OFF} option is turned on.
      *
      * @param underpinnedNetwork the network underpinned by this session.
-     * @hide
      */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public void setUnderpinnedNetwork(@NonNull Network underpinnedNetwork) {
@@ -454,11 +448,8 @@ public final class IkeSession implements AutoCloseable {
      * timeout, The IkeSession will be closed. Session closing is also notified to {@link
      * IkeSessionCallback#onClosedWithException} with {@link
      * android.net.ipsec.ike.exceptions.IkeTimeoutException} cause.
-     *
-     * @hide
      */
     @SystemApi
-    @FlaggedApi("com.android.ipsec.flags.liveness_check_api")
     public void requestLivenessCheck() {
         mIkeSessionStateMachine.requestLivenessCheck();
     }
@@ -468,7 +459,6 @@ public final class IkeSession implements AutoCloseable {
      *
      * @param pw Print writer
      */
-    @FlaggedApi("com.android.ipsec.flags.dumpsys_api")
     public void dump(@NonNull PrintWriter pw) {
         // Please make sure that the dump is thread-safe
         // so the client won't get a crash or exception when adding codes to the dump.

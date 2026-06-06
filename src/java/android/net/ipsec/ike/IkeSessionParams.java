@@ -22,7 +22,7 @@ import static android.system.OsConstants.AF_INET6;
 import static com.android.internal.net.ipsec.ike.utils.IkeCertUtils.certificateFromByteArray;
 import static com.android.internal.net.ipsec.ike.utils.IkeCertUtils.privateKeyFromByteArray;
 
-import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.IntRange;
 import android.annotation.NonNull;
@@ -74,34 +74,41 @@ import java.util.concurrent.TimeUnit;
  * lifetime.
  */
 public final class IkeSessionParams {
-    /** @hide */
+
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({IKE_AUTH_METHOD_PSK, IKE_AUTH_METHOD_PUB_KEY_SIGNATURE, IKE_AUTH_METHOD_EAP})
     public @interface IkeAuthMethod {}
 
     // Constants to describe user configured authentication methods.
-    /** @hide */
+
+    @Hide
     public static final int IKE_AUTH_METHOD_PSK = 1;
-    /** @hide */
+
+    @Hide
     public static final int IKE_AUTH_METHOD_PUB_KEY_SIGNATURE = 2;
-    /** @hide */
+
+    @Hide
     public static final int IKE_AUTH_METHOD_EAP = 3;
 
-    /** @hide */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({AUTH_DIRECTION_LOCAL, AUTH_DIRECTION_REMOTE, AUTH_DIRECTION_BOTH})
     public @interface AuthDirection {}
 
     // Constants to describe which side (local and/or remote) the authentication configuration will
     // be used.
-    /** @hide */
+
+    @Hide
     public static final int AUTH_DIRECTION_LOCAL = 1;
-    /** @hide */
+
+    @Hide
     public static final int AUTH_DIRECTION_REMOTE = 2;
-    /** @hide */
+
+    @Hide
     public static final int AUTH_DIRECTION_BOTH = 3;
 
-    /** @hide */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({
         IKE_OPTION_ACCEPT_ANY_REMOTE_ID,
@@ -113,7 +120,8 @@ public final class IkeSessionParams {
         IKE_OPTION_AUTOMATIC_ADDRESS_FAMILY_SELECTION,
         IKE_OPTION_AUTOMATIC_NATT_KEEPALIVES,
         IKE_OPTION_AUTOMATIC_KEEPALIVE_ON_OFF,
-        IKE_OPTION_FORCE_DNS_RESOLUTION
+        IKE_OPTION_FORCE_DNS_RESOLUTION,
+        IKE_OPTION_MOBIKE_RETRANSMIT_SUSPENSION
     })
     public @interface IkeOption {}
 
@@ -218,7 +226,6 @@ public final class IkeSessionParams {
      *
      * @see {@link IKE_OPTION_MOBIKE}
      * @see {@link IkeSession#setNetwork(Network)}
-     * @hide
      */
     @SystemApi public static final int IKE_OPTION_REKEY_MOBILITY = 5;
 
@@ -229,9 +236,8 @@ public final class IkeSessionParams {
      * For example, IPv6 ESP may not be hardware-accelerated by middleboxes, or completely
      * black-holed. This option allows the IKE session to automatically select based on the IP
      * address family it perceives as the most likely to work well.
-     *
-     * @hide
      */
+    @Hide
     public static final int IKE_OPTION_AUTOMATIC_ADDRESS_FAMILY_SELECTION = 6;
 
     /**
@@ -239,9 +245,8 @@ public final class IkeSessionParams {
      *
      * <p>NATT keepalive timers will be selected and adjusted based on the underlying network
      * configurations, and updated as underlying network configurations change.
-     *
-     * @hide
      */
+    @Hide
     public static final int IKE_OPTION_AUTOMATIC_NATT_KEEPALIVES = 7;
 
     /**
@@ -256,8 +261,6 @@ public final class IkeSessionParams {
      *
      * <p>This option applies to only hardware keepalive. When keepalive switches to software
      * keepalive because of errors on hardware keepalive, this option may be ignored.
-     *
-     * @hide
      */
     // TODO(b/269200616): Move software keepalive mechanism to other place with the required
     //  permission to get TCP socket status via netlink commands to also get benefit from this
@@ -271,37 +274,45 @@ public final class IkeSessionParams {
      * <p>Note: Forcing DNS lookups may introduce delays or even failures in network migration.
      *
      * @see IkeSession#setNetwork(Network)
-     * @hide
      */
+    @Hide
     // TODO: b/340950997 Expose this option
     public static final int IKE_OPTION_FORCE_DNS_RESOLUTION = 9;
 
+    /**
+     * If set, the IKE library will suspend retransmissions when the underlying network is lost
+     * during a MOBIKE-enabled session.
+     *
+     * <p>Retransmissions will remain suspended until a new network is set or the session is
+     * terminated.
+     */
+    @Hide
+    public static final int IKE_OPTION_MOBIKE_RETRANSMIT_SUSPENSION = 10;
+
     private static final int MIN_IKE_OPTION = IKE_OPTION_ACCEPT_ANY_REMOTE_ID;
-    private static final int MAX_IKE_OPTION = IKE_OPTION_FORCE_DNS_RESOLUTION;
+    private static final int MAX_IKE_OPTION = IKE_OPTION_MOBIKE_RETRANSMIT_SUSPENSION;
 
     /**
      * Automatically choose the IP version for ESP packets.
-     * @hide
      */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public static final int ESP_IP_VERSION_AUTO = 0;
 
     /**
      * Use IPv4 for ESP packets.
-     * @hide
      */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public static final int ESP_IP_VERSION_IPV4 = 4;
 
     /**
      * Use IPv6 for ESP packets.
-     * @hide
      */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public static final int ESP_IP_VERSION_IPV6 = 6;
 
     // IP version to store in mEspIpVersion.
-    /** @hide */
+
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({
             ESP_IP_VERSION_AUTO,
@@ -312,7 +323,6 @@ public final class IkeSessionParams {
 
     /**
      * Automatically choose the encapsulation type for ESP packets.
-     * @hide
      */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public static final int ESP_ENCAP_TYPE_AUTO = 0;
@@ -324,8 +334,6 @@ public final class IkeSessionParams {
      * performing mobility update from an environment with a NAT, as an attempt to stop using
      * UDP encapsulation for the ESP packets. If IKE Session still detects a NAT in this case,
      * the IKE Session will be terminated.
-     *
-     * @hide
      */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public static final int ESP_ENCAP_TYPE_NONE = -1;
@@ -336,14 +344,13 @@ public final class IkeSessionParams {
      * Under this encapsulation type, the IKE Session will send NAT detection and fake a local
      * NAT. In this case the IKE Session will always encapsulate ESP packets in UDP as long as
      * the server also supports NAT traversal.
-     *
-     * @hide
      */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public static final int ESP_ENCAP_TYPE_UDP = 17;
 
     // Encap type to store in mEspEncapType.
-    /** @hide */
+
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({
             ESP_ENCAP_TYPE_AUTO,
@@ -360,7 +367,6 @@ public final class IkeSessionParams {
      * that the keepalive delay should be deduced automatically from the underlying network.
      *
      * @see #getNattKeepAliveDelaySeconds
-     * @hide
      */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public static final int NATT_KEEPALIVE_INTERVAL_AUTO = -1;
@@ -370,10 +376,9 @@ public final class IkeSessionParams {
      *
      * <p>@see {@link Builder#setDpdDelaySeconds}
      */
-    @FlaggedApi("com.android.ipsec.flags.dpd_disable_api")
     public static final int IKE_DPD_DELAY_SEC_DISABLED = Integer.MAX_VALUE;
 
-    /** @hide */
+    @Hide
     public static final SparseArray<String> IP_VERSION_TO_STR;
 
     static {
@@ -383,7 +388,7 @@ public final class IkeSessionParams {
         IP_VERSION_TO_STR.put(ESP_IP_VERSION_IPV6, "IPV6");
     }
 
-    /** @hide */
+    @Hide
     public static final SparseArray<String> ENCAP_TYPE_TO_STR;
 
     static {
@@ -393,64 +398,80 @@ public final class IkeSessionParams {
         ENCAP_TYPE_TO_STR.put(ESP_ENCAP_TYPE_UDP, "UDP");
     }
 
-    /** @hide */
+    @Hide
     @VisibleForTesting static final int IKE_HARD_LIFETIME_SEC_MINIMUM = 300; // 5 minutes
-    /** @hide */
+
+    @Hide
     @VisibleForTesting static final int IKE_HARD_LIFETIME_SEC_MAXIMUM = 86400; // 24 hours
-    /** @hide */
+
+    @Hide
     @VisibleForTesting static final int IKE_HARD_LIFETIME_SEC_DEFAULT = 14400; // 4 hours
 
-    /** @hide */
+    @Hide
     @VisibleForTesting static final int IKE_SOFT_LIFETIME_SEC_MINIMUM = 120; // 2 minutes
-    /** @hide */
+
+    @Hide
     @VisibleForTesting static final int IKE_SOFT_LIFETIME_SEC_DEFAULT = 7200; // 2 hours
 
-    /** @hide */
+    @Hide
     @VisibleForTesting
     static final int IKE_LIFETIME_MARGIN_SEC_MINIMUM = (int) TimeUnit.MINUTES.toSeconds(1L);
 
-    /** @hide */
+    @Hide
     @VisibleForTesting static final int IKE_DPD_DELAY_SEC_MIN = 20;
-    /** @hide */
+
+    @Hide
     @VisibleForTesting static final int IKE_DPD_DELAY_SEC_MAX = 1800; // 30 minutes
-    /** @hide */
+
+    @Hide
     @VisibleForTesting static final int IKE_DPD_DELAY_SEC_DEFAULT = 120; // 2 minutes
 
-    /** @hide */
+    @Hide
     @VisibleForTesting public static final int IKE_NATT_KEEPALIVE_DELAY_SEC_MIN = 10;
-    /** @hide */
+
+    @Hide
     @VisibleForTesting public static final int IKE_NATT_KEEPALIVE_DELAY_SEC_MAX = 3600;
-    /** @hide */
+
+    @Hide
     @VisibleForTesting static final int IKE_NATT_KEEPALIVE_DELAY_SEC_DEFAULT = 10;
 
-    /** @hide */
+    @Hide
     @VisibleForTesting static final int DSCP_MIN = 0;
-    /** @hide */
+
+    @Hide
     @VisibleForTesting static final int DSCP_MAX = 63;
-    /** @hide */
+
+    @Hide
     @VisibleForTesting static final int DSCP_DEFAULT = 0;
 
-    /** @hide */
+    @Hide
     @VisibleForTesting static final int IKE_RETRANS_TIMEOUT_MS_MIN = 500;
-    /** @hide */
+
+    @Hide
     @VisibleForTesting
     static final int IKE_RETRANS_TIMEOUT_MS_MAX = (int) TimeUnit.MINUTES.toMillis(30L);
-    /** @hide */
+
+    @Hide
     @VisibleForTesting static final int IKE_RETRANS_MAX_ATTEMPTS_MAX = 10;
-    /** @hide */
+
+    @Hide
     @VisibleForTesting
     static final int[] IKE_RETRANS_TIMEOUT_MS_LIST_DEFAULT =
             new int[] {500, 1000, 2000, 4000, 8000};
 
-    /** @hide */
+    @Hide
     @VisibleForTesting static final int LIVENESS_RETRANS_TIMEOUT_MS_MIN = 500;
-    /** @hide */
+
+    @Hide
     @VisibleForTesting static final int LIVENESS_RETRANS_TIMEOUT_MS_MAX = 30000;
-    /** @hide */
+
+    @Hide
     @VisibleForTesting static final int LIVENESS_RETRANS_TIMEOUT_MS_TOTAL = 30000;
-    /** @hide */
+
+    @Hide
     @VisibleForTesting static final int LIVENESS_RETRANS_MAX_ATTEMPTS_MAX = 10;
-    /** @hide */
+
+    @Hide
     @VisibleForTesting
     static final int[] LIVENESS_RETRANS_TIMEOUT_MS_LIST_DEFAULT =
             new int[] {500, 1000, 2000, 4000, 8000};
@@ -586,9 +607,8 @@ public final class IkeSessionParams {
      *
      * <p>Constructed IkeSessionParams is guaranteed to be valid, as checked by the
      * IkeSessionParams.Builder
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public static IkeSessionParams fromPersistableBundle(@NonNull PersistableBundle in) {
         Objects.requireNonNull(in, "PersistableBundle is null");
@@ -650,11 +670,11 @@ public final class IkeSessionParams {
 
         return builder.build();
     }
+
     /**
      * Serializes this object to a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public PersistableBundle toPersistableBundle() {
         if (mCallerConfiguredNetwork != null || mIke3gppExtension != null) {
@@ -712,9 +732,8 @@ public final class IkeSessionParams {
      * <p>This getter is for internal use. Not matter {@link Builder#Builder(Context)} or {@link
      * Builder#Builder()} is used, this method will always return null if no Network was set by the
      * caller.
-     *
-     * @hide
      */
+    @Hide
     @Nullable
     public Network getConfiguredNetwork() {
         return mCallerConfiguredNetwork;
@@ -744,7 +763,6 @@ public final class IkeSessionParams {
      *
      * @deprecated Callers should use {@link #getIkeSaProposals()}. This method is deprecated
      *     because its name does not match the return type.
-     * @hide
      */
     @Deprecated
     @SystemApi
@@ -759,7 +777,7 @@ public final class IkeSessionParams {
         return Arrays.asList(mSaProposals);
     }
 
-    /** @hide */
+    @Hide
     public IkeSaProposal[] getSaProposalsInternal() {
         return mSaProposals;
     }
@@ -822,8 +840,6 @@ public final class IkeSessionParams {
 
     /**
      * Retrieves the DSCP field of IKE packets.
-     *
-     * @hide
      */
     @SystemApi
     @IntRange(from = DSCP_MIN, to = DSCP_MAX)
@@ -833,7 +849,6 @@ public final class IkeSessionParams {
 
     /**
      * Retrieves the IP version.
-     * @hide
      */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     @EspIpVersion public int getIpVersion() {
@@ -842,7 +857,6 @@ public final class IkeSessionParams {
 
     /**
      * Retrieves the encap type.
-     * @hide
      */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     @EspEncapType public int getEncapType() {
@@ -869,11 +883,8 @@ public final class IkeSessionParams {
      *
      * <p>@see {@link Builder#setLivenessRetransmissionTimeoutsMillis} for more information about
      * how the list is structured.
-     *
-     * @hide
      */
     @SystemApi
-    @FlaggedApi("com.android.ipsec.flags.liveness_check_api")
     @NonNull
     public int[] getLivenessRetransmissionTimeoutsMillis() {
         return mLivenessRetransTimeoutMsList;
@@ -881,8 +892,6 @@ public final class IkeSessionParams {
 
     /**
      * Retrieves the configured Ike3gppExtension, or null if it was not set.
-     *
-     * @hide
      */
     @SystemApi
     @Nullable
@@ -911,7 +920,6 @@ public final class IkeSessionParams {
      * @return A Set of enabled IKE options that have been added using {@link
      *     Builder#addIkeOption(int)}
      */
-    @FlaggedApi("com.android.ipsec.flags.enabled_ike_options_api")
     @NonNull
     @IkeOption
     public Set<Integer> getIkeOptions() {
@@ -930,30 +938,28 @@ public final class IkeSessionParams {
         return result;
     }
 
-    /** @hide */
+    @Hide
     public long getHardLifetimeMsInternal() {
         return TimeUnit.SECONDS.toMillis((long) mHardLifetimeSec);
     }
 
-    /** @hide */
+    @Hide
     public long getSoftLifetimeMsInternal() {
         return TimeUnit.SECONDS.toMillis((long) mSoftLifetimeSec);
     }
 
-    /** @hide */
+    @Hide
     public boolean isIkeFragmentationSupported() {
         return mIsIkeFragmentationSupported;
     }
 
-    /** @hide */
+    @Hide
     public IkeConfigAttribute[] getConfigurationAttributesInternal() {
         return mConfigRequests;
     }
 
     /**
      * Retrieves the list of Configuration Requests
-     *
-     * @hide
      */
     @SystemApi
     @NonNull
@@ -961,7 +967,7 @@ public final class IkeSessionParams {
         return Collections.unmodifiableList(Arrays.asList(mConfigRequests));
     }
 
-    /** @hide */
+    @Hide
     @Override
     public int hashCode() {
         return Objects.hash(
@@ -987,7 +993,7 @@ public final class IkeSessionParams {
                 mEncapType);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IkeSessionParams)) {
@@ -1020,16 +1026,12 @@ public final class IkeSessionParams {
 
     /**
      * Represents an IKE session configuration request type
-     *
-     * @hide
      */
     @SystemApi
     public interface IkeConfigRequest {}
 
     /**
      * Represents an IPv4 P_CSCF request
-     *
-     * @hide
      */
     @SystemApi
     public interface ConfigRequestIpv4PcscfServer extends IkeConfigRequest {
@@ -1045,8 +1047,6 @@ public final class IkeSessionParams {
 
     /**
      * Represents an IPv6 P_CSCF request
-     *
-     * @hide
      */
     @SystemApi
     public interface ConfigRequestIpv6PcscfServer extends IkeConfigRequest {
@@ -1064,12 +1064,14 @@ public final class IkeSessionParams {
     public abstract static class IkeAuthConfig {
         private static final String AUTH_METHOD_KEY = "mAuthMethod";
         private static final String AUTH_DIRECTION_KEY = "mAuthDirection";
-        /** @hide */
+
+        @Hide
         @IkeAuthMethod public final int mAuthMethod;
-        /** @hide */
+
+        @Hide
         @AuthDirection public final int mAuthDirection;
 
-        /** @hide */
+        @Hide
         IkeAuthConfig(@IkeAuthMethod int authMethod, @AuthDirection int authDirection) {
             mAuthMethod = authMethod;
             mAuthDirection = authDirection;
@@ -1077,9 +1079,8 @@ public final class IkeSessionParams {
 
         /**
          * Constructs this object by deserializing a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         public static IkeAuthConfig fromPersistableBundle(PersistableBundle in) {
             Objects.requireNonNull(in, "PersistableBundle is null");
@@ -1109,9 +1110,8 @@ public final class IkeSessionParams {
 
         /**
          * Serializes this object to a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         protected PersistableBundle toPersistableBundle() {
             final PersistableBundle result = new PersistableBundle();
@@ -1144,10 +1144,11 @@ public final class IkeSessionParams {
      */
     public static class IkeAuthPskConfig extends IkeAuthConfig {
         private static final String PSK_KEY = "mPsk";
-        /** @hide */
+
+        @Hide
         @NonNull public final byte[] mPsk;
 
-        /** @hide */
+        @Hide
         @VisibleForTesting
         IkeAuthPskConfig(byte[] psk) {
             super(IKE_AUTH_METHOD_PSK, AUTH_DIRECTION_BOTH);
@@ -1156,9 +1157,8 @@ public final class IkeSessionParams {
 
         /**
          * Constructs this object by deserializing a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         public static IkeAuthPskConfig fromPersistableBundle(@NonNull PersistableBundle in) {
             Objects.requireNonNull(in, "PersistableBundle is null");
@@ -1171,9 +1171,8 @@ public final class IkeSessionParams {
 
         /**
          * Serializes this object to a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @Override
         @NonNull
         public PersistableBundle toPersistableBundle() {
@@ -1210,16 +1209,16 @@ public final class IkeSessionParams {
      */
     public static class IkeAuthDigitalSignRemoteConfig extends IkeAuthConfig {
         private static final String TRUST_CERT_KEY = "TRUST_CERT_KEY";
-        /** @hide */
+
+        @Hide
         @Nullable public final TrustAnchor mTrustAnchor;
 
         /**
          * If a certificate is provided, it MUST be the root CA used by the remote (server), or
          * authentication will fail. If no certificate is provided, any root CA in the system's
          * truststore is considered acceptable.
-         *
-         * @hide
          */
+        @Hide
         @VisibleForTesting
         IkeAuthDigitalSignRemoteConfig(@Nullable X509Certificate caCert) {
             super(IKE_AUTH_METHOD_PUB_KEY_SIGNATURE, AUTH_DIRECTION_REMOTE);
@@ -1237,9 +1236,8 @@ public final class IkeSessionParams {
 
         /**
          * Constructs this object by deserializing a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         public static IkeAuthDigitalSignRemoteConfig fromPersistableBundle(
                 @NonNull PersistableBundle in) {
@@ -1258,9 +1256,8 @@ public final class IkeSessionParams {
 
         /**
          * Serializes this object to a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @Override
         @NonNull
         public PersistableBundle toPersistableBundle() {
@@ -1324,16 +1321,17 @@ public final class IkeSessionParams {
         private static final String END_CERT_KEY = "mEndCert";
         private static final String INTERMEDIATE_CERTS_KEY = "mIntermediateCerts";
         private static final String PRIVATE_KEY_KEY = "mPrivateKey";
-        /** @hide */
+
+        @Hide
         @NonNull public final X509Certificate mEndCert;
 
-        /** @hide */
+        @Hide
         @NonNull public final List<X509Certificate> mIntermediateCerts;
 
-        /** @hide */
+        @Hide
         @NonNull public final PrivateKey mPrivateKey;
 
-        /** @hide */
+        @Hide
         @VisibleForTesting
         IkeAuthDigitalSignLocalConfig(
                 @NonNull X509Certificate clientEndCert,
@@ -1347,9 +1345,8 @@ public final class IkeSessionParams {
 
         /**
          * Constructs this object by deserializing a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         public static IkeAuthDigitalSignLocalConfig fromPersistableBundle(
                 @NonNull PersistableBundle in) {
@@ -1380,9 +1377,8 @@ public final class IkeSessionParams {
 
         /**
          * Serializes this object to a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @Override
         @NonNull
         public PersistableBundle toPersistableBundle() {
@@ -1457,10 +1453,10 @@ public final class IkeSessionParams {
     public static class IkeAuthEapConfig extends IkeAuthConfig {
         private static final String EAP_CONFIG_KEY = "mEapConfig";
 
-        /** @hide */
+        @Hide
         @NonNull public final EapSessionConfig mEapConfig;
 
-        /** @hide */
+        @Hide
         @VisibleForTesting
         IkeAuthEapConfig(EapSessionConfig eapConfig) {
             super(IKE_AUTH_METHOD_EAP, AUTH_DIRECTION_LOCAL);
@@ -1470,9 +1466,8 @@ public final class IkeSessionParams {
 
         /**
          * Constructs this object by deserializing a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         public static IkeAuthEapConfig fromPersistableBundle(@NonNull PersistableBundle in) {
             Objects.requireNonNull(in, "PersistableBundle null");
@@ -1488,9 +1483,8 @@ public final class IkeSessionParams {
 
         /**
          * Serializes this object to a PersistableBundle
-         *
-         * @hide
          */
+        @Hide
         @Override
         @NonNull
         public PersistableBundle toPersistableBundle() {
@@ -1584,7 +1578,6 @@ public final class IkeSessionParams {
          * @deprecated Callers should use {@link #Builder()}.This method is deprecated because it is
          *     unnecessary to try resolving a default network or to validate network is connected
          *     before {@link IkeSession} starts the setup process.
-         * @hide
          */
         @Deprecated
         @SystemApi
@@ -1597,7 +1590,7 @@ public final class IkeSessionParams {
          */
         public Builder() {}
 
-        /** @hide */
+        @Hide
         // TODO: b/178389011 This constructor should be removed when #Builder(Context) can be safely
         // removed. See #Builder(Context) for reasons.
         @VisibleForTesting
@@ -1724,7 +1717,6 @@ public final class IkeSessionParams {
          * @return Builder this, to facilitate chaining.
          * @deprecated Callers should use {@link #addIkeSaProposal(IkeSaProposal)}. This method is
          *     deprecated because its name does not match the input type.
-         * @hide
          */
         @Deprecated
         @SystemApi
@@ -1755,9 +1747,8 @@ public final class IkeSessionParams {
 
         /**
          * Configures authentication for IKE Session. Internal use only.
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         private Builder setAuth(IkeAuthConfig local, IkeAuthConfig remote) {
             mLocalAuthConfig = local;
@@ -1927,9 +1918,8 @@ public final class IkeSessionParams {
 
         /**
          * Adds a configuration request. Internal use only.
-         *
-         * @hide
          */
+        @Hide
         @NonNull
         private Builder addConfigRequest(IkeConfigAttribute configReq) {
             mConfigRequestList.add(configReq);
@@ -1942,7 +1932,6 @@ public final class IkeSessionParams {
          *
          * @param address the requested P_CSCF address.
          * @return Builder this, to facilitate chaining.
-         * @hide
          */
         // #getConfigurationRequests is defined to retrieve PCSCF server requests
         @SuppressLint("MissingGetterMatchingBuilder")
@@ -1968,7 +1957,6 @@ public final class IkeSessionParams {
          * @param addressFamily the address family. Only {@code AF_INET} and {@code AF_INET6} are
          *     allowed.
          * @return Builder this, to facilitate chaining.
-         * @hide
          */
         // #getConfigurationRequests is defined to retrieve PCSCF server requests
         @SuppressLint("MissingGetterMatchingBuilder")
@@ -2077,7 +2065,6 @@ public final class IkeSessionParams {
          *     Differentiated Services Field Codepoints (DSCP)</a>
          * @param dscp the dscp value. Defaults to 0.
          * @return Builder this, to facilitate chaining.
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -2094,7 +2081,6 @@ public final class IkeSessionParams {
          *
          * @param ipVersion the IP version to use.
          * @return the {@code Builder} to facilitate chaining.
-         * @hide
          */
         @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
         @NonNull
@@ -2113,7 +2099,6 @@ public final class IkeSessionParams {
          *
          * @param encapType the IP version to use.
          * @return the {@code Builder} to facilitate chaining.
-         * @hide
          */
         @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
         @NonNull
@@ -2179,10 +2164,8 @@ public final class IkeSessionParams {
          * @param retransTimeoutMillisList the array of relative retransmission timeout in
          *     milliseconds for checking peer's liveness.
          * @return Builder this, to facilitate chaining.
-         * @hide
          */
         @SystemApi
-        @FlaggedApi("com.android.ipsec.flags.liveness_check_api")
         @NonNull
         public Builder setLivenessRetransmissionTimeoutsMillis(
                 @NonNull int[] retransTimeoutMillisList) {
@@ -2216,11 +2199,10 @@ public final class IkeSessionParams {
          * <p>Setting the Ike3gppExtension also enables support for non-configurable payloads, such
          * as the Notify - BACKOFF_TIMER payload.
          *
-         * @see 3GPP ETSI TS 24.302: Access to the 3GPP Evolved Packet Core (EPC) via non-3GPP
-         *     access networks
+         * @see "3GPP ETSI TS 24.302: Access to the 3GPP Evolved Packet Core (EPC) via non-3GPP
+         *     access networks"
          * @param ike3gppExtension the Ike3gppExtension to use for this IKE Session.
          * @return Builder this, to facilitate chaining.
-         * @hide
          */
         @SystemApi
         @NonNull
@@ -2243,7 +2225,7 @@ public final class IkeSessionParams {
             return addIkeOptionInternal(ikeOption);
         }
 
-        /** @hide */
+        @Hide
         @NonNull
         public Builder addIkeOptionInternal(@IkeOption int ikeOption) {
             validateIkeOptionOrThrow(ikeOption);
@@ -2381,8 +2363,8 @@ public final class IkeSessionParams {
      *
      * @param pw {@link PrintWriter} to write the state of the object.
      * @param prefix prefix for indentation
-     * @hide
      */
+    @Hide
     public void dump(PrintWriter pw, String prefix) {
         // Please make sure that the dump is thread-safe
         // so the client won't get a crash or exception when adding codes to the dump.

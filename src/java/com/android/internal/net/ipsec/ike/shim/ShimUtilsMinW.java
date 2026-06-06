@@ -22,9 +22,4 @@ public class ShimUtilsMinW extends ShimUtilsU {
     ShimUtilsMinW() {
         super();
     }
-
-    @Override
-    public boolean suspendOnNetworkLossEnabled() {
-        return false;
-    }
 }

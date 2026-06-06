@@ -16,16 +16,19 @@
 
 package android.net.eap;
 
+import android.annotation.Hide;
+
 import static android.net.eap.EapSessionConfig.EapMethodConfig.EapMethod;
 
 /**
  * EapInfo represents data provided by the server during EAP authentication
  */
 public abstract class EapInfo {
-    /** @hide */
+
+    @Hide
     private final int mEapMethodType;
 
-    /** @hide */
+    @Hide
     protected EapInfo(@EapMethod int eapMethodType) {
         mEapMethodType = eapMethodType;
     }

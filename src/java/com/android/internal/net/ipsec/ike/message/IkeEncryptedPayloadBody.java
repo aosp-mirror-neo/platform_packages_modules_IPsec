@@ -30,6 +30,7 @@ import java.security.SecureRandom;
 import java.util.Arrays;
 
 import javax.crypto.AEADBadTagException;
+import javax.crypto.BadPaddingException;
 import javax.crypto.IllegalBlockSizeException;
 
 /**
@@ -278,7 +279,7 @@ final class IkeEncryptedPayloadBody {
             IkeNormalModeCipher decryptCipher,
             byte[] decryptionKey,
             byte[] iv)
-            throws IllegalBlockSizeException {
+            throws IllegalBlockSizeException, BadPaddingException {
         byte[] paddedPlaintext = decryptCipher.decrypt(encryptedData, decryptionKey, iv);
 
         return stripPadding(paddedPlaintext);
@@ -326,7 +327,7 @@ final class IkeEncryptedPayloadBody {
             byte[] dataToAuthenticate,
             byte[] decryptionKey,
             byte[] iv)
-            throws AEADBadTagException {
+            throws AEADBadTagException, BadPaddingException {
         ByteBuffer dataWithChecksumBuffer =
                 ByteBuffer.allocate(encryptedData.length + checksum.length);
         dataWithChecksumBuffer.put(encryptedData);
@@ -363,10 +364,23 @@ final class IkeEncryptedPayloadBody {
         return padBuffer.array();
     }
 
-    private static byte[] stripPadding(byte[] paddedPlaintext) {
+    private static byte[] stripPadding(byte[] paddedPlaintext) throws BadPaddingException {
+        if (paddedPlaintext.length < PAD_LEN_LEN) {
+            // Reject plaintext shorter than the minimum required length (PAD_LEN_LEN) to prevent
+            // out-of-bounds array read during padding parsing.
+            throw new BadPaddingException("Decrypted plaintext is too short");
+        }
         // Remove padding. Pad length value is the last byte of the padded unencrypted data.
         int padLength = Byte.toUnsignedInt(paddedPlaintext[paddedPlaintext.length - 1]);
         int decryptedDataLen = paddedPlaintext.length - padLength - PAD_LEN_LEN;
+
+        if (decryptedDataLen < 0) {
+            // Prevent negative array size allocation to mitigate potential out-of-bounds array
+            // access (ArrayIndexOutOfBoundsException/IllegalArgumentException) which could cause a
+            // Denial of Service (DoS).
+            throw new BadPaddingException(
+                    "Decrypted data length is negative: " + decryptedDataLen);
+        }
 
         return Arrays.copyOfRange(paddedPlaintext, 0, decryptedDataLen);
     }

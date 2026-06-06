@@ -34,6 +34,7 @@ import static android.net.ipsec.ike.exceptions.IkeProtocolException.ERROR_TYPE_T
 import static android.net.ipsec.ike.exceptions.IkeProtocolException.ERROR_TYPE_TS_UNACCEPTABLE;
 import static android.net.ipsec.ike.exceptions.IkeProtocolException.ERROR_TYPE_UNSUPPORTED_CRITICAL_PAYLOAD;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.net.ipsec.ike.exceptions.AuthenticationFailedException;
 import android.net.ipsec.ike.exceptions.ChildSaNotFoundException;
@@ -179,7 +180,8 @@ public final class IkeNotifyPayload extends IkeInformationalPayload {
     public static final int NOTIFY_TYPE_SIGNATURE_HASH_ALGORITHMS = 16431;
 
     private static final int NOTIFY_HEADER_LEN = 4;
-    /** @hide */
+
+    @Hide
     public static final int ERROR_NOTIFY_TYPE_MAX = 16383;
 
     private static final String NAT_DETECTION_DIGEST_ALGORITHM = "SHA-1";

@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.SuppressLint;
 import android.net.vcn.util.PersistableBundleUtils;
@@ -63,8 +64,8 @@ public final class IkeSaProposal extends SaProposal {
      * @param prfs pseudorandom functions
      * @param integrityAlgos integrity algorithms
      * @param dhGroups Diffie-Hellman Groups
-     * @hide
      */
+    @Hide
     public IkeSaProposal(
             EncryptionTransform[] encryptionAlgos,
             PrfTransform[] prfs,
@@ -78,9 +79,8 @@ public final class IkeSaProposal extends SaProposal {
      * Constructs this object by deserializing a PersistableBundle
      *
      * <p>Constructed proposals are guaranteed to be valid, as checked by the IkeSaProposal.Builder.
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public static IkeSaProposal fromPersistableBundle(@NonNull PersistableBundle in) {
         Objects.requireNonNull(in, "PersistableBundle is null");
@@ -119,9 +119,8 @@ public final class IkeSaProposal extends SaProposal {
 
     /**
      * Serializes this object to a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @Override
     @NonNull
     public PersistableBundle toPersistableBundle() {
@@ -185,14 +184,13 @@ public final class IkeSaProposal extends SaProposal {
 
     /**
      * Gets all PRF Transforms
-     *
-     * @hide
      */
+    @Hide
     public PrfTransform[] getPrfTransforms() {
         return mPseudorandomFunctions;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public Transform[] getAllTransforms() {
         List<Transform> transformList = getAllTransformsAsList();
@@ -201,7 +199,7 @@ public final class IkeSaProposal extends SaProposal {
         return transformList.toArray(new Transform[transformList.size()]);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public boolean isNegotiatedFrom(SaProposal reqProposal) {
         return super.isNegotiatedFrom(reqProposal)

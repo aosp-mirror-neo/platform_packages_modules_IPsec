@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.net.vcn.util.PersistableBundleUtils;
@@ -54,7 +55,8 @@ import java.util.Set;
  *     Protocol Version 2 (IKEv2)</a>
  */
 public abstract class SaProposal {
-    /** @hide */
+
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({
         ENCRYPTION_ALGORITHM_3DES,
@@ -94,7 +96,7 @@ public abstract class SaProposal {
      */
     public static final int ENCRYPTION_ALGORITHM_CHACHA20_POLY1305 = 28;
 
-    /** @hide */
+    @Hide
     protected static final SparseArray<String> SUPPORTED_ENCRYPTION_ALGO_TO_STR;
 
     static {
@@ -123,7 +125,7 @@ public abstract class SaProposal {
     /** AES Encryption/Ciphering Algorithm key length 256 bits. */
     public static final int KEY_LEN_AES_256 = 256;
 
-    /** @hide */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({
         PSEUDORANDOM_FUNCTION_HMAC_SHA1,
@@ -148,7 +150,7 @@ public abstract class SaProposal {
     /** AES128-CMAC Pseudorandom Function. */
     public static final int PSEUDORANDOM_FUNCTION_AES128_CMAC = 8;
 
-    /** @hide */
+    @Hide
     protected static final SparseArray<String> SUPPORTED_PRF_TO_STR;
 
     static {
@@ -161,7 +163,7 @@ public abstract class SaProposal {
         SUPPORTED_PRF_TO_STR.put(PSEUDORANDOM_FUNCTION_AES128_CMAC, "PRF_AES128_CMAC");
     }
 
-    /** @hide */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({
         INTEGRITY_ALGORITHM_NONE,
@@ -189,7 +191,7 @@ public abstract class SaProposal {
     /** HMAC-SHA512 Authentication/Integrity Algorithm with 256-bit truncation. */
     public static final int INTEGRITY_ALGORITHM_HMAC_SHA2_512_256 = 14;
 
-    /** @hide */
+    @Hide
     protected static final SparseArray<String> SUPPORTED_INTEGRITY_ALGO_TO_STR;
 
     static {
@@ -206,7 +208,7 @@ public abstract class SaProposal {
                 INTEGRITY_ALGORITHM_HMAC_SHA2_512_256, "AUTH_HMAC_SHA2_512_256");
     }
 
-    /** @hide */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({
         DH_GROUP_NONE,
@@ -248,11 +250,14 @@ public abstract class SaProposal {
     }
 
     private static final String PROTOCOL_ID_KEY = "mProtocolId";
-    /** @hide */
+
+    @Hide
     protected static final String ENCRYPT_ALGO_KEY = "mEncryptionAlgorithms";
-    /** @hide */
+
+    @Hide
     protected static final String INTEGRITY_ALGO_KEY = "mIntegrityAlgorithms";
-    /** @hide */
+
+    @Hide
     protected static final String DH_GROUP_KEY = "mDhGroups";
 
     @IkePayload.ProtocolId private final int mProtocolId;
@@ -260,7 +265,7 @@ public abstract class SaProposal {
     private final IntegrityTransform[] mIntegrityAlgorithms;
     private final DhGroupTransform[] mDhGroups;
 
-    /** @hide */
+    @Hide
     protected SaProposal(
             @IkePayload.ProtocolId int protocol,
             EncryptionTransform[] encryptionAlgos,
@@ -274,9 +279,8 @@ public abstract class SaProposal {
 
     /**
      * Constructs this object by deserializing a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public static SaProposal fromPersistableBundle(@NonNull PersistableBundle in) {
         Objects.requireNonNull(in, "PersistableBundle is null");
@@ -294,9 +298,8 @@ public abstract class SaProposal {
 
     /**
      * Serializes this object to a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public PersistableBundle toPersistableBundle() {
         final PersistableBundle result = new PersistableBundle();
@@ -330,8 +333,8 @@ public abstract class SaProposal {
      * @param reqProposal selected SaProposal from SA initiator
      * @return if current SaProposal from SA responder is consistent with the selected reqProposal
      *     from SA initiator.
-     * @hide
      */
+    @Hide
     public boolean isNegotiatedFrom(SaProposal reqProposal) {
         return this.mProtocolId == reqProposal.mProtocolId
                 && isTransformSelectedFrom(mEncryptionAlgorithms, reqProposal.mEncryptionAlgorithms)
@@ -396,7 +399,7 @@ public abstract class SaProposal {
         return isTransformSelectedFrom(selected, selectFrom);
     }
 
-    /** @hide */
+    @Hide
     @IkePayload.ProtocolId
     public int getProtocolId() {
         return mProtocolId;
@@ -445,22 +448,22 @@ public abstract class SaProposal {
         return result;
     }
 
-    /** @hide */
+    @Hide
     public EncryptionTransform[] getEncryptionTransforms() {
         return mEncryptionAlgorithms;
     }
 
-    /** @hide */
+    @Hide
     public IntegrityTransform[] getIntegrityTransforms() {
         return mIntegrityAlgorithms;
     }
 
-    /** @hide */
+    @Hide
     public DhGroupTransform[] getDhGroupTransforms() {
         return mDhGroups;
     }
 
-    /** @hide */
+    @Hide
     protected List<Transform> getAllTransformsAsList() {
         List<Transform> transformList = new LinkedList<>();
 
@@ -478,15 +481,14 @@ public abstract class SaProposal {
      * <p>This method should be called by only IKE library.
      *
      * @return Array of Transforms to be encoded.
-     * @hide
      */
+    @Hide
     public abstract Transform[] getAllTransforms();
 
     /**
      * This class is an abstract Builder for building a SaProposal.
-     *
-     * @hide
      */
+    @Hide
     protected abstract static class Builder {
         protected static final String ERROR_TAG = "Invalid SA Proposal: ";
 
@@ -579,7 +581,7 @@ public abstract class SaProposal {
         }
     }
 
-    /** @hide */
+    @Hide
     @Override
     @NonNull
     public String toString() {
@@ -619,7 +621,7 @@ public abstract class SaProposal {
                 && Arrays.equals(mDhGroups, other.mDhGroups);
     }
 
-    /** @hide */
+    @Hide
     protected static Set<Integer> getKeySet(SparseArray array) {
         Set<Integer> result = new HashSet<>();
         for (int i = 0; i < array.size(); i++) {
@@ -645,9 +647,8 @@ public abstract class SaProposal {
 
     /**
      * Return the encryption algorithm as a String.
-     *
-     * @hide
      */
+    @Hide
     public static String getEncryptionAlgorithmString(int algorithm) {
         if (SUPPORTED_ENCRYPTION_ALGO_TO_STR.contains(algorithm)) {
             return SUPPORTED_ENCRYPTION_ALGO_TO_STR.get(algorithm);
@@ -657,9 +658,8 @@ public abstract class SaProposal {
 
     /**
      * Return the pseudorandom function as a String.
-     *
-     * @hide
      */
+    @Hide
     public static String getPseudorandomFunctionString(int algorithm) {
         if (SUPPORTED_PRF_TO_STR.contains(algorithm)) {
             return SUPPORTED_PRF_TO_STR.get(algorithm);
@@ -669,9 +669,8 @@ public abstract class SaProposal {
 
     /**
      * Return the integrity algorithm as a String.
-     *
-     * @hide
      */
+    @Hide
     public static String getIntegrityAlgorithmString(int algorithm) {
         if (SUPPORTED_INTEGRITY_ALGO_TO_STR.contains(algorithm)) {
             return SUPPORTED_INTEGRITY_ALGO_TO_STR.get(algorithm);
@@ -681,9 +680,8 @@ public abstract class SaProposal {
 
     /**
      * Return Diffie-Hellman Group as a String.
-     *
-     * @hide
      */
+    @Hide
     public static String getDhGroupString(int dhGroup) {
         if (SUPPORTED_DH_GROUP_TO_STR.contains(dhGroup)) {
             return SUPPORTED_DH_GROUP_TO_STR.get(dhGroup);

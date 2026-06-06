@@ -15,6 +15,7 @@
  */
 package android.net.ipsec.ike.exceptions;
 
+import android.annotation.Hide;
 import android.net.ipsec.ike.ChildSessionCallback;
 import android.net.ipsec.ike.IkeSessionCallback;
 
@@ -28,8 +29,8 @@ import com.android.internal.net.ipsec.ike.utils.IkeMetrics;
  *
  * @see <a href="https://tools.ietf.org/html/rfc7296#section-2.25">RFC 7296, Internet Key Exchange
  *     Protocol Version 2 (IKEv2)</a>
- * @hide
  */
+@Hide
 public final class ChildSaNotFoundException extends IkeProtocolException {
     private static final int EXPECTED_ERROR_DATA_LEN = 0;
 
@@ -53,14 +54,14 @@ public final class ChildSaNotFoundException extends IkeProtocolException {
      *
      * @param spi the SPI of the Child SA (IPsec SA) that does not exist.
      * @param notifyData the notify data included in the payload.
-     * @hide
      */
+    @Hide
     public ChildSaNotFoundException(int spi, byte[] notifyData) {
         super(ERROR_TYPE_CHILD_SA_NOT_FOUND, notifyData);
         mIpSecSpi = spi;
     }
 
-    /** @hide */
+    @Hide
     @Override
     protected boolean isValidDataLength(int dataLen) {
         return EXPECTED_ERROR_DATA_LEN == dataLen;
@@ -73,9 +74,8 @@ public final class ChildSaNotFoundException extends IkeProtocolException {
 
     /**
      * Returns the error code for metrics
-     *
-     * @hide
      */
+    @Hide
     @Override
     public int getMetricsErrorCode() {
         return IkeMetrics.IKE_ERROR_PROTOCOL_CHILD_SA_NOT_FOUND;

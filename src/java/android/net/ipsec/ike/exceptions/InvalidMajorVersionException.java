@@ -15,6 +15,7 @@
  */
 package android.net.ipsec.ike.exceptions;
 
+import android.annotation.Hide;
 import android.annotation.SuppressLint;
 import android.net.ipsec.ike.ChildSessionCallback;
 import android.net.ipsec.ike.IkeSessionCallback;
@@ -52,8 +53,8 @@ public final class InvalidMajorVersionException extends IkeProtocolException {
      * Construct a instance of InvalidMajorVersionException from a notify payload.
      *
      * @param notifyData the notify data included in the payload.
-     * @hide
      */
+    @Hide
     public InvalidMajorVersionException(byte[] notifyData) {
         super(ERROR_TYPE_INVALID_MAJOR_VERSION, notifyData);
         mVersion = notifyData[0];
@@ -70,7 +71,7 @@ public final class InvalidMajorVersionException extends IkeProtocolException {
         return mVersion;
     }
 
-    /** @hide */
+    @Hide
     @Override
     protected boolean isValidDataLength(int dataLen) {
         return EXPECTED_ERROR_DATA_LEN == dataLen;
@@ -78,9 +79,8 @@ public final class InvalidMajorVersionException extends IkeProtocolException {
 
     /**
      * Returns the error code for metrics
-     *
-     * @hide
      */
+    @Hide
     @Override
     public int getMetricsErrorCode() {
         return IkeMetrics.IKE_ERROR_PROTOCOL_INVALID_MAJOR_VERSION;

@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.net.InetAddresses;
@@ -49,19 +50,24 @@ import java.util.Objects;
 public final class IkeTrafficSelector {
 
     // IpProtocolId consists of standard IP Protocol IDs.
-    /** @hide */
+
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({IP_PROTOCOL_ID_UNSPEC, IP_PROTOCOL_ID_ICMP, IP_PROTOCOL_ID_TCP, IP_PROTOCOL_ID_UDP})
     public @interface IpProtocolId {}
 
     // Zero value is re-defined by IKE to indicate that all IP protocols are acceptable.
-    /** @hide */
+
+    @Hide
     @VisibleForTesting static final int IP_PROTOCOL_ID_UNSPEC = 0;
-    /** @hide */
+
+    @Hide
     @VisibleForTesting static final int IP_PROTOCOL_ID_ICMP = 1;
-    /** @hide */
+
+    @Hide
     @VisibleForTesting static final int IP_PROTOCOL_ID_TCP = 6;
-    /** @hide */
+
+    @Hide
     @VisibleForTesting static final int IP_PROTOCOL_ID_UDP = 17;
 
     private static final ArraySet<Integer> IP_PROTOCOL_ID_SET = new ArraySet<>();
@@ -79,20 +85,22 @@ public final class IkeTrafficSelector {
      * @see <a
      *     href="https://www.iana.org/assignments/ikev2-parameters/ikev2-parameters.xhtml">Internet
      *     Key Exchange Version 2 (IKEv2) Parameters</a>
-     * @hide
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({TRAFFIC_SELECTOR_TYPE_IPV4_ADDR_RANGE, TRAFFIC_SELECTOR_TYPE_IPV6_ADDR_RANGE})
     public @interface TrafficSelectorType {}
 
-    /** @hide */
+    @Hide
     public static final int TRAFFIC_SELECTOR_TYPE_IPV4_ADDR_RANGE = 7;
-    /** @hide */
+
+    @Hide
     public static final int TRAFFIC_SELECTOR_TYPE_IPV6_ADDR_RANGE = 8;
 
-    /** @hide */
+    @Hide
     public static final int PORT_NUMBER_MIN = 0;
-    /** @hide */
+
+    @Hide
     public static final int PORT_NUMBER_MAX = 65535;
 
     // TODO: Consider defining these constants in a central place in Connectivity.
@@ -107,11 +115,13 @@ public final class IkeTrafficSelector {
     private static final String START_ADDRESS_KEY = "startingAddress";
     private static final String END_ADDRESS_KEY = "endingAddress";
 
-    /** @hide */
+    @Hide
     public final int tsType;
-    /** @hide */
+
+    @Hide
     public final int ipProtocolId;
-    /** @hide */
+
+    @Hide
     public final int selectorLength;
     /** The smallest port number allowed by this Traffic Selector. Informational only. */
     public final int startPort;
@@ -175,8 +185,8 @@ public final class IkeTrafficSelector {
      * @param endPort the largest port number allowed by this Traffic Selector.
      * @param startingAddress the smallest address included in this Traffic Selector.
      * @param endingAddress the largest address included in this Traffic Selector.
-     * @hide
      */
+    @Hide
     public IkeTrafficSelector(
             @TrafficSelectorType int tsType,
             int startPort,
@@ -228,9 +238,8 @@ public final class IkeTrafficSelector {
 
     /**
      * Constructs this object by deserializing a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public static IkeTrafficSelector fromPersistableBundle(@NonNull PersistableBundle in) {
         Objects.requireNonNull(in, "PersistableBundle not provided");
@@ -250,9 +259,8 @@ public final class IkeTrafficSelector {
 
     /**
      * Serializes this object to a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public PersistableBundle toPersistableBundle() {
         final PersistableBundle result = new PersistableBundle();
@@ -274,8 +282,8 @@ public final class IkeTrafficSelector {
      * @param tsBytes encoded byte array of Traffic Selectors
      * @return an array of decoded IkeTrafficSelectors
      * @throws InvalidSyntaxException if received bytes are malformed.
-     * @hide
      */
+    @Hide
     public static IkeTrafficSelector[] decodeIkeTrafficSelectors(int numTs, byte[] tsBytes)
             throws InvalidSyntaxException {
         IkeTrafficSelector[] tsArray = new IkeTrafficSelector[numTs];
@@ -409,8 +417,8 @@ public final class IkeTrafficSelector {
      *
      * @param ts the provided IkeTrafficSelector to check.
      * @return true if the input IkeTrafficSelector is a subset of this instance, otherwise false.
-     * @hide
      */
+    @Hide
     public boolean contains(IkeTrafficSelector ts) {
         if (tsType == ts.tsType
                 && ipProtocolId == ts.ipProtocolId
@@ -423,7 +431,7 @@ public final class IkeTrafficSelector {
         return false;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public int hashCode() {
         return Objects.hash(
@@ -436,7 +444,7 @@ public final class IkeTrafficSelector {
                 endingAddress);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IkeTrafficSelector)) return false;
@@ -472,8 +480,8 @@ public final class IkeTrafficSelector {
      * <p>This method will be only called by IkeTsPayload for building an outbound IKE message.
      *
      * @param byteBuffer destination ByteBuffer that stores encoded traffic selector.
-     * @hide
      */
+    @Hide
     public void encodeToByteBuffer(ByteBuffer byteBuffer) {
         byteBuffer
                 .put((byte) tsType)

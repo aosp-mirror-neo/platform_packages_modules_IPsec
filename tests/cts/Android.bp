@@ -47,12 +47,15 @@ android_test {
     // Tag this module as a cts test artifact
     test_suites: [
         "cts",
+        // See test/dts/README.md for triage instructions for bugs from the dts suite.
+        // Bugs should not be filed on the core networking team.
+        "dts",
         "mts-ipsec",
         "mcts-ipsec",
         "general-tests",
     ],
 
-    min_sdk_version: "30",
+    min_sdk_version: "31",
 }
 
 java_library {

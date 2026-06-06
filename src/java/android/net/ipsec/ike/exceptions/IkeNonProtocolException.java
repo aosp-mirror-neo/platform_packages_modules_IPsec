@@ -16,26 +16,29 @@
 
 package android.net.ipsec.ike.exceptions;
 
+import android.annotation.Hide;
+
 /**
  * IkeNonProtocolException encapsulates all implementation-specific non-protocol IKE errors.
  */
 public abstract class IkeNonProtocolException extends IkeException {
-    /** @hide */
+
+    @Hide
     protected IkeNonProtocolException() {
         super();
     }
 
-    /** @hide */
+    @Hide
     protected IkeNonProtocolException(String message) {
         super(message);
     }
 
-    /** @hide */
+    @Hide
     protected IkeNonProtocolException(Throwable cause) {
         super(cause);
     }
 
-    /** @hide */
+    @Hide
     protected IkeNonProtocolException(String message, Throwable cause) {
         super(message, cause);
     }

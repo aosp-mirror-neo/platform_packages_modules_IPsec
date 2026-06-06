@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.net.ipsec.ike.exceptions.AuthenticationFailedException;
@@ -46,7 +47,7 @@ public abstract class IkeIdentification {
     private static final int INDEX_SAN_TYPE = 0;
     private static final int INDEX_SAN_DATA = 1;
 
-    /** @hide */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({
         ID_TYPE_IPV4_ADDR,
@@ -58,17 +59,22 @@ public abstract class IkeIdentification {
     })
     public @interface IdType {}
 
-    /** @hide */
+    @Hide
     public static final int ID_TYPE_IPV4_ADDR = 1;
-    /** @hide */
+
+    @Hide
     public static final int ID_TYPE_FQDN = 2;
-    /** @hide */
+
+    @Hide
     public static final int ID_TYPE_RFC822_ADDR = 3;
-    /** @hide */
+
+    @Hide
     public static final int ID_TYPE_IPV6_ADDR = 5;
-    /** @hide */
+
+    @Hide
     public static final int ID_TYPE_DER_ASN1_DN = 9;
-    /** @hide */
+
+    @Hide
     public static final int ID_TYPE_KEY_ID = 11;
 
     static {
@@ -81,27 +87,38 @@ public abstract class IkeIdentification {
         SUPPORTED_ID_TYPES.add(ID_TYPE_KEY_ID);
     }
 
-    /** @hide Subject Alternative Name Type for RFC822 Email Address defined in RFC 5280 */
+    /**
+     * Subject Alternative Name Type for RFC822 Email Address defined in RFC 5280
+     */
+    @Hide
     protected static final int SAN_TYPE_RFC822_NAME = 1;
-    /** @hide Subject Alternative Name Type for DNS Name defined in RFC 5280 */
+
+    /**
+     * Subject Alternative Name Type for DNS Name defined in RFC 5280
+     */
+    @Hide
     protected static final int SAN_TYPE_DNS = 2;
-    /** @hide Subject Alternative Name Type for IP Address defined in RFC 5280 */
+
+    /**
+     * Subject Alternative Name Type for IP Address defined in RFC 5280
+     */
+    @Hide
     protected static final int SAN_TYPE_IP_ADDRESS = 7;
 
     private static final String ID_TYPE_KEY = "idType";
-    /** @hide */
+
+    @Hide
     public final int idType;
 
-    /** @hide */
+    @Hide
     protected IkeIdentification(@IdType int type) {
         idType = type;
     }
 
     /**
      * Constructs this object by deserializing a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public static IkeIdentification fromPersistableBundle(@NonNull PersistableBundle in) {
         int idType = in.getInt(ID_TYPE_KEY);
@@ -125,9 +142,8 @@ public abstract class IkeIdentification {
 
     /**
      * Serializes this object to a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public PersistableBundle toPersistableBundle() {
         final PersistableBundle result = new PersistableBundle();
@@ -137,16 +153,14 @@ public abstract class IkeIdentification {
 
     /**
      * Returns ID type as a String
-     *
-     * @hide
      */
+    @Hide
     public abstract String getIdTypeString();
 
     /**
      * Check if the end certificate's subject DN or SAN matches this identification
-     *
-     * @hide
      */
+    @Hide
     public abstract void validateEndCertIdOrThrow(X509Certificate endCert)
             throws AuthenticationFailedException;
 
@@ -155,9 +169,8 @@ public abstract class IkeIdentification {
      *
      * <p>According to RFC 7296, the received IKE ID that types are FQDN, IPv4/IPv6 Address and
      * RFC822 Address should match the end certificate Subject Alternative Name (SAN).
-     *
-     * @hide
      */
+    @Hide
     protected void validateEndCertSanOrThrow(
             X509Certificate endCert, int expectedSanType, Object expectedSanData)
             throws AuthenticationFailedException {
@@ -183,11 +196,12 @@ public abstract class IkeIdentification {
             throw new AuthenticationFailedException(e);
         }
     }
+
     /**
      * Return the encoded identification data in a byte array.
      *
      * @return the encoded identification data.
-     * @hide
      */
+    @Hide
     public abstract byte[] getEncodedIdData();
 }

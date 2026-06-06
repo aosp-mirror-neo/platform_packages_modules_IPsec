@@ -15,6 +15,7 @@
  */
 package android.net.ipsec.ike.exceptions;
 
+import android.annotation.Hide;
 import android.net.ipsec.ike.ChildSessionCallback;
 import android.net.ipsec.ike.IkeSessionCallback;
 
@@ -25,9 +26,8 @@ import com.android.internal.net.ipsec.ike.utils.IkeMetrics;
  *
  * <p>This exception indicates either proposed Traffic Selectors by callers is not acceptable or the
  * negotiated Traffic Selectors from the remote server is invalid.
- *
- * @hide
  */
+@Hide
 // If remote server is the exchange initiator, IKE library should respond with a TS_UNACCEPTABLE
 // Notify message. If the remote server is the exchange responder, IKE library should initiate a
 // Delete IKE exchange and close the IKE Session.
@@ -48,13 +48,13 @@ public final class TsUnacceptableException extends IkeProtocolException {
      * Construct a instance of TsUnacceptableException from a notify payload.
      *
      * @param notifyData the notify data included in the payload.
-     * @hide
      */
+    @Hide
     public TsUnacceptableException(byte[] notifyData) {
         super(ERROR_TYPE_TS_UNACCEPTABLE, notifyData);
     }
 
-    /** @hide */
+    @Hide
     @Override
     protected boolean isValidDataLength(int dataLen) {
         return EXPECTED_ERROR_DATA_LEN == dataLen;
@@ -62,9 +62,8 @@ public final class TsUnacceptableException extends IkeProtocolException {
 
     /**
      * Returns the error code for metrics
-     *
-     * @hide
      */
+    @Hide
     @Override
     public int getMetricsErrorCode() {
         return IkeMetrics.IKE_ERROR_PROTOCOL_TS_UNACCEPTABLE;

@@ -18,6 +18,7 @@ package android.net.ipsec.ike;
 
 import static com.android.internal.net.ipsec.ike.message.IkeSaPayload.EsnTransform.ESN_POLICY_NO_EXTENDED;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.SuppressLint;
 import android.net.IpSecAlgorithm;
@@ -85,8 +86,8 @@ public final class ChildSaProposal extends SaProposal {
      * @param integrityAlgos integrity algorithms
      * @param dhGroups Diffie-Hellman Groups
      * @param esns ESN policies
-     * @hide
      */
+    @Hide
     public ChildSaProposal(
             EncryptionTransform[] encryptionAlgos,
             IntegrityTransform[] integrityAlgos,
@@ -101,9 +102,8 @@ public final class ChildSaProposal extends SaProposal {
      *
      * <p>Constructed proposals are guaranteed to be valid, as checked by the
      * ChildSaProposal.Builder.
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public static ChildSaProposal fromPersistableBundle(@NonNull PersistableBundle in) {
         Objects.requireNonNull(in, "PersistableBundle is null");
@@ -150,9 +150,8 @@ public final class ChildSaProposal extends SaProposal {
 
     /**
      * Serializes this object to a PersistableBundle
-     *
-     * @hide
      */
+    @Hide
     @Override
     @NonNull
     public PersistableBundle toPersistableBundle() {
@@ -214,9 +213,8 @@ public final class ChildSaProposal extends SaProposal {
 
     /**
      * Gets all ESN policies.
-     *
-     * @hide
      */
+    @Hide
     public EsnTransform[] getEsnTransforms() {
         return mEsns;
     }
@@ -225,9 +223,8 @@ public final class ChildSaProposal extends SaProposal {
      * Gets a copy of proposal without all proposed DH groups.
      *
      * <p>This is used to avoid negotiating DH Group for negotiating first Child SA.
-     *
-     * @hide
      */
+    @Hide
     public ChildSaProposal getCopyWithoutDhTransform() {
         return new ChildSaProposal(
                 getEncryptionTransforms(),
@@ -236,7 +233,7 @@ public final class ChildSaProposal extends SaProposal {
                 getEsnTransforms());
     }
 
-    /** @hide */
+    @Hide
     @Override
     public Transform[] getAllTransforms() {
         List<Transform> transformList = getAllTransformsAsList();
@@ -245,14 +242,14 @@ public final class ChildSaProposal extends SaProposal {
         return transformList.toArray(new Transform[transformList.size()]);
     }
 
-    /** @hide */
+    @Hide
     @Override
     public boolean isNegotiatedFrom(SaProposal reqProposal) {
         return super.isNegotiatedFrom(reqProposal)
                 && isTransformSelectedFrom(mEsns, ((ChildSaProposal) reqProposal).mEsns);
     }
 
-    /** @hide */
+    @Hide
     public boolean isNegotiatedFromExceptDhGroup(SaProposal saProposal) {
         return getProtocolId() == saProposal.getProtocolId()
                 && isTransformSelectedFrom(
@@ -262,7 +259,7 @@ public final class ChildSaProposal extends SaProposal {
                 && isTransformSelectedFrom(mEsns, ((ChildSaProposal) saProposal).mEsns);
     }
 
-    /** @hide */
+    @Hide
     public ChildSaProposal getCopyWithAdditionalDhTransform(int dhGroup) {
         return new ChildSaProposal(
                 getEncryptionTransforms(),

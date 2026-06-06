@@ -16,7 +16,7 @@
 
 package android.net.ipsec.ike;
 
-import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.SuppressLint;
@@ -45,41 +45,29 @@ public interface IkeSessionCallback {
     /**
      * A new on-demand liveness check has started. Called when a liveness check begins with a new
      * on-demand task.
-     *
-     * @hide
      */
     @SystemApi
-    @FlaggedApi("com.android.ipsec.flags.liveness_check_api")
     int LIVENESS_STATUS_ON_DEMAND_STARTED = 0;
 
     /**
      * A new on-demand liveness check is running. Called when a liveness check request is already
      * running in an on-demand task.
-     *
-     * @hide
      */
     @SystemApi
-    @FlaggedApi("com.android.ipsec.flags.liveness_check_api")
     int LIVENESS_STATUS_ON_DEMAND_ONGOING = 1;
 
     /**
      * A new on-demand liveness check has started. Called when a liveness check begins in background
      * with joining an existing running task.
-     *
-     * @hide
      */
     @SystemApi
-    @FlaggedApi("com.android.ipsec.flags.liveness_check_api")
     int LIVENESS_STATUS_BACKGROUND_STARTED = 2;
 
     /**
      * A background liveness check is running. Called when a liveness check request is already
      * running in background.
-     *
-     * @hide
      */
     @SystemApi
-    @FlaggedApi("com.android.ipsec.flags.liveness_check_api")
     int LIVENESS_STATUS_BACKGROUND_ONGOING = 3;
 
     /**
@@ -87,11 +75,8 @@ public interface IkeSessionCallback {
      *
      * <p>Note that this status is a result status when the peer is proven as alive, regardless of
      * whether it is started in on-demand or in background.
-     *
-     * @hide
      */
     @SystemApi
-    @FlaggedApi("com.android.ipsec.flags.liveness_check_api")
     int LIVENESS_STATUS_SUCCESS = 4;
 
     /**
@@ -104,14 +89,11 @@ public interface IkeSessionCallback {
      *
      * <p>Note that this status is a result status when the peer is determined as dead alive,
      * regardless of whether it is started in on-demand or in background.
-     *
-     * @hide
      */
     @SystemApi
-    @FlaggedApi("com.android.ipsec.flags.liveness_check_api")
     int LIVENESS_STATUS_FAILURE = 5;
 
-    /** @hide */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({
         LIVENESS_STATUS_ON_DEMAND_STARTED,
@@ -149,7 +131,6 @@ public interface IkeSessionCallback {
      * @param exception the detailed error information.
      * @deprecated Implementers should override {@link #onClosedWithException(IkeException)} to
      *     handle fatal {@link IkeException}s instead of using this method.
-     * @hide
      */
     @SystemApi
     @Deprecated
@@ -174,7 +155,6 @@ public interface IkeSessionCallback {
      * @param exception the detailed error information.
      * @deprecated Implementers should override {@link #onError(IkeException)} to handle {@link
      *     IkeProtocolException}s instead of using this method.
-     * @hide
      */
     @SystemApi
     @Deprecated
@@ -234,7 +214,6 @@ public interface IkeSessionCallback {
      * </ul>
      *
      * @param connectionInfo the updated IkeSessionConnectionInfo for the Session.
-     * @hide
      */
     @SystemApi
     default void onIkeSessionConnectionInfoChanged(
@@ -319,9 +298,7 @@ public interface IkeSessionCallback {
      * </ul>
      *
      * @param status the status of {@link LivenessStatus}
-     * @hide
      */
     @SystemApi
-    @FlaggedApi("com.android.ipsec.flags.liveness_check_api")
     default void onLivenessStatusChanged(@LivenessStatus int status) {}
 }

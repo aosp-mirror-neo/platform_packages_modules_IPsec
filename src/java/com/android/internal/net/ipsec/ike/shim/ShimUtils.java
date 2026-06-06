@@ -93,7 +93,4 @@ public abstract class ShimUtils {
 
     /** Returns if the device supports kernel migration without encap socket changes. */
     public abstract boolean supportsSameSocketKernelMigration(Context context);
-
-    /** Returns if supports suspend on network loss. */
-    public abstract boolean suspendOnNetworkLossEnabled();
 }

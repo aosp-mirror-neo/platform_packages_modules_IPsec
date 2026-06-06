@@ -16,6 +16,7 @@
 
 package android.net.ipsec.ike.ike3gpp;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.SystemApi;
 
@@ -25,9 +26,8 @@ import java.lang.annotation.RetentionPolicy;
 /**
  * Ike3gppData represents 3GPP-specific data sent by the peer/remote endpoint.
  *
- * @see 3GPP ETSI TS 24.302: Access to the 3GPP Evolved Packet Core (EPC) via non-3GPP access
- *     networks
- * @hide
+ * @see "3GPP ETSI TS 24.302: Access to the 3GPP Evolved Packet Core (EPC) via non-3GPP access
+ *     networks"
  */
 @SystemApi
 public abstract class Ike3gppData {
@@ -43,12 +43,12 @@ public abstract class Ike3gppData {
     /** Data Type representing an {@link Ike3gppBackoffTimer}. */
     public static final int DATA_TYPE_NOTIFY_BACKOFF_TIMER = DATA_TYPE_PAYLOAD_NOTIFY_BASE + 2;
 
-    /** @hide */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef({DATA_TYPE_NOTIFY_N1_MODE_INFORMATION, DATA_TYPE_NOTIFY_BACKOFF_TIMER})
     public @interface DataType {}
 
-    /** @hide */
+    @Hide
     protected Ike3gppData() {}
 
     /** Returns the DataType that this Ike3gppData represents. */

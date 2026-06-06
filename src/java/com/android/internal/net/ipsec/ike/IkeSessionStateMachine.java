@@ -28,6 +28,7 @@ import static android.net.ipsec.ike.IkeSessionParams.IKE_NATT_KEEPALIVE_DELAY_SE
 import static android.net.ipsec.ike.IkeSessionParams.IKE_OPTION_EAP_ONLY_AUTH;
 import static android.net.ipsec.ike.IkeSessionParams.IKE_OPTION_INITIAL_CONTACT;
 import static android.net.ipsec.ike.IkeSessionParams.IKE_OPTION_MOBIKE;
+import static android.net.ipsec.ike.IkeSessionParams.IKE_OPTION_MOBIKE_RETRANSMIT_SUSPENSION;
 import static android.net.ipsec.ike.IkeSessionParams.IKE_OPTION_REKEY_MOBILITY;
 import static android.net.ipsec.ike.IkeSessionParams.NATT_KEEPALIVE_INTERVAL_AUTO;
 import static android.net.ipsec.ike.exceptions.IkeException.wrapAsIkeException;
@@ -1269,6 +1270,10 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
                         + " is not correctly closed.");
     }
 
+    private boolean isRetransmitSuspensionEnabled() {
+        return mIkeSessionParams.hasIkeOption(IKE_OPTION_MOBIKE_RETRANSMIT_SUSPENSION);
+    }
+
     private void handleIkeFatalError(Exception error) {
         handleIkeFatalError(error, false /* isFromChild */);
     }
@@ -1542,8 +1547,10 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
                     return HANDLED;
 
                 case CMD_UNDERLYING_NETWORK_DIED_WITH_MOBILITY:
-                    // Set a flag in the IkeSessionStateMachine to suspend retransmission.
-                    mIsRetransmitSuspended = true;
+                    if (isRetransmitSuspensionEnabled()) {
+                        // Set a flag in the IkeSessionStateMachine to suspend retransmission.
+                        mIsRetransmitSuspended = true;
+                    }
                     return HANDLED;
 
                 case CMD_UNDERLYING_NETWORK_UPDATED_WITH_MOBILITY:
@@ -1956,12 +1963,14 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
                     return HANDLED;
 
                 case CMD_UNDERLYING_NETWORK_DIED_WITH_MOBILITY:
-                    // Sets a flag to suspend retransmission.
-                    mIsRetransmitSuspended = true;
+                    if (isRetransmitSuspensionEnabled()) {
+                        // Sets a flag to suspend retransmission.
+                        mIsRetransmitSuspended = true;
 
-                    // Suspends retransmissions only if retransmission is in progress.
-                    if (mRetransmitter != null) {
-                        mRetransmitter.suspendRetransmitting();
+                        // Suspends retransmissions only if retransmission is in progress.
+                        if (mRetransmitter != null) {
+                            mRetransmitter.suspendRetransmitting();
+                        }
                     }
                     return HANDLED;
 
@@ -2004,9 +2013,6 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
         }
 
         protected void handleReceivedIkePacket(Message message) {
-            // TODO: b/138411550 Notify subclasses when discarding a received packet. Receiving MUST
-            // go back to Idle state in this case.
-
             String methodTag = "handleReceivedIkePacket: ";
 
             ReceivedIkePacket receivedIkePacket = (ReceivedIkePacket) message.obj;
@@ -3536,7 +3542,7 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
             IkeSaPayload respSaPayload = null;
             IkeKePayload respKePayload = null;
 
-            /**
+            /*
              * There MAY be multiple NAT_DETECTION_SOURCE_IP payloads in a message if the sender
              * does not know which of several network attachments will be used to send the packet.
              */
@@ -3872,9 +3878,6 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
             }
         }
 
-        // TODO: b/139482382 If receiving a remote request while waiting for the last IKE AUTH
-        // response, defer it to next state.
-
         @Override
         protected void handleRequestIkeMessage(
                 IkeMessage ikeMessage, int ikeExchangeSubType, Message message) {
@@ -3991,6 +3994,7 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
         }
 
         protected void notifyIkeSessionSetup(IkeMessage msg) {
+            logi("IKE Session established for " + mIkeSessionParams.getServerHostname());
             IkeSessionConfiguration ikeSessionConfig = buildIkeSessionConfiguration(msg);
             executeUserCallback(
                     () -> {
@@ -4431,7 +4435,7 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
             X509Certificate endCert = null;
             List<X509Certificate> certList = new LinkedList<>();
 
-            // TODO: b/122676944 Extract CRL from IkeCrlPayload when we support IkeCrlPayload
+            // When we support IkeCrlPayload, need to extract CRL from IkeCrlPayload
             for (IkeCertPayload certPayload : certPayloads) {
                 X509Certificate cert = ((IkeCertX509CertPayload) certPayload).certificate;
 
@@ -6218,7 +6222,7 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
     // This call will be only fired when mIkeConnectionCtrl.isMobilityEnabled() is true
     @Override
     public void onUnderlyingNetworkUpdated() {
-        if (ShimUtils.getInstance().suspendOnNetworkLossEnabled()) {
+        if (isRetransmitSuspensionEnabled()) {
             // Send event for mobility.
             sendMessage(CMD_UNDERLYING_NETWORK_UPDATED_WITH_MOBILITY);
         }
@@ -6232,7 +6236,7 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
     @Override
     public void onUnderlyingNetworkDied(Network network) {
         if (mIkeConnectionCtrl.isMobilityEnabled()) {
-            if (ShimUtils.getInstance().suspendOnNetworkLossEnabled()) {
+            if (isRetransmitSuspensionEnabled()) {
                 // Send event for mobility.
                 sendMessage(CMD_UNDERLYING_NETWORK_DIED_WITH_MOBILITY);
             }
