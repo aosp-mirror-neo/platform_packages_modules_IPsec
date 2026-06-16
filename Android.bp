@@ -32,6 +32,7 @@ java_sdk_library {
 
     static_libs: [
         "ike-internals",
+        "statslog-ike",
     ],
 
     libs: [
@@ -89,7 +90,6 @@ filegroup {
     srcs: [
         ":ike-internal-srcs",
         ":framework-ike-shared-srcs",
-        ":statslog-ike-java-gen",
     ],
 }
 
@@ -132,7 +132,10 @@ java_library {
     libs: [
         "conscrypt.module.public.api.stubs",
     ],
-    static_libs: ["ike-internals"],
+    static_libs: [
+        "ike-internals",
+        "statslog-ike",
+    ],
 
     // Shared filegroups of BouncyCastle and frameworks are jar-jar'ed to avoid
     // being overwritten by the frameworks class copies and break code coverage
@@ -169,10 +172,16 @@ sdk {
     ],
 }
 
-genrule {
-    name: "statslog-ike-java-gen",
-    tools: ["stats-log-api-gen"],
-    cmd: "$(location stats-log-api-gen) --java $(out) --module ike" +
-        " --javaPackage com.android.internal.net.ipsec.ike.utils --javaClass IkeMetricsInterface",
-    out: ["com/android/internal/net/ipsec/ike/utils/IkeMetricsInterface.java"],
+java_stats_log_library {
+    name: "statslog-ike",
+    module_name: "ike",
+    package_name: "com.android.internal.net.ipsec.ike.utils",
+    class_name: "IkeMetricsInterface",
+    sdk_version: "module_current",
+    libs: ["framework-statsd.stubs.module_lib"],
+    min_sdk_version: "31",
+    apex_available: [
+        "com.android.ipsec",
+        "test_com.android.ipsec",
+    ],
 }
