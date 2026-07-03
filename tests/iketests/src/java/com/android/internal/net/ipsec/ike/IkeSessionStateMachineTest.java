@@ -6237,9 +6237,12 @@ public final class IkeSessionStateMachineTest extends IkeSessionTestBase {
                 new IkeNotifyPayload(NOTIFY_TYPE_BACKOFF_TIMER, BACKOFF_TIMER_DATA);
         IkeNotifyPayload errorNotify = new IkeNotifyPayload(expectedNotifyErrorCause);
 
+        IkePayload authPayload = makeSpyRespPskPayload();
+        IkePayload idrPayload = makeRespIdPayload();
+
         ReceivedIkePacket mockBackoffTimerResponsePacket =
                 makeIkeAuthRespWithoutChildPayloads(
-                        Arrays.asList(backoffTimerPayload, errorNotify));
+                        Arrays.asList(backoffTimerPayload, errorNotify, authPayload, idrPayload));
         mIkeSessionStateMachine.sendMessage(CMD_RECEIVE_IKE_PACKET, mockBackoffTimerResponsePacket);
         mLooper.dispatchAll();
 
@@ -6283,6 +6286,42 @@ public final class IkeSessionStateMachineTest extends IkeSessionTestBase {
                 0 /* ike3gppDataListenerInvocations */);
 
         // BackoffTimer should be ignored
+        verify(mMockIke3gppDataListener, never()).onIke3gppDataReceived(any());
+    }
+
+    @Test
+    public void testIkeAuthWithBackoffTimer_unauthenticated() throws Exception {
+        int expectedNotifyErrorCause = ERROR_TYPE_NETWORK_FAILURE;
+        Class<? extends IkeProtocolException> exceptionType =
+                UnrecognizedIkeProtocolException.class;
+
+        // Quit and restart IKE Session with N1 Mode Capability params
+        mIkeSessionStateMachine.quitNow();
+        mIkeSessionStateMachine =
+                makeAndStartIkeSession(buildIkeSessionParamsIke3gppExtension(PDU_SESSION_ID));
+        new IkeFirstAuthTestPretest().mockIkeInitAndTransitionToIkeAuth();
+
+        // Build IKE AUTH response with BackoffTimer and Error-Notify, but NO AUTH
+        IkeNotifyPayload backoffTimerPayload =
+                new IkeNotifyPayload(NOTIFY_TYPE_BACKOFF_TIMER, BACKOFF_TIMER_DATA);
+        IkeNotifyPayload errorNotify = new IkeNotifyPayload(expectedNotifyErrorCause);
+
+        ReceivedIkePacket mockBackoffTimerResponsePacket =
+                makeIkeAuthRespWithoutChildPayloads(
+                        Arrays.asList(backoffTimerPayload, errorNotify));
+        mIkeSessionStateMachine.sendMessage(CMD_RECEIVE_IKE_PACKET, mockBackoffTimerResponsePacket);
+        mLooper.dispatchAll();
+
+        // Verify IKE Session is closed properly
+        assertNull(mIkeSessionStateMachine.getCurrentState());
+
+        verify(mMockIkeSessionCallback).onClosedWithException(any(exceptionType));
+
+        verifyIkeMetricsLogged(
+                getStateCode(mIkeSessionStateMachine.mCreateIkeLocalIkeAuth),
+                expectedNotifyErrorCause);
+
+        // BackoffTimer should be ignored because it is unauthenticated
         verify(mMockIke3gppDataListener, never()).onIke3gppDataReceived(any());
     }
 
