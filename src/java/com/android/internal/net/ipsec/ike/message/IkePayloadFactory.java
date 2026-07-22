@@ -59,40 +59,35 @@ final class IkePayloadFactory {
         public IkePayload decodeIkePayload(
                 int payloadType, boolean isCritical, boolean isResp, byte[] payloadBody)
                 throws IkeProtocolException {
-            switch (payloadType) {
-                case IkePayload.PAYLOAD_TYPE_SA:
-                    return new IkeSaPayload(isCritical, isResp, payloadBody);
-                case IkePayload.PAYLOAD_TYPE_KE:
-                    return new IkeKePayload(isCritical, payloadBody);
-                case IkePayload.PAYLOAD_TYPE_ID_INITIATOR:
-                    return new IkeIdPayload(isCritical, payloadBody, true);
-                case IkePayload.PAYLOAD_TYPE_ID_RESPONDER:
-                    return new IkeIdPayload(isCritical, payloadBody, false);
-                case IkePayload.PAYLOAD_TYPE_CERT:
-                    return IkeCertPayload.getIkeCertPayload(isCritical, payloadBody);
-                case IkeCertReqPayload.PAYLOAD_TYPE_CERT_REQUEST:
-                    return new IkeCertReqPayload(isCritical, payloadBody);
-                case IkePayload.PAYLOAD_TYPE_AUTH:
-                    return IkeAuthPayload.getIkeAuthPayload(isCritical, payloadBody);
-                case IkePayload.PAYLOAD_TYPE_NONCE:
-                    return new IkeNoncePayload(isCritical, payloadBody);
-                case IkePayload.PAYLOAD_TYPE_NOTIFY:
-                    return new IkeNotifyPayload(isCritical, payloadBody);
-                case IkePayload.PAYLOAD_TYPE_DELETE:
-                    return new IkeDeletePayload(isCritical, payloadBody);
-                case IkePayload.PAYLOAD_TYPE_VENDOR:
-                    return new IkeVendorPayload(isCritical, payloadBody);
-                case IkePayload.PAYLOAD_TYPE_TS_INITIATOR:
-                    return new IkeTsPayload(isCritical, payloadBody, true);
-                case IkePayload.PAYLOAD_TYPE_TS_RESPONDER:
-                    return new IkeTsPayload(isCritical, payloadBody, false);
-                case IkePayload.PAYLOAD_TYPE_CP:
-                    return new IkeConfigPayload(isCritical, payloadBody);
-                case IkePayload.PAYLOAD_TYPE_EAP:
-                    return new IkeEapPayload(isCritical, payloadBody);
-                default:
-                    return new IkeUnsupportedPayload(payloadType, isCritical);
-            }
+            return switch (payloadType) {
+                case IkePayload.PAYLOAD_TYPE_SA ->
+                        new IkeSaPayload(isCritical, isResp, payloadBody);
+                case IkePayload.PAYLOAD_TYPE_KE -> new IkeKePayload(isCritical, payloadBody);
+                case IkePayload.PAYLOAD_TYPE_ID_INITIATOR ->
+                        new IkeIdPayload(isCritical, payloadBody, true);
+                case IkePayload.PAYLOAD_TYPE_ID_RESPONDER ->
+                        new IkeIdPayload(isCritical, payloadBody, false);
+                case IkePayload.PAYLOAD_TYPE_CERT ->
+                        IkeCertPayload.getIkeCertPayload(isCritical, payloadBody);
+                case IkeCertReqPayload.PAYLOAD_TYPE_CERT_REQUEST ->
+                        new IkeCertReqPayload(isCritical, payloadBody);
+                case IkePayload.PAYLOAD_TYPE_AUTH ->
+                        IkeAuthPayload.getIkeAuthPayload(isCritical, payloadBody);
+                case IkePayload.PAYLOAD_TYPE_NONCE -> new IkeNoncePayload(isCritical, payloadBody);
+                case IkePayload.PAYLOAD_TYPE_NOTIFY ->
+                        new IkeNotifyPayload(isCritical, payloadBody);
+                case IkePayload.PAYLOAD_TYPE_DELETE ->
+                        new IkeDeletePayload(isCritical, payloadBody);
+                case IkePayload.PAYLOAD_TYPE_VENDOR ->
+                        new IkeVendorPayload(isCritical, payloadBody);
+                case IkePayload.PAYLOAD_TYPE_TS_INITIATOR ->
+                        new IkeTsPayload(isCritical, payloadBody, true);
+                case IkePayload.PAYLOAD_TYPE_TS_RESPONDER ->
+                        new IkeTsPayload(isCritical, payloadBody, false);
+                case IkePayload.PAYLOAD_TYPE_CP -> new IkeConfigPayload(isCritical, payloadBody);
+                case IkePayload.PAYLOAD_TYPE_EAP -> new IkeEapPayload(isCritical, payloadBody);
+                default -> new IkeUnsupportedPayload(payloadType, isCritical);
+            };
         }
 
         @Override
