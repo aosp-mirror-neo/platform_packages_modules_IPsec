@@ -967,7 +967,6 @@ public final class IkeSessionParams {
         return Collections.unmodifiableList(Arrays.asList(mConfigRequests));
     }
 
-    @Hide
     @Override
     public int hashCode() {
         return Objects.hash(
@@ -993,7 +992,6 @@ public final class IkeSessionParams {
                 mEncapType);
     }
 
-    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IkeSessionParams)) {

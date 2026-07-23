@@ -83,14 +83,12 @@ public final class IkeIpv4AddrIdentification extends IkeIdentification {
         return result;
     }
 
-    @Hide
     @Override
     public int hashCode() {
         // idType is also hashed to prevent collisions with other IkeAuthentication subtypes
         return Objects.hash(idType, ipv4Address);
     }
 
-    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IkeIpv4AddrIdentification)) return false;

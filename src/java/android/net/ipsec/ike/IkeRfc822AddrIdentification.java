@@ -81,14 +81,12 @@ public final class IkeRfc822AddrIdentification extends IkeIdentification {
         return result;
     }
 
-    @Hide
     @Override
     public int hashCode() {
         // idType is also hashed to prevent collisions with other IkeAuthentication subtypes
         return Objects.hash(idType, rfc822Name);
     }
 
-    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IkeRfc822AddrIdentification)) return false;
