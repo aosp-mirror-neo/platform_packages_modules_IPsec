@@ -431,7 +431,6 @@ public final class IkeTrafficSelector {
         return false;
     }
 
-    @Hide
     @Override
     public int hashCode() {
         return Objects.hash(
@@ -444,7 +443,6 @@ public final class IkeTrafficSelector {
                 endingAddress);
     }
 
-    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IkeTrafficSelector)) return false;

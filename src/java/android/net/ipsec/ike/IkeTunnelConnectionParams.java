@@ -59,13 +59,11 @@ public final class IkeTunnelConnectionParams {
         return mChildParams;
     }
 
-    @Hide
     @Override
     public int hashCode() {
         return Objects.hash(mIkeParams, mChildParams);
     }
 
-    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IkeTunnelConnectionParams)) {

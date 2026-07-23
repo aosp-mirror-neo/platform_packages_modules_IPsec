@@ -86,14 +86,12 @@ public class IkeFqdnIdentification extends IkeIdentification {
         return result;
     }
 
-    @Hide
     @Override
     public int hashCode() {
         // idType is also hashed to prevent collisions with other IkeAuthentication subtypes
         return Objects.hash(idType, fqdn);
     }
 
-    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IkeFqdnIdentification)) return false;

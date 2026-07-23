@@ -581,7 +581,6 @@ public abstract class SaProposal {
         }
     }
 
-    @Hide
     @Override
     @NonNull
     public String toString() {

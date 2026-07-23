@@ -193,13 +193,11 @@ public final class EapSessionConfig {
         return (EapTtlsConfig) mEapConfigs.get(EapMethodConfig.EAP_TYPE_TTLS);
     }
 
-    @Hide
     @Override
     public int hashCode() {
         return Objects.hash(Arrays.hashCode(mEapIdentity), mEapConfigs);
     }
 
-    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof EapSessionConfig)) {
@@ -503,13 +501,11 @@ public final class EapSessionConfig {
             return false;
         }
 
-        @Hide
         @Override
         public int hashCode() {
             return Objects.hash(mMethodType);
         }
 
-        @Hide
         @Override
         public boolean equals(Object o) {
             if (!(o instanceof EapMethodConfig)) {
@@ -583,13 +579,11 @@ public final class EapSessionConfig {
             return true;
         }
 
-        @Hide
         @Override
         public int hashCode() {
             return Objects.hash(super.hashCode(), mSubId, mApptype);
         }
 
-        @Hide
         @Override
         public boolean equals(Object o) {
             if (!super.equals(o) || !(o instanceof EapUiccConfig)) {
@@ -765,13 +759,11 @@ public final class EapSessionConfig {
             return mAllowMismatchedNetworkNames;
         }
 
-        @Hide
         @Override
         public int hashCode() {
             return Objects.hash(super.hashCode(), mNetworkName, mAllowMismatchedNetworkNames);
         }
 
-        @Hide
         @Override
         public boolean equals(Object o) {
             if (!super.equals(o) || !(o instanceof EapAkaPrimeConfig)) {
@@ -851,13 +843,11 @@ public final class EapSessionConfig {
             return mPassword;
         }
 
-        @Hide
         @Override
         public int hashCode() {
             return Objects.hash(super.hashCode(), mUsername, mPassword);
         }
 
-        @Hide
         @Override
         public boolean equals(Object o) {
             if (!super.equals(o) || !(o instanceof EapMsChapV2Config)) {
@@ -976,7 +966,6 @@ public final class EapSessionConfig {
             return mInnerEapSessionConfig;
         }
 
-        @Hide
         @Override
         public int hashCode() {
             // Use #getTrustedCert() because TrustAnchor does not override #hashCode()
@@ -987,7 +976,6 @@ public final class EapSessionConfig {
                     (mOverrideTrustAnchor == null) ? null : mOverrideTrustAnchor.getTrustedCert());
         }
 
-        @Hide
         @Override
         public boolean equals(Object o) {
             if (!super.equals(o) || !(o instanceof EapTtlsConfig)) {
@@ -1077,13 +1065,11 @@ public final class EapSessionConfig {
             return mReauthId;
         }
 
-        @Hide
         @Override
         public int hashCode() {
             return Objects.hash(super.hashCode(), Arrays.hashCode(mReauthId));
         }
 
-        @Hide
         @Override
         public boolean equals(Object o) {
             if (!(o instanceof EapAkaOption)) {

@@ -179,7 +179,6 @@ public final class IkeSession implements AutoCloseable {
         mCloseGuard.open("open");
     }
 
-    @Hide
     @Override
     public void finalize() {
         if (mCloseGuard != null) {

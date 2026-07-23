@@ -60,7 +60,6 @@ public final class IkeIOException extends IkeNonProtocolException {
         return (IOException) super.getCause();
     }
 
-    @Hide
     @Override
     public synchronized Throwable initCause(Throwable cause) {
         throw new UnsupportedOperationException("It is not allowed to set cause with this method");

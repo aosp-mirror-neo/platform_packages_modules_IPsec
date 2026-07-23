@@ -73,14 +73,12 @@ public final class IkeKeyIdIdentification extends IkeIdentification {
         return result;
     }
 
-    @Hide
     @Override
     public int hashCode() {
         // idType is also hashed to prevent collisions with other IkeAuthentication subtypes
         return Objects.hash(idType, Arrays.hashCode(keyId));
     }
 
-    @Hide
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IkeKeyIdIdentification)) return false;
