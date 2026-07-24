@@ -69,19 +69,16 @@ public class EapSimAttributeFactory extends EapSimAkaAttributeFactory {
         // Length is given as a multiple of 4x bytes (RFC 4186 Section 8.1)
         int lengthInBytes = Byte.toUnsignedInt(byteBuffer.get()) * LENGTH_SCALING;
 
-        switch (attributeType) {
+        return switch (attributeType) {
             // TODO(b/134670528): add case statements for all EAP-SIM attributes
-            case EAP_AT_VERSION_LIST:
-                return new AtVersionList(lengthInBytes, byteBuffer);
-            case EAP_AT_SELECTED_VERSION:
+            case EAP_AT_VERSION_LIST -> new AtVersionList(lengthInBytes, byteBuffer);
+            case EAP_AT_SELECTED_VERSION -> {
                 int selectedVersion = Short.toUnsignedInt(byteBuffer.getShort());
-                return new AtSelectedVersion(lengthInBytes, selectedVersion);
-            case EAP_AT_NONCE_MT:
-                return new AtNonceMt(lengthInBytes, byteBuffer);
-            case EAP_AT_RAND:
-                return new AtRandSim(lengthInBytes, byteBuffer);
-            default:
-                return super.getAttribute(attributeType, lengthInBytes, byteBuffer);
-        }
+                yield new AtSelectedVersion(lengthInBytes, selectedVersion);
+            }
+            case EAP_AT_NONCE_MT -> new AtNonceMt(lengthInBytes, byteBuffer);
+            case EAP_AT_RAND -> new AtRandSim(lengthInBytes, byteBuffer);
+            default -> super.getAttribute(attributeType, lengthInBytes, byteBuffer);
+        };
     }
 }
