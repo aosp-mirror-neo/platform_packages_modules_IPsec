@@ -77,18 +77,15 @@ public abstract class IkeAuthPayload extends IkePayload {
 
         byte[] authData = new byte[payloadBody.length - AUTH_HEADER_LEN];
         inputBuffer.get(authData);
-        switch (authMethod) {
-            case AUTH_METHOD_PRE_SHARED_KEY:
-                return new IkeAuthPskPayload(critical, authData);
-            case AUTH_METHOD_RSA_DIGITAL_SIGN:
-                return new IkeAuthDigitalSignPayload(
-                        critical, AUTH_METHOD_RSA_DIGITAL_SIGN, authData);
-            case AUTH_METHOD_GENERIC_DIGITAL_SIGN:
-                return new IkeAuthDigitalSignPayload(
-                        critical, AUTH_METHOD_GENERIC_DIGITAL_SIGN, authData);
-            default:
-                throw new AuthenticationFailedException("Unsupported authentication method");
-        }
+        return switch (authMethod) {
+            case AUTH_METHOD_PRE_SHARED_KEY -> new IkeAuthPskPayload(critical, authData);
+            case AUTH_METHOD_RSA_DIGITAL_SIGN -> new IkeAuthDigitalSignPayload(
+                    critical, AUTH_METHOD_RSA_DIGITAL_SIGN, authData);
+            case AUTH_METHOD_GENERIC_DIGITAL_SIGN -> new IkeAuthDigitalSignPayload(
+                    critical, AUTH_METHOD_GENERIC_DIGITAL_SIGN, authData);
+            default -> throw new AuthenticationFailedException(
+                    "Unsupported authentication method");
+        };
     }
 
     // When not using EAP, the peers are authenticated by having each sign a block of data named as
