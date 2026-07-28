@@ -200,13 +200,14 @@ public class Ike3gppExtensionExchange implements AutoCloseable {
      * <p>If the caller needs to be notified of received Ike3gppData, the configured
      * Ike3gppDataListener will be invoked.
      */
-    public void handle3gppResponsePayloads(int exchangeSubtype, List<IkePayload> ike3gppPayloads)
+    public void handle3gppResponsePayloads(
+            int exchangeSubtype, List<IkePayload> ike3gppPayloads, boolean isAuthenticated)
             throws InvalidSyntaxException {
         if (mIke3gppExtension == null || ike3gppPayloads.isEmpty()) return;
 
         switch (exchangeSubtype) {
             case IKE_EXCHANGE_SUBTYPE_IKE_AUTH:
-                mIke3gppIkeAuth.handleAuthResp(ike3gppPayloads);
+                mIke3gppIkeAuth.handleAuthResp(ike3gppPayloads, isAuthenticated);
                 break;
             default:
                 // No 3GPP-specific behavior for this exchange subtype

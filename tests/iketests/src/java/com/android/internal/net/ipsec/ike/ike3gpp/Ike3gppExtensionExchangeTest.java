@@ -91,7 +91,9 @@ public class Ike3gppExtensionExchangeTest {
     public void testGetRequestPayloadsInEapIkeAuthServerAuthenticatedAndNetworkRequested()
             throws Exception {
         mIke3gppExtensionExchange.handle3gppResponsePayloads(
-                IKE_EXCHANGE_SUBTYPE_IKE_AUTH, Arrays.asList((IkePayload) DEVICE_IDENTITY_REQUEST));
+                IKE_EXCHANGE_SUBTYPE_IKE_AUTH,
+                Arrays.asList((IkePayload) DEVICE_IDENTITY_REQUEST),
+                true);
         List<IkePayload> result =
                 mIke3gppExtensionExchange.getRequestPayloadsInEap(true /* serverAuthenticated */);
 
@@ -106,7 +108,9 @@ public class Ike3gppExtensionExchangeTest {
     public void testGetRequestPayloadsInEapIkeAuthServerNotAuthenticatedAndNetworkRequested()
             throws Exception {
         mIke3gppExtensionExchange.handle3gppResponsePayloads(
-                IKE_EXCHANGE_SUBTYPE_IKE_AUTH, Arrays.asList((IkePayload) DEVICE_IDENTITY_REQUEST));
+                IKE_EXCHANGE_SUBTYPE_IKE_AUTH,
+                Arrays.asList((IkePayload) DEVICE_IDENTITY_REQUEST),
+                false);
         List<IkePayload> result =
                 mIke3gppExtensionExchange.getRequestPayloadsInEap(false /* serverAuthenticated */);
 
