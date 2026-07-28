@@ -105,12 +105,25 @@ class Ike3gppIkeAuth extends Ike3gppExchangeBase {
         return ike3gppPayloads;
     }
 
-    void handleAuthResp(List<IkePayload> ike3gppPayloads) throws InvalidSyntaxException {
-        List<Ike3gppData> ike3gppDataList = new ArrayList<>();
+    void handleAuthResp(List<IkePayload> ike3gppPayloads, boolean isAuthenticated)
+            throws InvalidSyntaxException {
         List<IkeNotifyPayload> notifyPayloads =
                 IkePayload.getPayloadListForTypeInProvidedList(
                         IkePayload.PAYLOAD_TYPE_NOTIFY, IkeNotifyPayload.class, ike3gppPayloads);
 
+        // Check DEVICE_IDENTITY_REQUEST (allowed pre-auth for EAP identity)
+        for (IkeNotifyPayload notifyPayload : notifyPayloads) {
+            if (notifyPayload.notifyType == NOTIFY_TYPE_DEVICE_IDENTITY) {
+                mIsDeviceIdentityRequestedByNetwork = true;
+            }
+        }
+
+        // 3GPP data payloads and callbacks require authentication
+        if (!isAuthenticated) {
+            return;
+        }
+
+        List<Ike3gppData> ike3gppDataList = new ArrayList<>();
         IkeNotifyPayload backoffTimerPayload = null;
         IkeNotifyPayload backoffTimerCause = null;
         for (IkeNotifyPayload notifyPayload : notifyPayloads) {
@@ -130,7 +143,7 @@ class Ike3gppIkeAuth extends Ike3gppExchangeBase {
                     backoffTimerPayload = notifyPayload;
                     break;
                 case NOTIFY_TYPE_DEVICE_IDENTITY:
-                    mIsDeviceIdentityRequestedByNetwork = true;
+                    // Already processed above
                     break;
                 default:
                     if (isValidErrorNotifyCause(notifyPayload)) {

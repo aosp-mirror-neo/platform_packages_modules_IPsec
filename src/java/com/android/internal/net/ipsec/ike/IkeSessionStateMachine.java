@@ -2362,12 +2362,14 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
          * error-notify payloads are returned.
          */
         protected List<IkePayload> handle3gppRespAndExtractNonError3gppPayloads(
-                int exchangeSubtype, List<IkePayload> respPayloads) throws InvalidSyntaxException {
+                int exchangeSubtype, List<IkePayload> respPayloads, boolean isAuthenticated)
+                throws InvalidSyntaxException {
             List<IkePayload> ike3gppPayloads =
                     mIke3gppExtensionExchange.extract3gppResponsePayloads(
                             exchangeSubtype, respPayloads);
 
-            mIke3gppExtensionExchange.handle3gppResponsePayloads(exchangeSubtype, ike3gppPayloads);
+            mIke3gppExtensionExchange.handle3gppResponsePayloads(
+                    exchangeSubtype, ike3gppPayloads, isAuthenticated);
 
             List<IkePayload> ike3gppErrorNotifyPayloads = new ArrayList<>();
             for (IkePayload payload : ike3gppPayloads) {
@@ -4308,22 +4310,9 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
             // Validate IKE Authentication
             IkeAuthPayload authPayload = null;
             List<IkeCertPayload> certPayloads = new LinkedList<>();
+            List<IkeNotifyPayload> notifyPayloads = new ArrayList<>();
 
-            // Process 3GPP-specific payloads before verifying IKE_AUTH to ensure that the
-            // caller is informed of them.
-            List<IkePayload> ike3gppPayloads = null;
-            try {
-                ike3gppPayloads =
-                        handle3gppRespAndExtractNonError3gppPayloads(
-                                IKE_EXCHANGE_SUBTYPE_IKE_AUTH, authResp.ikePayloadList);
-            } catch (InvalidSyntaxException e) {
-                return MsgValidationResult.newResultInvalidMsg(e);
-            }
-
-            List<IkePayload> payloadsWithout3gpp = new ArrayList<>(authResp.ikePayloadList);
-            payloadsWithout3gpp.removeAll(ike3gppPayloads);
-
-            for (IkePayload payload : payloadsWithout3gpp) {
+            for (IkePayload payload : authResp.ikePayloadList) {
                 switch (payload.payloadType) {
                     case IkePayload.PAYLOAD_TYPE_ID_RESPONDER:
                         mRespIdPayload = (IkeIdPayload) payload;
@@ -4344,14 +4333,7 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
                         certPayloads.add((IkeCertPayload) payload);
                         break;
                     case IkePayload.PAYLOAD_TYPE_NOTIFY:
-                        MsgValidationResult result =
-                                handleNotifyInLastAuthResp(
-                                        (IkeNotifyPayload) payload,
-                                        authResp.getPayloadForType(
-                                                PAYLOAD_TYPE_AUTH, IkeAuthPayload.class));
-                        if (result.getResult() != MsgValidationResult.RESULT_OK) {
-                            return result;
-                        }
+                        notifyPayloads.add((IkeNotifyPayload) payload);
                         break;
                     case PAYLOAD_TYPE_SA: // Will be handled separately; fall through
                     case PAYLOAD_TYPE_CP: // Will be handled separately; fall through
@@ -4367,23 +4349,44 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
                 }
             }
 
-            // Verify existence of payloads
-            if (authPayload == null && mIkeSessionParams.hasIkeOption(IKE_OPTION_EAP_ONLY_AUTH)) {
-                // If EAP-only option is selected, the responder will not send auth payload if it
-                // accepts EAP-only authentication. Currently only EAP-only safe methods are
-                // proposed to the responder if IKE_OPTION_EAP_ONLY_AUTH option is set. So there is
-                // no need to check if the responder selected an EAP-only safe method
-                return MsgValidationResult.newResultOk();
+            boolean peerAuthenticated = false;
+            AuthenticationFailedException authException = null;
+            if (authPayload != null && mRespIdPayload != null) {
+                try {
+                    authenticate(authPayload, mRespIdPayload, certPayloads);
+                    peerAuthenticated = true;
+                } catch (AuthenticationFailedException e) {
+                    authException = e;
+                }
+            } else if (authPayload == null
+                    && mIkeSessionParams.hasIkeOption(IKE_OPTION_EAP_ONLY_AUTH)) {
+                peerAuthenticated = true;
+            }
+
+            if (authException != null) {
+                return MsgValidationResult.newResultInvalidMsg(authException);
             }
 
             try {
-                // Authenticate the remote peer.
-                if (authPayload != null && mRespIdPayload != null) {
-                    authenticate(authPayload, mRespIdPayload, certPayloads);
-                    return MsgValidationResult.newResultOk();
-                }
-            } catch (AuthenticationFailedException e) {
+                handle3gppRespAndExtractNonError3gppPayloads(
+                        IKE_EXCHANGE_SUBTYPE_IKE_AUTH, authResp.ikePayloadList, peerAuthenticated);
+            } catch (InvalidSyntaxException e) {
                 return MsgValidationResult.newResultInvalidMsg(e);
+            }
+
+            for (IkeNotifyPayload notifyPayload : notifyPayloads) {
+                MsgValidationResult result =
+                        handleNotifyInLastAuthResp(
+                                notifyPayload,
+                                authResp.getPayloadForType(
+                                        PAYLOAD_TYPE_AUTH, IkeAuthPayload.class));
+                if (result.getResult() != MsgValidationResult.RESULT_OK) {
+                    return result;
+                }
+            }
+
+            if (peerAuthenticated) {
+                return MsgValidationResult.newResultOk();
             }
 
             return MsgValidationResult.newResultInvalidMsg(
@@ -4560,11 +4563,12 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
                             "Expected EXCHANGE_TYPE_IKE_AUTH but received: " + exchangeType);
                 }
 
-                // Process 3GPP-specific payloads before verifying IKE_AUTH to ensure that the
-                // caller is informed of them.
+                // Extract 3GPP DEVICE_IDENTITY_REQUEST payload prior to EAP authentication.
                 List<IkePayload> ike3gppPayloads =
                         handle3gppRespAndExtractNonError3gppPayloads(
-                                IKE_EXCHANGE_SUBTYPE_IKE_AUTH, ikeMessage.ikePayloadList);
+                                IKE_EXCHANGE_SUBTYPE_IKE_AUTH,
+                                ikeMessage.ikePayloadList,
+                                false /* isAuthenticated */);
 
                 List<IkePayload> payloadsWithout3gpp = new ArrayList<>(ikeMessage.ikePayloadList);
                 payloadsWithout3gpp.removeAll(ike3gppPayloads);
@@ -4730,35 +4734,15 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
 
         private MsgValidationResult validateIkeAuthResp(IkeMessage authResp) {
             IkeAuthPayload authPayload = null;
+            List<IkeNotifyPayload> notifyPayloads = new ArrayList<>();
 
-            // Process 3GPP-specific payloads before verifying IKE_AUTH to ensure that the
-            // caller is informed of them.
-            List<IkePayload> ike3gppPayloads = null;
-            try {
-                ike3gppPayloads =
-                        handle3gppRespAndExtractNonError3gppPayloads(
-                                IKE_EXCHANGE_SUBTYPE_IKE_AUTH, authResp.ikePayloadList);
-            } catch (InvalidSyntaxException e) {
-                return MsgValidationResult.newResultInvalidMsg(e);
-            }
-
-            List<IkePayload> payloadsWithout3gpp = new ArrayList<>(authResp.ikePayloadList);
-            payloadsWithout3gpp.removeAll(ike3gppPayloads);
-
-            for (IkePayload payload : payloadsWithout3gpp) {
+            for (IkePayload payload : authResp.ikePayloadList) {
                 switch (payload.payloadType) {
                     case IkePayload.PAYLOAD_TYPE_AUTH:
                         authPayload = (IkeAuthPayload) payload;
                         break;
                     case IkePayload.PAYLOAD_TYPE_NOTIFY:
-                        MsgValidationResult result =
-                                handleNotifyInLastAuthResp(
-                                        (IkeNotifyPayload) payload,
-                                        authResp.getPayloadForType(
-                                                PAYLOAD_TYPE_AUTH, IkeAuthPayload.class));
-                        if (result.getResult() != MsgValidationResult.RESULT_OK) {
-                            return result;
-                        }
+                        notifyPayloads.add((IkeNotifyPayload) payload);
                         break;
                     case PAYLOAD_TYPE_SA: // Will be handled separately; fall through
                     case PAYLOAD_TYPE_CP: // Will be handled separately; fall through
@@ -4773,18 +4757,48 @@ public class IkeSessionStateMachine extends AbstractSessionStateMachine
                 }
             }
 
-            // Verify existence of payloads
-            if (authPayload == null) {
-                return MsgValidationResult.newResultInvalidMsg(
-                        new AuthenticationFailedException("Post-EAP Auth payload missing."));
+            boolean peerAuthenticated = false;
+            AuthenticationFailedException authException = null;
+            if (authPayload != null) {
+                try {
+                    authenticatePsk(mEapMsk, authPayload, mSetupData.respIdPayload);
+                    peerAuthenticated = true;
+                } catch (AuthenticationFailedException e) {
+                    authException = e;
+                }
+            } else if (authPayload == null
+                    && mIkeSessionParams.hasIkeOption(IKE_OPTION_EAP_ONLY_AUTH)) {
+                peerAuthenticated = true;
+            }
+
+            if (authException != null) {
+                return MsgValidationResult.newResultInvalidMsg(authException);
             }
 
             try {
-                authenticatePsk(mEapMsk, authPayload, mSetupData.respIdPayload);
-                return MsgValidationResult.newResultOk();
-            } catch (AuthenticationFailedException e) {
+                handle3gppRespAndExtractNonError3gppPayloads(
+                        IKE_EXCHANGE_SUBTYPE_IKE_AUTH, authResp.ikePayloadList, peerAuthenticated);
+            } catch (InvalidSyntaxException e) {
                 return MsgValidationResult.newResultInvalidMsg(e);
             }
+
+            for (IkeNotifyPayload notifyPayload : notifyPayloads) {
+                MsgValidationResult result =
+                        handleNotifyInLastAuthResp(
+                                notifyPayload,
+                                authResp.getPayloadForType(
+                                        PAYLOAD_TYPE_AUTH, IkeAuthPayload.class));
+                if (result.getResult() != MsgValidationResult.RESULT_OK) {
+                    return result;
+                }
+            }
+
+            if (peerAuthenticated) {
+                return MsgValidationResult.newResultOk();
+            }
+
+            return MsgValidationResult.newResultInvalidMsg(
+                    new AuthenticationFailedException("Post-EAP Auth payload missing."));
         }
 
         @Override
