@@ -6833,16 +6833,11 @@ public final class IkeSessionStateMachineTest extends IkeSessionTestBase {
             throws Exception {
         Network newNetwork = mock(Network.class);
 
-        LinkAddress linkAddress = mock(LinkAddress.class);
-        when(linkAddress.getAddress()).thenReturn(localAddress);
+        LinkAddress linkAddress = new LinkAddress(localAddress, isIpv4 ? 32 : 64);
 
         LinkProperties linkProperties = new LinkProperties();
         linkProperties.addLinkAddress(linkAddress);
         when(mMockConnectManager.getLinkProperties(eq(newNetwork))).thenReturn(linkProperties);
-
-        if (!isIpv4) {
-            when(linkAddress.isGlobalPreferred()).thenReturn(true);
-        }
 
         setupDnsResolutionForNetwork(newNetwork, dnsLookups, remoteAddress);
         setupLocalAddressForNetwork(newNetwork, localAddress);

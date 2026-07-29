@@ -205,13 +205,7 @@ public abstract class IkeSessionTestBase {
                         eq(network), eq(isIpv4), any(), anyInt()))
                 .thenReturn(address);
 
-        LinkAddress mockLinkAddress = mock(LinkAddress.class);
-        when(mockLinkAddress.getAddress()).thenReturn(address);
-        if (!isIpv4) {
-            when(mockLinkAddress.isGlobalPreferred()).thenReturn(true);
-        }
-
-        return mockLinkAddress;
+        return new LinkAddress(address, isIpv4 ? 32 : 64);
     }
 
     protected void setupLocalAddressForNetwork(
