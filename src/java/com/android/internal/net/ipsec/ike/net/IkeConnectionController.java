@@ -1275,7 +1275,7 @@ public class IkeConnectionController implements IkeNetworkUpdater, IkeSocket.Cal
 
         try {
             selectAndSetRemoteAddress(linkProperties);
-        } catch (IOException e) {
+        } catch (IOException | IllegalArgumentException e) {
             mCallback.onError(wrapAsIkeException(e));
             return;
         }
