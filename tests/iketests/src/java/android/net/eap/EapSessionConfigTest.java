@@ -25,6 +25,7 @@ import static android.telephony.TelephonyManager.APPTYPE_USIM;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -220,6 +221,23 @@ public class EapSessionConfigTest {
         X509Certificate trustedCa = CertUtils.createCertFromPemFile("self-signed-ca-a.pem");
 
         verifyPersistableBundleEncodeDecodeIsLossless(new EapTtlsConfig(trustedCa, innerConfig));
+    }
+
+    @Test
+    public void testIsEapOnlySafeMethod_eapTtls() throws Exception {
+        EapSessionConfig innerConfig =
+                new EapSessionConfig.Builder().setEapMsChapV2Config(USERNAME, PASSWORD).build();
+        X509Certificate caCert = CertUtils.createCertFromPemFile("self-signed-ca-a.pem");
+        X509Certificate leafCert = CertUtils.createCertFromPemFile("end-cert-a.pem");
+
+        EapTtlsConfig nullCaConfig = new EapTtlsConfig(null, innerConfig);
+        assertFalse(nullCaConfig.isEapOnlySafeMethod());
+
+        EapTtlsConfig caCertConfig = new EapTtlsConfig(caCert, innerConfig);
+        assertFalse(caCertConfig.isEapOnlySafeMethod());
+
+        EapTtlsConfig leafCertConfig = new EapTtlsConfig(leafCert, innerConfig);
+        assertTrue(leafCertConfig.isEapOnlySafeMethod());
     }
 
     @Test(expected = NullPointerException.class)

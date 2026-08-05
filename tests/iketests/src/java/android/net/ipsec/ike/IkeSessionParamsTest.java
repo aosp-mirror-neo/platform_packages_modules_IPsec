@@ -63,6 +63,7 @@ import android.net.ConnectivityManager;
 import android.net.InetAddresses;
 import android.net.Network;
 import android.net.eap.test.EapSessionConfig;
+import android.net.eap.test.EapSessionConfig.EapTtlsConfig;
 import android.net.ipsec.test.ike.ike3gpp.Ike3gppExtension;
 import android.net.ipsec.test.ike.ike3gpp.Ike3gppExtension.Ike3gppDataListener;
 import android.net.ipsec.test.ike.ike3gpp.Ike3gppParams;
@@ -842,6 +843,67 @@ public final class IkeSessionParamsTest {
         assertTrue(sessionParams.hasIkeOption(IKE_OPTION_EAP_ONLY_AUTH));
         IkeAuthConfig localConfig = sessionParams.getLocalAuthConfig();
         assertTrue(localConfig instanceof IkeAuthEapConfig);
+    }
+
+    @Test
+    public void testBuildWithEapOnlyOption_eapTtls_leafCert_succeeds() throws Exception {
+        EapSessionConfig innerConfig =
+                new EapSessionConfig.Builder()
+                        .setEapMsChapV2Config(EAP_MSCHAP_V2_USERNAME, EAP_MSCHAP_V2_PASSWORD)
+                        .build();
+        X509Certificate leafCert = CertUtils.createCertFromPemFile("end-cert-a.pem");
+        EapSessionConfig eapSessionConfig =
+                new EapSessionConfig.Builder().setEapTtlsConfig(leafCert, innerConfig).build();
+
+        IkeSessionParams sessionParams =
+                buildWithPskCommon(REMOTE_IPV4_HOST_ADDRESS)
+                        .addIkeOption(IKE_OPTION_EAP_ONLY_AUTH)
+                        .setAuthEap(null, eapSessionConfig)
+                        .build();
+
+        assertNotNull(sessionParams);
+        assertTrue(sessionParams.hasIkeOption(IKE_OPTION_EAP_ONLY_AUTH));
+    }
+
+    @Test
+    public void testBuildWithEapOnlyOption_eapTtls_caCert_throwsIAE() throws Exception {
+        try {
+            EapSessionConfig innerConfig =
+                    new EapSessionConfig.Builder()
+                            .setEapMsChapV2Config(EAP_MSCHAP_V2_USERNAME, EAP_MSCHAP_V2_PASSWORD)
+                            .build();
+            X509Certificate caCert = CertUtils.createCertFromPemFile("self-signed-ca-a.pem");
+            EapSessionConfig eapSessionConfig =
+                    new EapSessionConfig.Builder().setEapTtlsConfig(caCert, innerConfig).build();
+
+            buildWithPskCommon(REMOTE_IPV4_HOST_ADDRESS)
+                    .addIkeOption(IKE_OPTION_EAP_ONLY_AUTH)
+                    .setAuthEap(null, eapSessionConfig)
+                    .build();
+            fail("Expected failure because EAP-TTLS with CA cert is not EAP-only safe");
+        } catch (IllegalArgumentException expected) {
+
+        }
+    }
+
+    @Test
+    public void testBuildWithEapOnlyOption_eapTtls_nullCert_throwsIAE() throws Exception {
+        try {
+            EapSessionConfig innerConfig =
+                    new EapSessionConfig.Builder()
+                            .setEapMsChapV2Config(EAP_MSCHAP_V2_USERNAME, EAP_MSCHAP_V2_PASSWORD)
+                            .build();
+            EapSessionConfig eapSessionConfig =
+                    new EapSessionConfig.Builder().setEapTtlsConfig(null, innerConfig).build();
+
+            buildWithPskCommon(REMOTE_IPV4_HOST_ADDRESS)
+                    .addIkeOption(IKE_OPTION_EAP_ONLY_AUTH)
+                    .setAuthEap(null, eapSessionConfig)
+                    .build();
+            fail("Expected failure because EAP-TTLS with null cert is not EAP-only safe");
+        } catch (IllegalArgumentException expected) {
+
+        }
     }
 
     @Test
