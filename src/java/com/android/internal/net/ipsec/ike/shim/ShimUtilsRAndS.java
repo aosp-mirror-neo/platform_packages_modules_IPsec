@@ -16,6 +16,9 @@
 
 package com.android.internal.net.ipsec.ike.shim;
 
+import static android.net.ipsec.ike.IkeManager.getIkeLog;
+import static android.net.ipsec.ike.exceptions.IkeException.wrapAsIkeException;
+
 import android.content.Context;
 import android.net.Network;
 import android.net.SocketKeepalive;
@@ -59,11 +62,18 @@ public class ShimUtilsRAndS extends ShimUtils {
         ikeSession.onNonFatalError(new IkeNetworkLostException(network));
     }
 
-    // TODO:b/245591890 Remove this method and have the same behaviour as ShimUtilsT across all
-    // SDKs when it is proven to be safe.
     @Override
     public void executeOrSendFatalError(Runnable r, IkeConnectionController.Callback cb) {
-        r.run();
+        try {
+            r.run();
+        } catch (Exception e) {
+            getIkeLog()
+                    .wtf(
+                            "IkeConnectionController",
+                            "Unexpected exception in executeOrSendFatalError",
+                            e);
+            cb.onError(wrapAsIkeException(e));
+        }
     }
 
     @Override

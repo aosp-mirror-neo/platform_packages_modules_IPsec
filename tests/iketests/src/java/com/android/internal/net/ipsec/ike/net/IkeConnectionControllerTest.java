@@ -1302,7 +1302,6 @@ public class IkeConnectionControllerTest extends IkeSessionTestBase {
         verify(mMockConnectionCtrlCb).onUnderlyingNetworkDied(eq(mMockDefaultNetwork));
     }
 
-    @IgnoreUpTo(VERSION_CODES.S_V2)
     @Test
     public void testCatchUnexpectedExceptionInNetworkUpdate() throws Exception {
         IkeManager.setIkeLog(
@@ -1331,29 +1330,6 @@ public class IkeConnectionControllerTest extends IkeSessionTestBase {
         assertEquals(testException, captor.getValue().getCause());
 
         IkeManager.resetIkeLog();
-    }
-
-    @IgnoreAfter(VERSION_CODES.S_V2)
-    @Test
-    public void testThrowInNetworkUpdate() throws Exception {
-        enableMobilityAndReturnCb(true /* isDefaultNetwork */);
-
-        Network mockNetwork = mock(Network.class);
-        Exception testException = new IllegalStateException("testThrowNetworkUpdate");
-        doThrow(testException).when(mockNetwork).getAllByName(anyString());
-
-        // Ensure there is a local address otherwise the method will return without hitting
-        // #getAllByName
-        setupLocalAddressForNetwork(mockNetwork, LOCAL_ADDRESS_V6);
-
-        try {
-            mIkeConnectionCtrl.onUnderlyingNetworkUpdated(
-                    mockNetwork,
-                    mMockConnectManager.getLinkProperties(mockNetwork),
-                    mock(NetworkCapabilities.class));
-            fail("Expected to throw IllegalStateException");
-        } catch (IllegalStateException expected) {
-        }
     }
 
     private void verifyGetKeepaliveDelaySec(
