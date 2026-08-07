@@ -939,10 +939,17 @@ public final class EapSessionConfig {
             return result;
         }
 
+        /**
+         * Checks if EAP-TTLS is safe for EAP-only authentication (RFC 5998).
+         *
+         * <p>EAP-TTLS is considered safe only when a pinned leaf (end-entity) server certificate
+         * is provided (basicConstraints == -1), ensuring that authentication does not rely on a
+         * CA certificate or the system trust store which could be vulnerable to MITM attacks.
+         */
         @Hide
         @Override
         public boolean isEapOnlySafeMethod() {
-            return true;
+            return getServerCaCert() != null && getServerCaCert().getBasicConstraints() == -1;
         }
 
         /**
