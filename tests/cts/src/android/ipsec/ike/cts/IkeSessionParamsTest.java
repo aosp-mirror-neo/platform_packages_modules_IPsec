@@ -129,6 +129,7 @@ public final class IkeSessionParamsTest extends IkeSessionTestBase {
 
     private static final EapSessionConfig EAP_ALL_METHODS_CONFIG =
             createEapOnlySafeMethodsBuilder()
+                    .setEapSimConfig(SUB_ID, APPTYPE_USIM)
                     .setEapMsChapV2Config(EAP_MSCHAPV2_USERNAME, EAP_MSCHAPV2_PASSWORD)
                     .build();
     private static final EapSessionConfig EAP_ONLY_SAFE_METHODS_CONFIG =
@@ -156,7 +157,6 @@ public final class IkeSessionParamsTest extends IkeSessionTestBase {
     private static EapSessionConfig.Builder createEapOnlySafeMethodsBuilder() {
         return new EapSessionConfig.Builder()
                 .setEapIdentity(EAP_IDENTITY)
-                .setEapSimConfig(SUB_ID, APPTYPE_USIM)
                 .setEapAkaConfig(SUB_ID, APPTYPE_USIM)
                 .setEapAkaPrimeConfig(
                         SUB_ID, APPTYPE_USIM, NETWORK_NAME, true /* allowMismatchedNetworkNames */);
